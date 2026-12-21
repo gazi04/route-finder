@@ -25,6 +25,7 @@ dev = [
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
+    "types-networkx>=3.7.0.20261221",
 ]
 report = [
     "matplotlib>=3.11.2",

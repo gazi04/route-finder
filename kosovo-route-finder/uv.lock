@@ -673,6 +673,7 @@ dev = [
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "ruff" },
+    { name = "types-networkx" },
 ]
 report = [
     { name = "matplotlib" },
@@ -694,6 +695,7 @@ dev = [
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "ruff", specifier = ">=0.17.8" },
+    { name = "types-networkx", specifier = ">=3.7.0.20261221" },
 ]
 report = [
     { name = "matplotlib", specifier = ">=3.11.2" },
@@ -1525,6 +1527,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/5d/22/8cc62ee6acedc71fde1cbfcbfc63af8a56909f0a4e651b2866e242b1a202/streamlit-1.68.0.tar.gz", hash = "sha256:c8801d954f35dc7428bfa6caf19f341b90e0646862da6bfd12e94144f0b2ba59", size = 10856346, upload-time = "2026-12-01T21:32:25.865Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d0/65/14b7bc96713115044de2728cc07534365f1eba880de20f6f9fa0f1869110/streamlit-1.68.0-py3-none-any.whl", hash = "sha256:b2948b95574fcd2b70471b81d2fbade50ee1a5b56aefb914516940207b775381", size = 11437170, upload-time = "2026-12-01T21:32:22.902Z" },
+]
+
+[[package]]
+name = "types-networkx"
+version = "3.7.0.20261221"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/71/57/427c57e9d1ce88e7d6afe71c7cc2911050a2cbd6faec6208b361e0e507fd/types_networkx-3.7.0.20261221.tar.gz", hash = "sha256:6ad83dd72b1878070882fc8267038da1b71982e98164d2a431cf04c210ae3d7a", size = 79808, upload-time = "2026-12-21T08:00:05.092Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ac/a9/a6afb8988248a460e0b79f63b4a1c17e1e21ffa1d767adc622b15d6c3633/types_networkx-3.7.0.20261221-py3-none-any.whl", hash = "sha256:e664759bbb90522db8ed71d8f82a86f8ef38e363c360e66446243bd3438ff834", size = 169942, upload-time = "2026-12-21T08:00:03.786Z" },
 ]
 
 [[package]]
