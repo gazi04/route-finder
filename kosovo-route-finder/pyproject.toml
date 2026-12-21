@@ -62,7 +62,7 @@ quote-style = "double"
 # --- pyrefly: type checking --------------------------------------------------
 [tool.pyrefly]
 project-includes = ["src", "tests"]
-search-path = ["src"]
+search-path = ["src", "tests"]
 
 # --- pytest ------------------------------------------------------------------
 [tool.pytest.ini_options]

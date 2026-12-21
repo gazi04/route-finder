@@ -1,0 +1,46 @@
+"""All tunable constants in one place (spec §10)."""
+
+from collections.abc import Mapping
+from pathlib import Path
+from types import MappingProxyType
+
+from kosovo_route_finder.enums import RoadType, Scenario, TrafficLevel
+
+#: Project data directory (``kosovo-route-finder/data``); valid for the editable install.
+DATA_DIR: Path = Path(__file__).resolve().parents[2] / "data"
+
+#: Mean Earth radius (IUGG), km.
+EARTH_RADIUS_KM: float = 6371.0088
+
+#: Speed limits per road type, km/h (spec §4.2).
+SPEEDS: Mapping[RoadType, float] = MappingProxyType(
+    {RoadType.HIGHWAY: 110.0, RoadType.MAIN: 80.0, RoadType.REGIONAL: 60.0}
+)
+
+#: Fastest possible speed; the time-mode heuristic divides by it (spec §5.4).
+MAX_SPEED: float = max(SPEEDS.values())
+
+#: Travel-time multiplier per traffic level (spec §5.2).
+TRAFFIC_FACTORS: Mapping[TrafficLevel, float] = MappingProxyType(
+    {TrafficLevel.LOW: 1.0, TrafficLevel.MEDIUM: 1.4, TrafficLevel.HIGH: 2.0}
+)
+
+#: Cities whose roads get one traffic level higher in rush hour (spec §5.2).
+BIG_CITIES: frozenset[str] = frozenset(
+    {"prishtine", "prizren", "ferizaj", "gjilan", "mitrovice", "peje", "gjakove"}
+)
+
+#: Placeholder km = straight-line distance x this factor, rounded up (spec §4.2).
+PLACEHOLDER_FACTOR: float = 1.25
+
+#: At most this many parallel roads per city pair (D-022).
+MAX_ROADS_PER_PAIR: int = 3
+
+#: Scenario used for ``path_minutes`` when optimising by distance (D-018).
+DISTANCE_MODE_MINUTES_SCENARIO: Scenario = Scenario.NORMAL
+
+#: RBFS safety cap: an unreachable goal makes RBFS enumerate all simple paths.
+RBFS_MAX_EXPANSIONS: int = 200_000
+
+#: Trace recording stops after this many steps; counters keep running.
+MAX_TRACE_STEPS: int = 5_000
