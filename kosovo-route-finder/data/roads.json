@@ -1,0 +1,472 @@
+[
+  {
+    "id": "prishtine-fushe_kosove-1",
+    "from": "prishtine",
+    "to": "fushe_kosove",
+    "km": null,
+    "type": "main",
+    "base_traffic": "high",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "prishtine-obiliq-1",
+    "from": "prishtine",
+    "to": "obiliq",
+    "km": null,
+    "type": "main",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "prishtine-podujeve-1",
+    "from": "prishtine",
+    "to": "podujeve",
+    "km": null,
+    "type": "main",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "prishtine-lipjan-1",
+    "from": "prishtine",
+    "to": "lipjan",
+    "km": null,
+    "type": "main",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "prishtine-ferizaj-1",
+    "from": "prishtine",
+    "to": "ferizaj",
+    "km": null,
+    "type": "highway",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "prishtine-gjilan-1",
+    "from": "prishtine",
+    "to": "gjilan",
+    "km": null,
+    "type": "main",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "prishtine-novoberde-1",
+    "from": "prishtine",
+    "to": "novoberde",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "prishtine-suhareke-1",
+    "from": "prishtine",
+    "to": "suhareke",
+    "km": null,
+    "type": "highway",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "fushe_kosove-drenas-1",
+    "from": "fushe_kosove",
+    "to": "drenas",
+    "km": null,
+    "type": "main",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "fushe_kosove-lipjan-1",
+    "from": "fushe_kosove",
+    "to": "lipjan",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "obiliq-vushtrri-1",
+    "from": "obiliq",
+    "to": "vushtrri",
+    "km": null,
+    "type": "main",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "vushtrri-mitrovice-1",
+    "from": "vushtrri",
+    "to": "mitrovice",
+    "km": null,
+    "type": "main",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "mitrovice-skenderaj-1",
+    "from": "mitrovice",
+    "to": "skenderaj",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "mitrovice-zubin_potok-1",
+    "from": "mitrovice",
+    "to": "zubin_potok",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "mitrovice-leposaviq-1",
+    "from": "mitrovice",
+    "to": "leposaviq",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "podujeve-mitrovice-1",
+    "from": "podujeve",
+    "to": "mitrovice",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "skenderaj-drenas-1",
+    "from": "skenderaj",
+    "to": "drenas",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "skenderaj-istog-1",
+    "from": "skenderaj",
+    "to": "istog",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "drenas-kline-1",
+    "from": "drenas",
+    "to": "kline",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "drenas-malisheve-1",
+    "from": "drenas",
+    "to": "malisheve",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "kline-peje-1",
+    "from": "kline",
+    "to": "peje",
+    "km": null,
+    "type": "main",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "kline-istog-1",
+    "from": "kline",
+    "to": "istog",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "kline-gjakove-1",
+    "from": "kline",
+    "to": "gjakove",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "istog-peje-1",
+    "from": "istog",
+    "to": "peje",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "peje-decan-1",
+    "from": "peje",
+    "to": "decan",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "decan-gjakove-1",
+    "from": "decan",
+    "to": "gjakove",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "gjakove-rahovec-1",
+    "from": "gjakove",
+    "to": "rahovec",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "gjakove-prizren-1",
+    "from": "gjakove",
+    "to": "prizren",
+    "km": null,
+    "type": "main",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "rahovec-malisheve-1",
+    "from": "rahovec",
+    "to": "malisheve",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "rahovec-prizren-1",
+    "from": "rahovec",
+    "to": "prizren",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "malisheve-suhareke-1",
+    "from": "malisheve",
+    "to": "suhareke",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "suhareke-prizren-1",
+    "from": "suhareke",
+    "to": "prizren",
+    "km": null,
+    "type": "highway",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "suhareke-shtime-1",
+    "from": "suhareke",
+    "to": "shtime",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "shtime-lipjan-1",
+    "from": "shtime",
+    "to": "lipjan",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "shtime-ferizaj-1",
+    "from": "shtime",
+    "to": "ferizaj",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "lipjan-ferizaj-1",
+    "from": "lipjan",
+    "to": "ferizaj",
+    "km": null,
+    "type": "main",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "ferizaj-kacanik-1",
+    "from": "ferizaj",
+    "to": "kacanik",
+    "km": null,
+    "type": "highway",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "kacanik-han_i_elezit-1",
+    "from": "kacanik",
+    "to": "han_i_elezit",
+    "km": null,
+    "type": "highway",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "ferizaj-shterpce-1",
+    "from": "ferizaj",
+    "to": "shterpce",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "shterpce-prizren-1",
+    "from": "shterpce",
+    "to": "prizren",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "prizren-dragash-1",
+    "from": "prizren",
+    "to": "dragash",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "ferizaj-viti-1",
+    "from": "ferizaj",
+    "to": "viti",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "ferizaj-gjilan-1",
+    "from": "ferizaj",
+    "to": "gjilan",
+    "km": null,
+    "type": "main",
+    "base_traffic": "medium",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "gjilan-viti-1",
+    "from": "gjilan",
+    "to": "viti",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "gjilan-kamenice-1",
+    "from": "gjilan",
+    "to": "kamenice",
+    "km": null,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "gjilan-novoberde-1",
+    "from": "gjilan",
+    "to": "novoberde",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  },
+  {
+    "id": "novoberde-kamenice-1",
+    "from": "novoberde",
+    "to": "kamenice",
+    "km": null,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": null,
+    "source": "placeholder"
+  }
+]

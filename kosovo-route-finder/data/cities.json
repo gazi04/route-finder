@@ -1,0 +1,182 @@
+[
+  {
+    "id": "prishtine",
+    "name": "Prishtinë",
+    "lat": 42.663,
+    "lon": 21.164
+  },
+  {
+    "id": "fushe_kosove",
+    "name": "Fushë Kosovë",
+    "lat": 42.636,
+    "lon": 21.093
+  },
+  {
+    "id": "obiliq",
+    "name": "Obiliq",
+    "lat": 42.687,
+    "lon": 21.07
+  },
+  {
+    "id": "podujeve",
+    "name": "Podujevë",
+    "lat": 42.911,
+    "lon": 21.193
+  },
+  {
+    "id": "lipjan",
+    "name": "Lipjan",
+    "lat": 42.522,
+    "lon": 21.126
+  },
+  {
+    "id": "gjilan",
+    "name": "Gjilan",
+    "lat": 42.463,
+    "lon": 21.469
+  },
+  {
+    "id": "novoberde",
+    "name": "Novobërdë",
+    "lat": 42.616,
+    "lon": 21.432
+  },
+  {
+    "id": "kamenice",
+    "name": "Kamenicë",
+    "lat": 42.578,
+    "lon": 21.58
+  },
+  {
+    "id": "viti",
+    "name": "Viti",
+    "lat": 42.322,
+    "lon": 21.358
+  },
+  {
+    "id": "ferizaj",
+    "name": "Ferizaj",
+    "lat": 42.37,
+    "lon": 21.155
+  },
+  {
+    "id": "kacanik",
+    "name": "Kaçanik",
+    "lat": 42.232,
+    "lon": 21.258
+  },
+  {
+    "id": "han_i_elezit",
+    "name": "Han i Elezit",
+    "lat": 42.15,
+    "lon": 21.297
+  },
+  {
+    "id": "shtime",
+    "name": "Shtime",
+    "lat": 42.433,
+    "lon": 21.04
+  },
+  {
+    "id": "shterpce",
+    "name": "Shtërpcë",
+    "lat": 42.24,
+    "lon": 21.027
+  },
+  {
+    "id": "suhareke",
+    "name": "Suharekë",
+    "lat": 42.36,
+    "lon": 20.825
+  },
+  {
+    "id": "prizren",
+    "name": "Prizren",
+    "lat": 42.213,
+    "lon": 20.739
+  },
+  {
+    "id": "dragash",
+    "name": "Dragash",
+    "lat": 42.064,
+    "lon": 20.653
+  },
+  {
+    "id": "rahovec",
+    "name": "Rahovec",
+    "lat": 42.399,
+    "lon": 20.655
+  },
+  {
+    "id": "malisheve",
+    "name": "Malishevë",
+    "lat": 42.483,
+    "lon": 20.746
+  },
+  {
+    "id": "gjakove",
+    "name": "Gjakovë",
+    "lat": 42.38,
+    "lon": 20.43
+  },
+  {
+    "id": "decan",
+    "name": "Deçan",
+    "lat": 42.54,
+    "lon": 20.288
+  },
+  {
+    "id": "peje",
+    "name": "Pejë",
+    "lat": 42.659,
+    "lon": 20.288
+  },
+  {
+    "id": "istog",
+    "name": "Istog",
+    "lat": 42.781,
+    "lon": 20.488
+  },
+  {
+    "id": "kline",
+    "name": "Klinë",
+    "lat": 42.621,
+    "lon": 20.578
+  },
+  {
+    "id": "drenas",
+    "name": "Drenas",
+    "lat": 42.626,
+    "lon": 20.893
+  },
+  {
+    "id": "skenderaj",
+    "name": "Skenderaj",
+    "lat": 42.747,
+    "lon": 20.789
+  },
+  {
+    "id": "mitrovice",
+    "name": "Mitrovicë",
+    "lat": 42.891,
+    "lon": 20.866
+  },
+  {
+    "id": "vushtrri",
+    "name": "Vushtrri",
+    "lat": 42.823,
+    "lon": 20.968
+  },
+  {
+    "id": "zubin_potok",
+    "name": "Zubin Potok",
+    "lat": 42.914,
+    "lon": 20.689
+  },
+  {
+    "id": "leposaviq",
+    "name": "Leposaviq",
+    "lat": 43.104,
+    "lon": 20.803
+  }
+]
