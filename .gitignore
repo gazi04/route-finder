@@ -1,0 +1,49 @@
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Virtual environments (uv) -------------------------------------------------
+.venv/
+venv/
+
+# --- Tool caches ---------------------------------------------------------------
+.ruff_cache/
+.pytest_cache/
+.pyrefly/
+.mypy_cache/
+.hypothesis/
+
+# --- Coverage ------------------------------------------------------------------
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# --- Secrets / local config ----------------------------------------------------
+.env
+.env.*
+.streamlit/secrets.toml
+.claude/settings.local.json
+
+# --- Editors / OS --------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# --- Office lock files (open Word report) ---------------------------------------
+~$*.docx
+~$*.doc
+
+# Tracked on purpose (do NOT ignore):
+#   kosovo-route-finder/uv.lock           reproducible installs
+#   kosovo-route-finder/requirements.txt  Streamlit Cloud
+#   kosovo-route-finder/data/raw/osrm/    cached OSRM responses, reproducible road data
+#   kosovo-route-finder/results/          experiment CSV/PNG used in the report

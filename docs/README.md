@@ -1,0 +1,18 @@
+# docs/ — project memory
+
+This directory is the project's long-term memory. Every Claude Code session reads it before working and updates it after.
+
+| File                           | Holds                                                                  | Update when                                    |
+| ------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------- |
+| `Kosovo-route-finder-spec.md`  | Original spec, the source of truth for requirements                   | Only when the author changes requirements      |
+| `STATUS.md`                    | Current state: what exists, which phase, test status, known issues    | End of every work session / phase              |
+| `PLAN.md`                      | Build phases, timeline, next steps, risks                              | Plans change, a phase starts or finishes       |
+| `IMPLEMENTATION.md`            | Approved, detailed implementation plan for the Python core (no UI yet) | A step is done, or the design changes          |
+| `DATA.md`                      | Data model and road pipeline: cities, roads, OSRM tool, dedup, parallel roads | Data sources, schema or filters change   |
+| `DECISIONS.md`                 | Decision log: what was chosen, why, alternatives rejected, open items  | Any choice made (or deferred) with the author  |
+
+Rules:
+
+- Spec says _what_ to build; `DECISIONS.md` records where we deviate from it or fill its gaps. A decision in `DECISIONS.md` overrides the spec.
+- Write dates as absolute (`2026-12-21`), never "today" / "next week".
+- Keep entries short and factual. Delete stale info instead of piling on.

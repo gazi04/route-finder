@@ -1,0 +1,87 @@
+[project]
+name = "kosovo-route-finder"
+version = "0.1.0"
+description = "Route finder for Kosovo cities comparing GBFS, A*, RBFS and BFS search."
+readme = "README.md"
+authors = [
+    { name = "gazi04", email = "gazmendhalili2016@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "streamlit>=1.68.0",
+]
+
+[project.scripts]
+kosovo-route-finder = "kosovo_route_finder:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.177.1",
+    "networkx>=3.7",
+    "pyrefly>=1.5.3",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]
+report = [
+    "matplotlib>=3.11.2",
+    "python-docx>=1.2.0",
+]
+
+[tool.uv]
+default-groups = ["dev", "report"]
+
+# --- ruff: lint + format -----------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "UP",       # pyupgrade
+    "B",        # bugbear
+    "SIM",      # simplify
+    "N",        # pep8-naming
+    "PT",       # pytest style
+    "RUF",      # ruff-specific
+]
+ignore = [
+    "RUF001", "RUF002", "RUF003",  # allow en dashes and other Unicode in strings/comments
+]
+
+[tool.ruff.format]
+quote-style = "double"
+
+# --- pyrefly: type checking --------------------------------------------------
+[tool.pyrefly]
+project-includes = ["src", "tests"]
+search-path = ["src"]
+
+# --- pytest ------------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "9.0"
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config", "-m", "not story"]
+markers = [
+    "story: checks that the real data produces the report's example cases (run: pytest -m story)",
+]
+
+# --- coverage (pytest-cov) ---------------------------------------------------
+[tool.coverage.run]
+source = ["kosovo_route_finder"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError"]
