@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from kosovo-route-finder!")
+"""Kosovo route finder: GBFS, A*, RBFS and BFS on a graph of Kosovo's main inter-city roads."""
