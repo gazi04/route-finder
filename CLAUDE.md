@@ -26,45 +26,69 @@ Kosovo Route Finder: a university AI course project (UKZ Gjilan, deadline 2027-0
 Run all commands from `kosovo-route-finder/` (the uv project, D-004). The tool config is in its `pyproject.toml` (D-025).
 
 ```bash
-uv sync                                             # .venv (Python 3.13) + all groups
-uv run streamlit run app.py                         # the app
-uv run python -m kosovo_route_finder.experiments    # batch comparison -> results/ (CSV, PNG)
-uv run pytest                                       # all tests
-uv run pytest tests/test_algorithms.py              # one file
-uv run pytest tests/test_algorithms.py::test_x      # one test
-uv run pytest -k rbfs                               # by keyword
-uv run pytest -m story                              # report-story data checks (deselected by default)
-uv run pytest --cov                                 # with coverage
+uv sync                                             # .venv (Python 3.13) + dev and report groups
+uv run pytest                                       # all tests (~5 s; `story` marker deselected)
+uv run pytest tests/test_rbfs.py                    # one file
+uv run pytest tests/test_rbfs.py::test_dead_end_returns_no_path   # one test
+uv run pytest -k "astar and trap"                   # by keyword
+uv run pytest -m story                              # report-story data checks (~3 s, all 870 pairs × 4 configs)
+uv run pytest --cov                                 # with branch coverage
 uv run ruff check . && uv run ruff format .         # lint + format
-uv run pyrefly check                                # type check
+uv run pyrefly check                                # type check (src + tests)
 uv export --no-hashes --no-default-groups -o requirements.txt  # runtime deps only (Streamlit Cloud)
+uv run python tools/fetch_roads.py                  # rebuild roads.json from the OSRM cache (offline)
+uv run python tools/fetch_roads.py --fetch          # ONLINE: fetch missing pairs; only with the author's OK
 ```
 
-## Architecture (planned, spec §3–§6)
+Not built yet: `uv run streamlit run app.py` (Phases 4–5) and `uv run python -m kosovo_route_finder.experiments` (Phase 6). The OSRM tool is built (D-035) and has been run: `roads.json` holds 57 real roads (D-036, D-037).
 
-The repo root holds `docs/`, `CLAUDE.md` and the report (`.docx`, D-009). The app lives in `kosovo-route-finder/` with a **src layout**: the spec §3 `src/` modules become the package `src/kosovo_route_finder/` (e.g. `kosovo_route_finder.graph`). `data/`, `tests/` and `tools/` sit next to `src/`. The planned module list is in `docs/IMPLEMENTATION.md`.
+## Architecture (spec §3–§6, `docs/IMPLEMENTATION.md`)
 
-- `app.py` is UI only and holds **no algorithm logic**. It caches data loading with `st.cache_data` and keeps search results in `st.session_state`, so moving the step slider never re-runs searches. Searches re-run only on **Search** or when an input changes.
-- `graph.py` loads `data/cities.json` and `data/roads.json` into a plain adjacency dict (networkx is at most a container).
-  - Closures and traffic produce a **new graph view per search**; there is no global mutable state.
-  - Loading fills `km: null` with `round(haversine * 1.25, 1)` and logs a warning.
-  - Loading asserts `km >= haversine` for every road, because heuristic admissibility depends on it.
-- **Cost modes:**
-  - distance: cost = `km`
-  - time: cost = `km / speed(type) * traffic_factor * 60`
-- **Config:** speeds (110/80/60), traffic factors (1.0/1.4/2.0), the rush-hour big-city list and per-algorithm colors are each defined in one place (`traffic.py` and a constants module). The same algorithm color is used everywhere: map paths and charts.
-- **Heuristics** (`heuristics.py`):
-  - distance mode: `h = haversine(n, goal)`
-  - time mode: `h = haversine / MAX_SPEED * 60`
-  - Both must stay admissible, and tests check every (node, goal) pair against Dijkstra.
-- **Algorithms** (`algorithms/`) are all **hand-written**; networkx search functions are forbidden.
-  - Common signature: `search(graph, start, goal, cost_fn, h_fn) -> SearchResult`, registered in `ALGORITHMS` in `algorithms/__init__.py`.
+The repo root holds `docs/`, `CLAUDE.md` and (later) the `.docx` report. The code is the package `kosovo-route-finder/src/kosovo_route_finder/` (src layout, editable install). `data/` and `tests/` sit next to `src/`. The core (`IMPLEMENTATION.md` steps 1–10, all but the OSRM tool 2b) is built; D-034 collects its design choices. The UI and the experiments are still to come.
+
+**Data → network → view → search.** This is the flow that spans several modules:
+
+1. **`graph.build_network(cities, roads)`** (or `load_network()`, which reads `data/*.json`) validates the data into an immutable `RoadNetwork`.
+   - Problems raise `ValueError`: unknown city, duplicate road id, more than 3 roads per pair, bad enum, `km < haversine`.
+   - Missing km becomes `ceil(haversine × 1.25 × 10) / 10`, with **one** summary warning. Since the OSRM run there are none (57 roads, 10 of them parallel alternatives).
+   - Up to 3 **parallel roads** per city pair are allowed, with ids `<from>-<to>-<n>` (D-022).
+2. **`graph.make_view(network, mode, scenario, closed)`** builds a new `SearchGraph` for one search. It drops closed road ids, prices every road with `traffic.edge_minutes`, and **collapses parallel roads to the cheapest one** in the active mode (D-023). The algorithms only ever see this simple graph: `neighbors()` sorted by id, and `cost`/`km`/`minutes`/`road_between` per edge. In distance mode, minutes always assume Normal traffic (D-018).
+3. **`heuristics.make_heuristic(cities, goal, mode)`** returns a precomputed h:
+   - distance mode: haversine
+   - time mode: haversine / 110 × 60
+
+   It is proven **admissible and consistent** on the real data in all 4 configs.
+4. **`algorithms.ALGORITHMS[name](graph, start, goal, cost_fn, h_fn, *, record_trace=True)`** returns a `SearchResult`. `tests/checks.run()` shows the wiring (`cost_fn=view.cost`).
+5. **`search.run_search(network, algorithm, start, goal, mode, scenario, closed, *, record_trace=True)`** is the facade the app and experiments call: it validates (all bad input → `ValueError`), builds the view and h, and dispatches. `mode`/`scenario` accept enum or string. `run_all(...)` runs every algorithm on one view (D-032).
+
+- **Constants** (speeds, traffic factors, big cities, caps) all live in `config.py`. String enums (mode, scenario, status, event, …) are in `enums.py`, and their values match the JSON.
+- **Algorithms** are hand-written (networkx is forbidden in `src/`). Each one uses `algorithms/_common.py`, so metrics are measured the same way everywhere: `ExpansionCounter`, `MemoryMeter`, `Tracer`, `Stopwatch`, the note helpers and `build_result`.
   - BFS: goal test on generation.
-  - GBFS: priority on h only, ignores g.
-  - A\*: lazy deletion, goal test on expansion.
-  - RBFS: follows R&N Fig. 3.26 exactly; avoids cycles by not generating nodes already on the current path; counts every expansion, repeats included.
-- **`SearchResult` / `TraceStep`** (`result.py`) carry the metrics plus an ordered trace that drives the map slider. `path_km` and `path_minutes` are always both filled. Trace `note` strings are in English.
-- GBFS returning the same route regardless of traffic or mode is **expected**, not a bug.
+  - GBFS: heap `(h, id)`, ignores g.
+  - A\*: heap `(f, h, id, g)`, best-g map, lazy deletion, goal test on expansion.
+  - RBFS: R&N Fig. 3.26, with cycle check on the current path. **Two fixes beyond the book:**
+    - `best.f == ∞` returns failure; otherwise it loops forever when there is no path.
+    - `RBFS_MAX_EXPANSIONS` (200,000), because with no path it enumerates every simple path, which is exponential. Hitting the cap gives `status = limit`, not `no_path` (D-031).
+- **`SearchResult`** (`result.py`) is frozen and uses tuples.
+  - `found` and `re_expansions` are derived from the other fields.
+  - When no path is found, `path` is empty and the costs are `math.inf`.
+  - `status` is `found`, `no_path` or `limit`.
+  - The trace stops after 5,000 steps (`trace_truncated`), but the counters keep running.
+  - `record_trace=False` is for timing.
+- **Expected, not bugs:**
+  - GBFS gives the same route in every mode and scenario, because time h = distance h × a constant.
+  - RBFS re-expands cities heavily in time mode: up to about 6,000 expansions vs about 27 for A\*.
+
+**Tests** (`tests/`, imported as plain modules because pyrefly's `search-path` includes `tests`):
+- `reference.py`: the oracle (Dijkstra, hop-count BFS) and `ALL_CONFIGS`. It is itself checked against networkx.
+- `conftest.py`: the session `network` fixture and the 870 `ordered_pairs`.
+- `toy.py`: small graphs (`parallel_roads_network`, `gbfs_trap_network`).
+- `checks.py`: `run()`, `assert_valid_result` and `assert_valid_trace`, which every algorithm must pass.
+- `test_search.py`: facade + cross-algorithm behaviour (start == goal, cut-off cities, closures, determinism, bad input).
+- `test_story.py` (marker `story`): data checks that the report's claims hold on the real data; a failure is a data issue to log in `docs/`, not a test to bend.
+- `test_fetch_roads.py` + `osrm_samples.py`: the OSRM tool on responses built in code; opener, sleep and clock are injected, so tests never touch the network.
+
+Bulk tests (all pairs × 4 configs) run with `record_trace=False`.
 
 ## Conventions
 

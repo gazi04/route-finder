@@ -1,6 +1,6 @@
 # Implementation plan: Python core (algorithms + results)
 
-_Status: approved 2026-12-21 (v4 after 3 review cycles). Scope: everything except the Streamlit app and experiments._
+_Status: approved 2026-12-21 (v4 after 3 review cycles). **All steps done 2026-12-22.** Step 2b's tool is built; only its online run is left, for the author. Scope: everything except the Streamlit app and experiments._
 
 ## Context
 This plan builds the non-UI core of the GBFS route finder: data, graph, costs, traffic, heuristics, the 4 hand-written algorithms (BFS, GBFS, A\*, RBFS), `SearchResult` with its trace, and the tests. The Streamlit app (`app.py`, `viz.py`) and `experiments.py` come later. The core must serve both of them without changes. It covers spec phases 1–3 (§4–§6, §9) and decisions D-004 to D-017 in `docs/DECISIONS.md`. The report is graded most (D-011), so the plan also checks early that the data actually produces the comparisons the report needs.
@@ -83,54 +83,53 @@ tests/test_{geo,graph,traffic,heuristics,bfs,gbfs,astar,rbfs,search,story}.py
 
 ## Steps (test each piece as it is built)
 0. ~~Save this plan to `docs/IMPLEMENTATION.md`; record Q1/Q2.~~ Done 2026-12-21.
-1. ~~**Scaffold**~~ Done 2026-12-21: the author ran `uv init --package`, and Claude added the deps and the tool config (D-025). Remaining: create `tests/` and remove the placeholder `main()` when the CLI is decided.
-2. **Data:**
+1. ~~**Scaffold**~~ Done 2026-12-21: the author ran `uv init --package`, and Claude added the deps and the tool config (D-025). The placeholder `main()` and `[project.scripts]` were removed (D-026), and `tests/test_package.py` was added as a smoke test. ruff, the format check, pyrefly, pytest and coverage all pass.
+2. ~~**Data:**~~ Done 2026-12-21. The three files were generated straight from the spec tables (no hand transcription): 30 cities, 47 pairs, 47 placeholder roads. `tests/test_data.py` checks the raw JSON: shape, unique ids, references, enums, Kosovo bounding box, at most 3 roads per pair, pairs ↔ roads coverage, connectivity.
    - `cities.json` from spec §4.1 (D-020).
    - `road_pairs.json` from the spec's 47 pairs, with their `base_traffic`.
    - An initial `roads.json` with one placeholder road per pair (`-1`, `source: placeholder`), so the code works before the tool runs.
-2b. **`tools/fetch_roads.py`** (D-021, D-022; see `DATA.md`):
+2b. **`tools/fetch_roads.py`** Built and tested offline 2026-12-22 (D-035; the rules changed, see there). **The online run (`--fetch`) is still to do; the author runs it.** (D-021, D-022; see `DATA.md`):
    - one OSRM query per pair with up to 3 alternatives, a disk cache and 1 request per second
    - filters: through-another-city, overlap/km-difference, the cap of 3
    - road type taken from the road ref
    - writes `roads.json`, `road_geometry.json` and `roads_review.md`
    - unit tests for the filters run on saved sample responses, never the network
    - **Run it only after the author approves going online.** Then the author reviews `roads_review.md` and sets the alternatives' `base_traffic` (D-024).
-3. **config, enums, geo, graph** with `test_geo` and `test_graph`:
+3. ~~**config, enums, geo, graph**~~ Done 2026-12-21, plus `traffic.py` + `test_traffic` (pulled in from step 4; D-027). 69 tests, 100% coverage. Planned checks:
    - every road references existing cities; road ids are unique; at most 3 roads per pair
    - the parallel-road collapse picks the cheapest road, changes with the scenario, and respects closures per road id
    - the graph is connected; `km >= hav`; placeholder roads are flagged
    - closing a road produces a new view and leaves the base untouched; unknown ids are rejected
-4. **traffic, heuristics, `tests/reference.py`** with `test_traffic` and `test_heuristics`:
-   - traffic: the factor table, the rush-hour bump, high stays high
+4. ~~**heuristics, `tests/reference.py`**~~ Done 2026-12-21 (D-028): `heuristics.py`, `tests/reference.py`, `tests/conftest.py`, `test_heuristics.py`, and `test_reference.py` (oracle vs networkx). 94 tests, 100% coverage. Planned checks:
    - the heuristic is **admissible** for every (node, goal) in all 4 configs, against Dijkstra
    - the heuristic is **consistent** on every edge (A\* with an explored set needs this)
    - `h(goal) == 0`
-5. **result + `_common`:** `Tracer` (a no-op when `record_trace=False`, honours the cap) and `MemoryMeter`.
-6. **BFS, GBFS, A\*** and the registry, plus `test_bfs`, `test_gbfs` and `test_astar`:
+5. ~~**result + `_common`:**~~ Done 2026-12-21 (D-029): `result.py`, `algorithms/__init__.py` (docstring only; the registry comes in step 6), `algorithms/_common.py` (`ExpansionCounter`, `MemoryMeter`, `Tracer`, `Stopwatch`, note helpers, `reconstruct_path`, `path_metrics`, `build_result`, `check_endpoints`) and `tests/test_common.py`. 113 tests, 100% coverage. Planned: `Tracer` (a no-op when `record_trace=False`, honours the cap) and `MemoryMeter`.
+6. ~~**BFS, GBFS, A\***~~ Done 2026-12-21 (D-030): `bfs.py`, `gbfs.py`, `astar.py`, the `ALGORITHMS` registry with a `SearchFn` protocol, `tests/checks.py`, `test_bfs`, `test_gbfs`, `test_astar`. Planned checks:
    - BFS uses the minimum number of edges (oracle)
    - GBFS returns a valid path and is non-optimal on the toy graph
    - **GBFS gives the same route in all 4 configs**, a documented property
    - A\* cost equals Dijkstra's on all 870 pairs in all 4 configs
    - BFS, GBFS and A\* have `re_expansions == 0`
-7. **RBFS + `test_rbfs`:**
+7. ~~**RBFS + `test_rbfs`**~~ Done 2026-12-21 (D-030, D-031): `rbfs.py`, `test_rbfs`. The spike measured the cap, and 200,000 is kept. 146 tests in 2.7 s. Planned checks:
    - cost equals Dijkstra's on all pairs and configs
    - `re_expansions > 0` on the toy graph
    - the no-path case terminates
    - a spike that measures the worst no-path expansion count and sets `RBFS_MAX_EXPANSIONS`
-8. **Facade + `test_search`**, parametrised over `ALGORITHMS`:
+8. ~~**Facade + `test_search`**~~ Done 2026-12-22 (D-032): `search.py` (`run_search`, `run_all`) and `tests/test_search.py`. 233 tests in 4.5 s, 100% coverage. Parametrised over `ALGORITHMS`:
    - start == goal
    - closures that cut off a city give `found=False` for all algorithms
    - identical input gives an identical result (path + trace)
    - bad ids raise `ValueError`
    - the invariants listed above
-9. **`test_story`** (marker `story`) checks that the real data tells the report's story:
+9. ~~**`test_story`**~~ Done 2026-12-22 (D-033): `tests/test_story.py`, 21 checks in 2.6 s, all passing on placeholder km. Also checks GBFS expands fewer cities than A\* on average, and RBFS uses less memory than A\* on at least 1 pair. Checks that the real data tells the report's story:
    - GBFS is non-optimal on at least 1 pair
    - rush hour changes A\*'s route (city sequence or road) but not GBFS's city sequence on at least 1 pair
    - RBFS re-expands nodes on at least 1 pair
    - BFS's km is greater than A\*'s on at least 1 pair
 
    If a check fails with placeholder km, it's a data issue for O-07/O-08; record it in `docs/`.
-10. **Docs:** update `docs/STATUS.md`, `PLAN.md` and `DECISIONS.md` (new decisions: `config.py`/`enums.py`, the `status` field, `record_trace`, the RBFS fixes, the GBFS goal-test timing, Q1/Q2), and the commands in `CLAUDE.md`.
+10. ~~**Docs:**~~ Done 2026-12-22 (D-034 collects the design choices). Update `docs/STATUS.md`, `PLAN.md` and `DECISIONS.md` (new decisions: `config.py`/`enums.py`, the `status` field, `record_trace`, the RBFS fixes, the GBFS goal-test timing, Q1/Q2), and the commands in `CLAUDE.md`.
 
 Bulk tests (all pairs × configs) run with `record_trace=False`. Target: the whole suite finishes in under 30 s.
 

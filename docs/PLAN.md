@@ -28,13 +28,13 @@ Detailed plan for phases 1–3 (the Python core): [`IMPLEMENTATION.md`](IMPLEMEN
 
 ## Next step
 
-Step 2 of `IMPLEMENTATION.md` (data files). Step 1 (scaffold + tool config) is done. Waiting for the author's go-ahead.
+**Phase 4: basic UI** (`app.py`, `viz.py`): sidebar (start, goal, algorithm, mode, scenario, closures), offline Plotly map with the route, results for one algorithm. It calls only `search.run_search` / `run_all`. Choices are in D-039: geoBoundaries border (one download, then offline), real road shapes, closure labels with ref + km, `AppTest` smoke tests. The core (`IMPLEMENTATION.md` steps 1–10) is done. Road data is final (D-038).
 
 ## Risks
 
 - **Report weighs most in grading (D-011).** Leave enough time for the report; don't over-polish the UI.
-- **Data online step.** `tools/fetch_roads.py` needs network access once (OSRM demo server). If the server is down or rate-limited, the cache allows a retry, and placeholders keep the code working meanwhile.
-- **Placeholder km flatten results.** Uniform ×1.25 keeps road lengths proportional to straight-line distance, so GBFS vs A\* gaps may look small. Real km data (Phase 6 window) matters for the report.
+- **Data online step.** `tools/fetch_roads.py --fetch` needs network access once (OSRM demo server). If the server is down or rate-limited, it stops after retries; the cache keeps the progress, a rerun fetches only what is missing, and placeholders keep the code working meanwhile.
+- **Road data review.** Real km arrived 2026-12-22 (D-036); GBFS gaps are now clear (up to +122%). Accepted as it is (D-038); the alternatives' `base_traffic` (D-024) is optional. Re-run `pytest -m story` after any data change.
 - **kaleido needs Chrome** (v1+) for PNG export — may fail offline. matplotlib is the fallback.
 - **Single-link cities** (Leposaviq, Zubin Potok via Mitrovicë; Dragash via Prizren; Han i Elezit via Kaçanik) — one closure disconnects them. Useful for "no path" tests; UI must handle it.
 - **RBFS recursion** — set a safe recursion limit; graph is ~30 nodes so depth is bounded by path length.
