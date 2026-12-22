@@ -1,0 +1,7159 @@
+{
+  "url": "https://router.project-osrm.org/route/v1/driving/20.288,42.54;20.43,42.38?alternatives=3&steps=true&overview=full&geometries=geojson",
+  "response": {
+    "code": "Ok",
+    "routes": [
+      {
+        "legs": [
+          {
+            "steps": [
+              {
+                "intersections": [
+                  {
+                    "out": 0,
+                    "entry": [
+                      true
+                    ],
+                    "bearings": [
+                      334
+                    ],
+                    "location": [
+                      20.28782,
+                      42.539935
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.28782,
+                      42.539935
+                    ],
+                    [
+                      20.287665,
+                      42.540168
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 334,
+                  "bearing_before": 0,
+                  "location": [
+                    20.28782,
+                    42.539935
+                  ],
+                  "modifier": "right",
+                  "type": "depart"
+                },
+                "name": "",
+                "mode": "driving",
+                "weight": 9.9,
+                "duration": 9.9,
+                "distance": 28.8
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      75,
+                      150,
+                      255
+                    ],
+                    "location": [
+                      20.287665,
+                      42.540168
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "bearing_after": 71,
+                  "bearing_before": 333,
+                  "location": [
+                    20.287665,
+                    42.540168
+                  ],
+                  "modifier": "right",
+                  "type": "turn"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.287665,
+                      42.540168
+                    ],
+                    [
+                      20.287818,
+                      42.540203
+                    ],
+                    [
+                      20.287973,
+                      42.540198
+                    ],
+                    [
+                      20.288099,
+                      42.540186
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "N-2.1",
+                "name": "Salih Çeku",
+                "mode": "driving",
+                "weight": 2.1,
+                "duration": 2.1,
+                "distance": 36.3
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      270,
+                      330
+                    ],
+                    "location": [
+                      20.288099,
+                      42.540186
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.288099,
+                      42.540186
+                    ],
+                    [
+                      20.288128,
+                      42.540165
+                    ],
+                    [
+                      20.288165,
+                      42.540153
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "exit": 1,
+                  "bearing_after": 135,
+                  "bearing_before": 94,
+                  "location": [
+                    20.288099,
+                    42.540186
+                  ],
+                  "modifier": "right",
+                  "type": "roundabout"
+                },
+                "name": "Dëshmorët e Kombit",
+                "mode": "driving",
+                "weight": 0.6,
+                "duration": 0.6,
+                "distance": 6.7
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      90,
+                      165,
+                      285
+                    ],
+                    "location": [
+                      20.288165,
+                      42.540153
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.288474,
+                      42.539877
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.288865,
+                      42.539358
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      105,
+                      150,
+                      225,
+                      330
+                    ],
+                    "location": [
+                      20.289157,
+                      42.538985
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      240,
+                      330
+                    ],
+                    "location": [
+                      20.291148,
+                      42.536327
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.291301,
+                      42.536133
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.288165,
+                      42.540153
+                    ],
+                    [
+                      20.288259,
+                      42.540054
+                    ],
+                    [
+                      20.288384,
+                      42.539992
+                    ],
+                    [
+                      20.288474,
+                      42.539877
+                    ],
+                    [
+                      20.288865,
+                      42.539358
+                    ],
+                    [
+                      20.288914,
+                      42.539292
+                    ],
+                    [
+                      20.289157,
+                      42.538985
+                    ],
+                    [
+                      20.28936,
+                      42.538728
+                    ],
+                    [
+                      20.289406,
+                      42.538592
+                    ],
+                    [
+                      20.291148,
+                      42.536327
+                    ],
+                    [
+                      20.291301,
+                      42.536133
+                    ],
+                    [
+                      20.291512,
+                      42.53586
+                    ],
+                    [
+                      20.291669,
+                      42.535649
+                    ],
+                    [
+                      20.291687,
+                      42.535625
+                    ],
+                    [
+                      20.291773,
+                      42.535507
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "exit": 1,
+                  "bearing_after": 163,
+                  "bearing_before": 111,
+                  "location": [
+                    20.288165,
+                    42.540153
+                  ],
+                  "modifier": "right",
+                  "type": "exit roundabout"
+                },
+                "name": "Dëshmorët e Kombit",
+                "mode": "driving",
+                "weight": 39.2,
+                "duration": 39.2,
+                "distance": 597.1
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      false,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      195,
+                      330
+                    ],
+                    "location": [
+                      20.291773,
+                      42.535507
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      240,
+                      345
+                    ],
+                    "location": [
+                      20.291777,
+                      42.535459
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "exit": 2,
+                  "bearing_after": 192,
+                  "bearing_before": 150,
+                  "location": [
+                    20.291773,
+                    42.535507
+                  ],
+                  "modifier": "right",
+                  "type": "roundabout"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.291773,
+                      42.535507
+                    ],
+                    [
+                      20.291767,
+                      42.535491
+                    ],
+                    [
+                      20.291771,
+                      42.535468
+                    ],
+                    [
+                      20.291777,
+                      42.535459
+                    ],
+                    [
+                      20.291786,
+                      42.535447
+                    ],
+                    [
+                      20.291811,
+                      42.535433
+                    ],
+                    [
+                      20.291828,
+                      42.535429
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Dëshmorët e Kombit",
+                "mode": "driving",
+                "weight": 0.9,
+                "duration": 0.9,
+                "distance": 11.1
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      105,
+                      150,
+                      285
+                    ],
+                    "location": [
+                      20.291828,
+                      42.535429
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      270,
+                      330
+                    ],
+                    "location": [
+                      20.292927,
+                      42.533998
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.293508,
+                      42.533234
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.294207,
+                      42.532322
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      210,
+                      330
+                    ],
+                    "location": [
+                      20.294403,
+                      42.532052
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.294938,
+                      42.531348
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "exit": 2,
+                  "bearing_after": 149,
+                  "bearing_before": 108,
+                  "location": [
+                    20.291828,
+                    42.535429
+                  ],
+                  "modifier": "right",
+                  "type": "exit roundabout"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.291828,
+                      42.535429
+                    ],
+                    [
+                      20.29189,
+                      42.535352
+                    ],
+                    [
+                      20.291921,
+                      42.535314
+                    ],
+                    [
+                      20.292054,
+                      42.53514
+                    ],
+                    [
+                      20.292286,
+                      42.534848
+                    ],
+                    [
+                      20.292694,
+                      42.534304
+                    ],
+                    [
+                      20.292927,
+                      42.533998
+                    ],
+                    [
+                      20.293508,
+                      42.533234
+                    ],
+                    [
+                      20.293666,
+                      42.533033
+                    ],
+                    [
+                      20.293813,
+                      42.532844
+                    ],
+                    [
+                      20.293986,
+                      42.532614
+                    ],
+                    [
+                      20.29411,
+                      42.532451
+                    ],
+                    [
+                      20.294207,
+                      42.532322
+                    ],
+                    [
+                      20.294226,
+                      42.532295
+                    ],
+                    [
+                      20.294403,
+                      42.532052
+                    ],
+                    [
+                      20.294541,
+                      42.531861
+                    ],
+                    [
+                      20.294599,
+                      42.531786
+                    ],
+                    [
+                      20.294938,
+                      42.531348
+                    ],
+                    [
+                      20.295077,
+                      42.531172
+                    ],
+                    [
+                      20.295106,
+                      42.531135
+                    ],
+                    [
+                      20.295153,
+                      42.531082
+                    ],
+                    [
+                      20.295197,
+                      42.53102
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Dëshmorët e Kombit",
+                "mode": "driving",
+                "weight": 37.1,
+                "duration": 37.1,
+                "distance": 562.6
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      false,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      180,
+                      330
+                    ],
+                    "location": [
+                      20.295197,
+                      42.53102
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      120,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.295227,
+                      42.530948
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "exit": 2,
+                  "bearing_after": 184,
+                  "bearing_before": 149,
+                  "location": [
+                    20.295197,
+                    42.53102
+                  ],
+                  "modifier": "slight right",
+                  "type": "roundabout"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.295197,
+                      42.53102
+                    ],
+                    [
+                      20.295195,
+                      42.530993
+                    ],
+                    [
+                      20.295207,
+                      42.530967
+                    ],
+                    [
+                      20.295227,
+                      42.530948
+                    ],
+                    [
+                      20.295255,
+                      42.530935
+                    ],
+                    [
+                      20.295265,
+                      42.530934
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Fatmir Nimanaj",
+                "mode": "driving",
+                "weight": 1,
+                "duration": 1,
+                "distance": 12.3
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      105,
+                      150,
+                      285
+                    ],
+                    "location": [
+                      20.295265,
+                      42.530934
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "exit": 2,
+                  "bearing_after": 150,
+                  "bearing_before": 108,
+                  "location": [
+                    20.295265,
+                    42.530934
+                  ],
+                  "modifier": "right",
+                  "type": "exit roundabout"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.295265,
+                      42.530934
+                    ],
+                    [
+                      20.295328,
+                      42.530865
+                    ],
+                    [
+                      20.295387,
+                      42.530793
+                    ],
+                    [
+                      20.295566,
+                      42.530531
+                    ],
+                    [
+                      20.295782,
+                      42.530253
+                    ],
+                    [
+                      20.295987,
+                      42.530011
+                    ],
+                    [
+                      20.296175,
+                      42.52982
+                    ],
+                    [
+                      20.296626,
+                      42.529384
+                    ],
+                    [
+                      20.296752,
+                      42.529257
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Fatmir Nimanaj",
+                "mode": "driving",
+                "weight": 14.6,
+                "duration": 14.6,
+                "distance": 223.3
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      false,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      195,
+                      330
+                    ],
+                    "location": [
+                      20.296752,
+                      42.529257
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 0,
+                    "entry": [
+                      false,
+                      true,
+                      true
+                    ],
+                    "bearings": [
+                      15,
+                      180,
+                      285
+                    ],
+                    "location": [
+                      20.296749,
+                      42.529245
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "exit": 2,
+                  "bearing_after": 189,
+                  "bearing_before": 143,
+                  "location": [
+                    20.296752,
+                    42.529257
+                  ],
+                  "modifier": "right",
+                  "type": "roundabout"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.296752,
+                      42.529257
+                    ],
+                    [
+                      20.296749,
+                      42.529245
+                    ],
+                    [
+                      20.296746,
+                      42.529234
+                    ],
+                    [
+                      20.296749,
+                      42.529211
+                    ],
+                    [
+                      20.296762,
+                      42.52919
+                    ],
+                    [
+                      20.296787,
+                      42.529171
+                    ],
+                    [
+                      20.296819,
+                      42.52916
+                    ],
+                    [
+                      20.296835,
+                      42.529159
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Fatmir Nimanaj",
+                "mode": "driving",
+                "weight": 1.1,
+                "duration": 1.1,
+                "distance": 14.9
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      90,
+                      135,
+                      285
+                    ],
+                    "location": [
+                      20.296835,
+                      42.529159
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      255,
+                      315
+                    ],
+                    "location": [
+                      20.29794,
+                      42.528181
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      270,
+                      330
+                    ],
+                    "location": [
+                      20.298646,
+                      42.5275
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      135,
+                      330
+                    ],
+                    "location": [
+                      20.29903,
+                      42.52712
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      255,
+                      315
+                    ],
+                    "location": [
+                      20.299655,
+                      42.526533
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.301745,
+                      42.523925
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      255,
+                      330
+                    ],
+                    "location": [
+                      20.302712,
+                      42.522869
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "exit": 2,
+                  "bearing_after": 137,
+                  "bearing_before": 98,
+                  "location": [
+                    20.296835,
+                    42.529159
+                  ],
+                  "modifier": "slight right",
+                  "type": "exit roundabout"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.296835,
+                      42.529159
+                    ],
+                    [
+                      20.296892,
+                      42.529127
+                    ],
+                    [
+                      20.296954,
+                      42.529078
+                    ],
+                    [
+                      20.297319,
+                      42.528755
+                    ],
+                    [
+                      20.29794,
+                      42.528181
+                    ],
+                    [
+                      20.298379,
+                      42.527758
+                    ],
+                    [
+                      20.298646,
+                      42.5275
+                    ],
+                    [
+                      20.29903,
+                      42.52712
+                    ],
+                    [
+                      20.299194,
+                      42.526966
+                    ],
+                    [
+                      20.299518,
+                      42.526664
+                    ],
+                    [
+                      20.299655,
+                      42.526533
+                    ],
+                    [
+                      20.299745,
+                      42.526443
+                    ],
+                    [
+                      20.299948,
+                      42.52621
+                    ],
+                    [
+                      20.300089,
+                      42.526038
+                    ],
+                    [
+                      20.300308,
+                      42.525769
+                    ],
+                    [
+                      20.300487,
+                      42.525534
+                    ],
+                    [
+                      20.300775,
+                      42.52514
+                    ],
+                    [
+                      20.301211,
+                      42.524567
+                    ],
+                    [
+                      20.301567,
+                      42.524132
+                    ],
+                    [
+                      20.301745,
+                      42.523925
+                    ],
+                    [
+                      20.302046,
+                      42.523582
+                    ],
+                    [
+                      20.302179,
+                      42.523432
+                    ],
+                    [
+                      20.302381,
+                      42.523205
+                    ],
+                    [
+                      20.302638,
+                      42.522944
+                    ],
+                    [
+                      20.302712,
+                      42.522869
+                    ],
+                    [
+                      20.302931,
+                      42.522653
+                    ],
+                    [
+                      20.303015,
+                      42.522569
+                    ],
+                    [
+                      20.303055,
+                      42.522528
+                    ],
+                    [
+                      20.303169,
+                      42.522394
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Fatmir Nimanaj",
+                "mode": "driving",
+                "weight": 60.4,
+                "duration": 60.4,
+                "distance": 916.3
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      false,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      195,
+                      330
+                    ],
+                    "location": [
+                      20.303169,
+                      42.522394
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "exit": 1,
+                  "bearing_after": 188,
+                  "bearing_before": 147,
+                  "location": [
+                    20.303169,
+                    42.522394
+                  ],
+                  "modifier": "right",
+                  "type": "roundabout"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.303169,
+                      42.522394
+                    ],
+                    [
+                      20.303164,
+                      42.522369
+                    ],
+                    [
+                      20.303172,
+                      42.522344
+                    ],
+                    [
+                      20.303191,
+                      42.522322
+                    ],
+                    [
+                      20.303218,
+                      42.522305
+                    ],
+                    [
+                      20.303252,
+                      42.522297
+                    ],
+                    [
+                      20.303287,
+                      42.522297
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Fatmir Nimanaj",
+                "mode": "driving",
+                "weight": 1.4,
+                "duration": 1.4,
+                "distance": 17.3
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      135,
+                      270
+                    ],
+                    "location": [
+                      20.303287,
+                      42.522297
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      120,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.304582,
+                      42.520686
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      165,
+                      300,
+                      345
+                    ],
+                    "location": [
+                      20.30661,
+                      42.516307
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      195,
+                      330
+                    ],
+                    "location": [
+                      20.308697,
+                      42.512488
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "exit": 1,
+                  "bearing_after": 140,
+                  "bearing_before": 90,
+                  "location": [
+                    20.303287,
+                    42.522297
+                  ],
+                  "modifier": "right",
+                  "type": "exit roundabout"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.303287,
+                      42.522297
+                    ],
+                    [
+                      20.303413,
+                      42.522192
+                    ],
+                    [
+                      20.303494,
+                      42.522121
+                    ],
+                    [
+                      20.303577,
+                      42.522039
+                    ],
+                    [
+                      20.303678,
+                      42.521927
+                    ],
+                    [
+                      20.303796,
+                      42.521788
+                    ],
+                    [
+                      20.303883,
+                      42.521669
+                    ],
+                    [
+                      20.303964,
+                      42.521551
+                    ],
+                    [
+                      20.304083,
+                      42.521463
+                    ],
+                    [
+                      20.304459,
+                      42.520859
+                    ],
+                    [
+                      20.304582,
+                      42.520686
+                    ],
+                    [
+                      20.304739,
+                      42.520464
+                    ],
+                    [
+                      20.304903,
+                      42.520223
+                    ],
+                    [
+                      20.305093,
+                      42.519936
+                    ],
+                    [
+                      20.305313,
+                      42.519616
+                    ],
+                    [
+                      20.30548,
+                      42.519349
+                    ],
+                    [
+                      20.305512,
+                      42.519285
+                    ],
+                    [
+                      20.305607,
+                      42.5191
+                    ],
+                    [
+                      20.305748,
+                      42.518787
+                    ],
+                    [
+                      20.305868,
+                      42.518477
+                    ],
+                    [
+                      20.305943,
+                      42.518248
+                    ],
+                    [
+                      20.306525,
+                      42.516477
+                    ],
+                    [
+                      20.30661,
+                      42.516307
+                    ],
+                    [
+                      20.307094,
+                      42.51533
+                    ],
+                    [
+                      20.307494,
+                      42.514596
+                    ],
+                    [
+                      20.308697,
+                      42.512488
+                    ],
+                    [
+                      20.308874,
+                      42.512178
+                    ],
+                    [
+                      20.309794,
+                      42.510651
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Fatmir Nimanaj",
+                "mode": "driving",
+                "weight": 92,
+                "duration": 92,
+                "distance": 1407
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      150,
+                      255,
+                      330
+                    ],
+                    "location": [
+                      20.309794,
+                      42.510651
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      240,
+                      330
+                    ],
+                    "location": [
+                      20.312949,
+                      42.504763
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.313622,
+                      42.503771
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      225,
+                      330
+                    ],
+                    "location": [
+                      20.315154,
+                      42.50128
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      225,
+                      330
+                    ],
+                    "location": [
+                      20.315454,
+                      42.500814
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      255,
+                      330
+                    ],
+                    "location": [
+                      20.316144,
+                      42.49975
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      195,
+                      345
+                    ],
+                    "location": [
+                      20.316612,
+                      42.498962
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      165,
+                      225,
+                      345
+                    ],
+                    "location": [
+                      20.317152,
+                      42.497743
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      165,
+                      225,
+                      345
+                    ],
+                    "location": [
+                      20.317506,
+                      42.496872
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      240,
+                      345
+                    ],
+                    "location": [
+                      20.317928,
+                      42.495843
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      165,
+                      330
+                    ],
+                    "location": [
+                      20.31817,
+                      42.495561
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      210,
+                      330
+                    ],
+                    "location": [
+                      20.320845,
+                      42.493223
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      255,
+                      315
+                    ],
+                    "location": [
+                      20.323677,
+                      42.489786
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      20.323763,
+                      42.489728
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.325106,
+                      42.488729
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "bearing_after": 156,
+                  "bearing_before": 154,
+                  "location": [
+                    20.309794,
+                    42.510651
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.309794,
+                      42.510651
+                    ],
+                    [
+                      20.310667,
+                      42.509152
+                    ],
+                    [
+                      20.311405,
+                      42.507711
+                    ],
+                    [
+                      20.311914,
+                      42.506424
+                    ],
+                    [
+                      20.312949,
+                      42.504763
+                    ],
+                    [
+                      20.313622,
+                      42.503771
+                    ],
+                    [
+                      20.315154,
+                      42.50128
+                    ],
+                    [
+                      20.315454,
+                      42.500814
+                    ],
+                    [
+                      20.316024,
+                      42.49993
+                    ],
+                    [
+                      20.316144,
+                      42.49975
+                    ],
+                    [
+                      20.316316,
+                      42.499492
+                    ],
+                    [
+                      20.316612,
+                      42.498962
+                    ],
+                    [
+                      20.316773,
+                      42.498675
+                    ],
+                    [
+                      20.317152,
+                      42.497743
+                    ],
+                    [
+                      20.317485,
+                      42.496926
+                    ],
+                    [
+                      20.317506,
+                      42.496872
+                    ],
+                    [
+                      20.317786,
+                      42.496159
+                    ],
+                    [
+                      20.317928,
+                      42.495843
+                    ],
+                    [
+                      20.31817,
+                      42.495561
+                    ],
+                    [
+                      20.318646,
+                      42.495217
+                    ],
+                    [
+                      20.318967,
+                      42.495019
+                    ],
+                    [
+                      20.319654,
+                      42.494593
+                    ],
+                    [
+                      20.319734,
+                      42.494532
+                    ],
+                    [
+                      20.320405,
+                      42.493737
+                    ],
+                    [
+                      20.320845,
+                      42.493223
+                    ],
+                    [
+                      20.321504,
+                      42.492432
+                    ],
+                    [
+                      20.321821,
+                      42.491961
+                    ],
+                    [
+                      20.32212,
+                      42.491523
+                    ],
+                    [
+                      20.322356,
+                      42.491159
+                    ],
+                    [
+                      20.322577,
+                      42.49081
+                    ],
+                    [
+                      20.322751,
+                      42.490573
+                    ],
+                    [
+                      20.322935,
+                      42.490344
+                    ],
+                    [
+                      20.323184,
+                      42.490114
+                    ],
+                    [
+                      20.323677,
+                      42.489786
+                    ],
+                    [
+                      20.323763,
+                      42.489728
+                    ],
+                    [
+                      20.324574,
+                      42.489214
+                    ],
+                    [
+                      20.325106,
+                      42.488729
+                    ],
+                    [
+                      20.325166,
+                      42.48867
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Dëshmorët e Prejlepit",
+                "mode": "driving",
+                "weight": 182.2,
+                "duration": 182.2,
+                "distance": 2785.8
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      150,
+                      330,
+                      345
+                    ],
+                    "location": [
+                      20.325166,
+                      42.48867
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.326553,
+                      42.487308
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      135,
+                      330
+                    ],
+                    "location": [
+                      20.328441,
+                      42.485454
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.328603,
+                      42.485299
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      20.32916,
+                      42.484764
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      240,
+                      330
+                    ],
+                    "location": [
+                      20.33447,
+                      42.47955
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      150,
+                      240,
+                      330
+                    ],
+                    "location": [
+                      20.336626,
+                      42.477386
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.338796,
+                      42.475144
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.341035,
+                      42.472801
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.341699,
+                      42.472139
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.34204,
+                      42.471771
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "bearing_after": 142,
+                  "bearing_before": 142,
+                  "location": [
+                    20.325166,
+                    42.48867
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.325166,
+                      42.48867
+                    ],
+                    [
+                      20.325674,
+                      42.488172
+                    ],
+                    [
+                      20.325959,
+                      42.487903
+                    ],
+                    [
+                      20.326553,
+                      42.487308
+                    ],
+                    [
+                      20.328441,
+                      42.485454
+                    ],
+                    [
+                      20.328603,
+                      42.485299
+                    ],
+                    [
+                      20.32916,
+                      42.484764
+                    ],
+                    [
+                      20.331564,
+                      42.482457
+                    ],
+                    [
+                      20.332338,
+                      42.481662
+                    ],
+                    [
+                      20.332685,
+                      42.481315
+                    ],
+                    [
+                      20.33307,
+                      42.480937
+                    ],
+                    [
+                      20.33447,
+                      42.47955
+                    ],
+                    [
+                      20.335625,
+                      42.478405
+                    ],
+                    [
+                      20.33624,
+                      42.477786
+                    ],
+                    [
+                      20.336626,
+                      42.477386
+                    ],
+                    [
+                      20.337523,
+                      42.476456
+                    ],
+                    [
+                      20.338796,
+                      42.475144
+                    ],
+                    [
+                      20.338943,
+                      42.474991
+                    ],
+                    [
+                      20.341035,
+                      42.472801
+                    ],
+                    [
+                      20.341699,
+                      42.472139
+                    ],
+                    [
+                      20.34204,
+                      42.471771
+                    ],
+                    [
+                      20.342412,
+                      42.471388
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Arben Qerimaj",
+                "mode": "driving",
+                "weight": 153.6,
+                "duration": 153.6,
+                "distance": 2387
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      255,
+                      330
+                    ],
+                    "location": [
+                      20.342412,
+                      42.471388
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      240,
+                      330
+                    ],
+                    "location": [
+                      20.343183,
+                      42.47062
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      165,
+                      195,
+                      345
+                    ],
+                    "location": [
+                      20.347218,
+                      42.464439
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      165,
+                      225,
+                      345
+                    ],
+                    "location": [
+                      20.34729,
+                      42.464237
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      270,
+                      345
+                    ],
+                    "location": [
+                      20.34772,
+                      42.46345
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.347776,
+                      42.46336
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      135,
+                      240,
+                      315
+                    ],
+                    "location": [
+                      20.350529,
+                      42.460813
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      135,
+                      255,
+                      315
+                    ],
+                    "location": [
+                      20.351324,
+                      42.460085
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "bearing_after": 142,
+                  "bearing_before": 143,
+                  "location": [
+                    20.342412,
+                    42.471388
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.342412,
+                      42.471388
+                    ],
+                    [
+                      20.343183,
+                      42.47062
+                    ],
+                    [
+                      20.3442,
+                      42.469606
+                    ],
+                    [
+                      20.34479,
+                      42.468971
+                    ],
+                    [
+                      20.345073,
+                      42.468667
+                    ],
+                    [
+                      20.345734,
+                      42.467996
+                    ],
+                    [
+                      20.34597,
+                      42.467656
+                    ],
+                    [
+                      20.346141,
+                      42.467343
+                    ],
+                    [
+                      20.346665,
+                      42.465982
+                    ],
+                    [
+                      20.347218,
+                      42.464439
+                    ],
+                    [
+                      20.34729,
+                      42.464237
+                    ],
+                    [
+                      20.34772,
+                      42.46345
+                    ],
+                    [
+                      20.347776,
+                      42.46336
+                    ],
+                    [
+                      20.348058,
+                      42.463055
+                    ],
+                    [
+                      20.349625,
+                      42.461641
+                    ],
+                    [
+                      20.350529,
+                      42.460813
+                    ],
+                    [
+                      20.35078,
+                      42.460583
+                    ],
+                    [
+                      20.351324,
+                      42.460085
+                    ],
+                    [
+                      20.351866,
+                      42.459588
+                    ],
+                    [
+                      20.35221,
+                      42.459285
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Gazmend Ramaj",
+                "mode": "driving",
+                "weight": 102.1,
+                "duration": 102.1,
+                "distance": 1589.9
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      150,
+                      240,
+                      315
+                    ],
+                    "location": [
+                      20.35221,
+                      42.459285
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      135,
+                      330
+                    ],
+                    "location": [
+                      20.354544,
+                      42.457016
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.356186,
+                      42.455504
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.35691,
+                      42.454772
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.357396,
+                      42.454248
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.360705,
+                      42.450636
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      225,
+                      330
+                    ],
+                    "location": [
+                      20.36104,
+                      42.450272
+                    ]
+                  },
+                  {
+                    "out": 2,
+                    "in": 4,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      45,
+                      150,
+                      210,
+                      330
+                    ],
+                    "location": [
+                      20.362046,
+                      42.449082
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      165,
+                      345
+                    ],
+                    "location": [
+                      20.362774,
+                      42.448053
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      255,
+                      345
+                    ],
+                    "location": [
+                      20.363747,
+                      42.44612
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      255,
+                      330
+                    ],
+                    "location": [
+                      20.365956,
+                      42.443049
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      90,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.36599,
+                      42.443007
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "bearing_after": 142,
+                  "bearing_before": 139,
+                  "location": [
+                    20.35221,
+                    42.459285
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.35221,
+                      42.459285
+                    ],
+                    [
+                      20.352659,
+                      42.458847
+                    ],
+                    [
+                      20.354544,
+                      42.457016
+                    ],
+                    [
+                      20.35548,
+                      42.456191
+                    ],
+                    [
+                      20.355676,
+                      42.456018
+                    ],
+                    [
+                      20.356186,
+                      42.455504
+                    ],
+                    [
+                      20.35691,
+                      42.454772
+                    ],
+                    [
+                      20.357006,
+                      42.454676
+                    ],
+                    [
+                      20.357396,
+                      42.454248
+                    ],
+                    [
+                      20.358625,
+                      42.452903
+                    ],
+                    [
+                      20.359022,
+                      42.452467
+                    ],
+                    [
+                      20.359624,
+                      42.451813
+                    ],
+                    [
+                      20.359943,
+                      42.451463
+                    ],
+                    [
+                      20.360231,
+                      42.451151
+                    ],
+                    [
+                      20.360545,
+                      42.450809
+                    ],
+                    [
+                      20.360705,
+                      42.450636
+                    ],
+                    [
+                      20.36104,
+                      42.450272
+                    ],
+                    [
+                      20.361487,
+                      42.449787
+                    ],
+                    [
+                      20.362046,
+                      42.449082
+                    ],
+                    [
+                      20.362542,
+                      42.448501
+                    ],
+                    [
+                      20.362774,
+                      42.448053
+                    ],
+                    [
+                      20.363507,
+                      42.446637
+                    ],
+                    [
+                      20.363747,
+                      42.44612
+                    ],
+                    [
+                      20.364473,
+                      42.444828
+                    ],
+                    [
+                      20.365289,
+                      42.443878
+                    ],
+                    [
+                      20.365956,
+                      42.443049
+                    ],
+                    [
+                      20.36599,
+                      42.443007
+                    ],
+                    [
+                      20.366018,
+                      42.442972
+                    ],
+                    [
+                      20.36709,
+                      42.441592
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Luftëtarët e Dujakes",
+                "mode": "driving",
+                "weight": 149.6,
+                "duration": 149.6,
+                "distance": 2327
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.36709,
+                      42.441592
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      120,
+                      210,
+                      315
+                    ],
+                    "location": [
+                      20.371941,
+                      42.436828
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      120,
+                      300
+                    ],
+                    "location": [
+                      20.373719,
+                      42.435896
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      120,
+                      255,
+                      300
+                    ],
+                    "location": [
+                      20.373999,
+                      42.43575
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      120,
+                      300
+                    ],
+                    "location": [
+                      20.374096,
+                      42.435699
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "bearing_after": 149,
+                  "bearing_before": 149,
+                  "location": [
+                    20.36709,
+                    42.441592
+                  ],
+                  "modifier": "straight",
+                  "type": "turn"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.36709,
+                      42.441592
+                    ],
+                    [
+                      20.369434,
+                      42.438665
+                    ],
+                    [
+                      20.370052,
+                      42.438006
+                    ],
+                    [
+                      20.370911,
+                      42.437417
+                    ],
+                    [
+                      20.371941,
+                      42.436828
+                    ],
+                    [
+                      20.37307,
+                      42.436236
+                    ],
+                    [
+                      20.373719,
+                      42.435896
+                    ],
+                    [
+                      20.373999,
+                      42.43575
+                    ],
+                    [
+                      20.374096,
+                      42.435699
+                    ],
+                    [
+                      20.374601,
+                      42.435434
+                    ],
+                    [
+                      20.377574,
+                      42.433908
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Asllan Dinaj",
+                "mode": "driving",
+                "weight": 99.5,
+                "duration": 99.5,
+                "distance": 1236.4
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      120,
+                      225,
+                      300
+                    ],
+                    "location": [
+                      20.377574,
+                      42.433908
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      120,
+                      300
+                    ],
+                    "location": [
+                      20.378367,
+                      42.433504
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.381656,
+                      42.431635
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      255,
+                      315
+                    ],
+                    "location": [
+                      20.382669,
+                      42.430965
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      180,
+                      315
+                    ],
+                    "location": [
+                      20.382745,
+                      42.430911
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      0,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      20.382889,
+                      42.430808
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      20.383822,
+                      42.430136
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.383935,
+                      42.43005
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      210,
+                      315
+                    ],
+                    "location": [
+                      20.38417,
+                      42.429872
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      30,
+                      120,
+                      300
+                    ],
+                    "location": [
+                      20.386858,
+                      42.428291
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false,
+                      true
+                    ],
+                    "bearings": [
+                      150,
+                      315,
+                      345
+                    ],
+                    "location": [
+                      20.387587,
+                      42.427827
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "bearing_after": 122,
+                  "bearing_before": 123,
+                  "location": [
+                    20.377574,
+                    42.433908
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.377574,
+                      42.433908
+                    ],
+                    [
+                      20.37782,
+                      42.433787
+                    ],
+                    [
+                      20.378169,
+                      42.433607
+                    ],
+                    [
+                      20.378367,
+                      42.433504
+                    ],
+                    [
+                      20.379339,
+                      42.433002
+                    ],
+                    [
+                      20.380738,
+                      42.432203
+                    ],
+                    [
+                      20.381656,
+                      42.431635
+                    ],
+                    [
+                      20.38224,
+                      42.431272
+                    ],
+                    [
+                      20.382669,
+                      42.430965
+                    ],
+                    [
+                      20.382745,
+                      42.430911
+                    ],
+                    [
+                      20.382798,
+                      42.430873
+                    ],
+                    [
+                      20.382889,
+                      42.430808
+                    ],
+                    [
+                      20.383785,
+                      42.430163
+                    ],
+                    [
+                      20.383822,
+                      42.430136
+                    ],
+                    [
+                      20.383935,
+                      42.43005
+                    ],
+                    [
+                      20.38417,
+                      42.429872
+                    ],
+                    [
+                      20.384386,
+                      42.429707
+                    ],
+                    [
+                      20.38533,
+                      42.42915
+                    ],
+                    [
+                      20.386575,
+                      42.42844
+                    ],
+                    [
+                      20.386858,
+                      42.428291
+                    ],
+                    [
+                      20.387296,
+                      42.42806
+                    ],
+                    [
+                      20.387587,
+                      42.427827
+                    ],
+                    [
+                      20.38789,
+                      42.427481
+                    ],
+                    [
+                      20.388026,
+                      42.427247
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Shkelzen Brahimaj",
+                "mode": "driving",
+                "weight": 74.9,
+                "duration": 74.9,
+                "distance": 1141.9
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      255,
+                      330
+                    ],
+                    "location": [
+                      20.388026,
+                      42.427247
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.38874,
+                      42.426053
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.389115,
+                      42.425543
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      240,
+                      330
+                    ],
+                    "location": [
+                      20.389183,
+                      42.425469
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      240,
+                      315
+                    ],
+                    "location": [
+                      20.389878,
+                      42.424787
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      240,
+                      315
+                    ],
+                    "location": [
+                      20.39167,
+                      42.42313
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      270,
+                      330
+                    ],
+                    "location": [
+                      20.393107,
+                      42.42179
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.39318,
+                      42.421715
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "bearing_after": 156,
+                  "bearing_before": 156,
+                  "location": [
+                    20.388026,
+                    42.427247
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.388026,
+                      42.427247
+                    ],
+                    [
+                      20.388262,
+                      42.426842
+                    ],
+                    [
+                      20.388678,
+                      42.42614
+                    ],
+                    [
+                      20.38874,
+                      42.426053
+                    ],
+                    [
+                      20.388782,
+                      42.425993
+                    ],
+                    [
+                      20.388918,
+                      42.42576
+                    ],
+                    [
+                      20.389115,
+                      42.425543
+                    ],
+                    [
+                      20.389183,
+                      42.425469
+                    ],
+                    [
+                      20.389321,
+                      42.425317
+                    ],
+                    [
+                      20.389878,
+                      42.424787
+                    ],
+                    [
+                      20.390061,
+                      42.424613
+                    ],
+                    [
+                      20.390154,
+                      42.424525
+                    ],
+                    [
+                      20.391131,
+                      42.423637
+                    ],
+                    [
+                      20.39167,
+                      42.42313
+                    ],
+                    [
+                      20.391939,
+                      42.422878
+                    ],
+                    [
+                      20.392873,
+                      42.422018
+                    ],
+                    [
+                      20.393107,
+                      42.42179
+                    ],
+                    [
+                      20.39318,
+                      42.421715
+                    ],
+                    [
+                      20.393327,
+                      42.421564
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Xhavit Fetahaj",
+                "mode": "driving",
+                "weight": 58.4,
+                "duration": 58.4,
+                "distance": 771.7
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      255,
+                      330
+                    ],
+                    "location": [
+                      20.393327,
+                      42.421564
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      240,
+                      315
+                    ],
+                    "location": [
+                      20.394454,
+                      42.420499
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.396586,
+                      42.418558
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      255,
+                      330
+                    ],
+                    "location": [
+                      20.398317,
+                      42.417063
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.398365,
+                      42.417011
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      105,
+                      165,
+                      345
+                    ],
+                    "location": [
+                      20.39876,
+                      42.416371
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      165,
+                      285,
+                      345
+                    ],
+                    "location": [
+                      20.399394,
+                      42.415087
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      165,
+                      345
+                    ],
+                    "location": [
+                      20.399537,
+                      42.414801
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.400306,
+                      42.413407
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      330
+                    ],
+                    "location": [
+                      20.400342,
+                      42.413368
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      20.401192,
+                      42.412593
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      20.401505,
+                      42.412339
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      20.401821,
+                      42.412083
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "bearing_after": 140,
+                  "bearing_before": 143,
+                  "location": [
+                    20.393327,
+                    42.421564
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.393327,
+                      42.421564
+                    ],
+                    [
+                      20.39365,
+                      42.421262
+                    ],
+                    [
+                      20.394454,
+                      42.420499
+                    ],
+                    [
+                      20.395201,
+                      42.419815
+                    ],
+                    [
+                      20.396586,
+                      42.418558
+                    ],
+                    [
+                      20.396772,
+                      42.41839
+                    ],
+                    [
+                      20.397131,
+                      42.418084
+                    ],
+                    [
+                      20.398161,
+                      42.417228
+                    ],
+                    [
+                      20.398317,
+                      42.417063
+                    ],
+                    [
+                      20.398365,
+                      42.417011
+                    ],
+                    [
+                      20.398661,
+                      42.416579
+                    ],
+                    [
+                      20.39876,
+                      42.416371
+                    ],
+                    [
+                      20.399012,
+                      42.415851
+                    ],
+                    [
+                      20.399394,
+                      42.415087
+                    ],
+                    [
+                      20.399537,
+                      42.414801
+                    ],
+                    [
+                      20.399629,
+                      42.41461
+                    ],
+                    [
+                      20.399667,
+                      42.414533
+                    ],
+                    [
+                      20.399719,
+                      42.414426
+                    ],
+                    [
+                      20.399735,
+                      42.414393
+                    ],
+                    [
+                      20.399971,
+                      42.413916
+                    ],
+                    [
+                      20.400306,
+                      42.413407
+                    ],
+                    [
+                      20.400342,
+                      42.413368
+                    ],
+                    [
+                      20.400382,
+                      42.413325
+                    ],
+                    [
+                      20.400636,
+                      42.413067
+                    ],
+                    [
+                      20.401192,
+                      42.412593
+                    ],
+                    [
+                      20.401505,
+                      42.412339
+                    ],
+                    [
+                      20.401821,
+                      42.412083
+                    ],
+                    [
+                      20.402723,
+                      42.411322
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Xhafer Thaqi",
+                "mode": "driving",
+                "weight": 118.8,
+                "duration": 118.8,
+                "distance": 1391.3
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 2,
+                    "in": 4,
+                    "entry": [
+                      true,
+                      false,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      101,
+                      131,
+                      139,
+                      262,
+                      319
+                    ],
+                    "location": [
+                      20.402723,
+                      42.411322
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      240,
+                      315
+                    ],
+                    "location": [
+                      20.40417,
+                      42.41011
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.40547,
+                      42.409025
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.4059,
+                      42.408663
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.40639,
+                      42.408229
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.406434,
+                      42.40819
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.406779,
+                      42.407908
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.407079,
+                      42.407652
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      195,
+                      315
+                    ],
+                    "location": [
+                      20.407316,
+                      42.407449
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      15,
+                      135,
+                      210,
+                      315
+                    ],
+                    "location": [
+                      20.407465,
+                      42.407329
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.408381,
+                      42.406575
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      20.408662,
+                      42.406338
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.409675,
+                      42.405511
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      20.41127,
+                      42.404175
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "bearing_after": 139,
+                  "bearing_before": 137,
+                  "location": [
+                    20.402723,
+                    42.411322
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.402723,
+                      42.411322
+                    ],
+                    [
+                      20.403257,
+                      42.410862
+                    ],
+                    [
+                      20.40417,
+                      42.41011
+                    ],
+                    [
+                      20.404693,
+                      42.409671
+                    ],
+                    [
+                      20.405237,
+                      42.409213
+                    ],
+                    [
+                      20.405334,
+                      42.409132
+                    ],
+                    [
+                      20.40547,
+                      42.409025
+                    ],
+                    [
+                      20.405664,
+                      42.408862
+                    ],
+                    [
+                      20.4059,
+                      42.408663
+                    ],
+                    [
+                      20.40639,
+                      42.408229
+                    ],
+                    [
+                      20.406434,
+                      42.40819
+                    ],
+                    [
+                      20.406779,
+                      42.407908
+                    ],
+                    [
+                      20.407079,
+                      42.407652
+                    ],
+                    [
+                      20.407316,
+                      42.407449
+                    ],
+                    [
+                      20.407465,
+                      42.407329
+                    ],
+                    [
+                      20.407949,
+                      42.406935
+                    ],
+                    [
+                      20.408381,
+                      42.406575
+                    ],
+                    [
+                      20.408662,
+                      42.406338
+                    ],
+                    [
+                      20.409309,
+                      42.405808
+                    ],
+                    [
+                      20.409675,
+                      42.405511
+                    ],
+                    [
+                      20.409707,
+                      42.405485
+                    ],
+                    [
+                      20.41127,
+                      42.404175
+                    ],
+                    [
+                      20.412008,
+                      42.403576
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Sylejman Abdyli",
+                "mode": "driving",
+                "weight": 75.6,
+                "duration": 75.6,
+                "distance": 1150.8
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.412008,
+                      42.403576
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.412488,
+                      42.40316
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.413036,
+                      42.4027
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      210,
+                      315
+                    ],
+                    "location": [
+                      20.413623,
+                      42.402214
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.414181,
+                      42.40175
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.414487,
+                      42.401479
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      20.414622,
+                      42.401364
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.415423,
+                      42.400693
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.41636,
+                      42.399914
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      225,
+                      315
+                    ],
+                    "location": [
+                      20.417734,
+                      42.398755
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      315
+                    ],
+                    "location": [
+                      20.418526,
+                      42.398028
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "bearing_after": 139,
+                  "bearing_before": 136,
+                  "location": [
+                    20.412008,
+                    42.403576
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.412008,
+                      42.403576
+                    ],
+                    [
+                      20.412488,
+                      42.40316
+                    ],
+                    [
+                      20.413036,
+                      42.4027
+                    ],
+                    [
+                      20.413623,
+                      42.402214
+                    ],
+                    [
+                      20.414181,
+                      42.40175
+                    ],
+                    [
+                      20.414487,
+                      42.401479
+                    ],
+                    [
+                      20.41455,
+                      42.401424
+                    ],
+                    [
+                      20.414622,
+                      42.401364
+                    ],
+                    [
+                      20.415423,
+                      42.400693
+                    ],
+                    [
+                      20.415765,
+                      42.400415
+                    ],
+                    [
+                      20.416329,
+                      42.39994
+                    ],
+                    [
+                      20.41636,
+                      42.399914
+                    ],
+                    [
+                      20.416672,
+                      42.399654
+                    ],
+                    [
+                      20.41732,
+                      42.399114
+                    ],
+                    [
+                      20.417734,
+                      42.398755
+                    ],
+                    [
+                      20.418526,
+                      42.398028
+                    ],
+                    [
+                      20.418654,
+                      42.397911
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Dëshmorët e Hereqit",
+                "mode": "driving",
+                "weight": 54.6,
+                "duration": 54.6,
+                "distance": 834
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      315
+                    ],
+                    "location": [
+                      20.418654,
+                      42.397911
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      240,
+                      330
+                    ],
+                    "location": [
+                      20.418735,
+                      42.397794
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      240,
+                      330
+                    ],
+                    "location": [
+                      20.41936,
+                      42.397108
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      false,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.423994,
+                      42.392263
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      195,
+                      330
+                    ],
+                    "location": [
+                      20.424097,
+                      42.392123
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "bearing_after": 151,
+                  "bearing_before": 140,
+                  "location": [
+                    20.418654,
+                    42.397911
+                  ],
+                  "modifier": "straight",
+                  "type": "new name"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.418654,
+                      42.397911
+                    ],
+                    [
+                      20.418735,
+                      42.397794
+                    ],
+                    [
+                      20.418805,
+                      42.397704
+                    ],
+                    [
+                      20.41936,
+                      42.397108
+                    ],
+                    [
+                      20.419535,
+                      42.396915
+                    ],
+                    [
+                      20.419881,
+                      42.396551
+                    ],
+                    [
+                      20.423303,
+                      42.392952
+                    ],
+                    [
+                      20.423994,
+                      42.392263
+                    ],
+                    [
+                      20.423981,
+                      42.392233
+                    ],
+                    [
+                      20.423981,
+                      42.392202
+                    ],
+                    [
+                      20.423995,
+                      42.392172
+                    ],
+                    [
+                      20.424021,
+                      42.392148
+                    ],
+                    [
+                      20.424056,
+                      42.392131
+                    ],
+                    [
+                      20.424097,
+                      42.392123
+                    ],
+                    [
+                      20.424139,
+                      42.392125
+                    ],
+                    [
+                      20.424152,
+                      42.39213
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "Gjergj Sokoli",
+                "mode": "driving",
+                "weight": 54.5,
+                "duration": 54.5,
+                "distance": 791.9
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      135,
+                      255
+                    ],
+                    "location": [
+                      20.424152,
+                      42.39213
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      135,
+                      240,
+                      315
+                    ],
+                    "location": [
+                      20.4249,
+                      42.391497
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      240,
+                      315
+                    ],
+                    "location": [
+                      20.425258,
+                      42.391154
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      false,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      45,
+                      150,
+                      240,
+                      330
+                    ],
+                    "location": [
+                      20.425763,
+                      42.39059
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 1,
+                    "entry": [
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      330
+                    ],
+                    "location": [
+                      20.426431,
+                      42.389772
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      165,
+                      240,
+                      330
+                    ],
+                    "location": [
+                      20.426662,
+                      42.389394
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      165,
+                      345
+                    ],
+                    "location": [
+                      20.426913,
+                      42.388923
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      165,
+                      240,
+                      345
+                    ],
+                    "location": [
+                      20.427318,
+                      42.388116
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      165,
+                      255,
+                      345
+                    ],
+                    "location": [
+                      20.42779,
+                      42.386843
+                    ]
+                  },
+                  {
+                    "out": 2,
+                    "in": 0,
+                    "entry": [
+                      false,
+                      true,
+                      true,
+                      true
+                    ],
+                    "bearings": [
+                      0,
+                      75,
+                      165,
+                      255
+                    ],
+                    "location": [
+                      20.427931,
+                      42.385265
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      150,
+                      180,
+                      345
+                    ],
+                    "location": [
+                      20.428085,
+                      42.384729
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      false,
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      135,
+                      225,
+                      330
+                    ],
+                    "location": [
+                      20.42838,
+                      42.384425
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      false,
+                      false
+                    ],
+                    "bearings": [
+                      60,
+                      135,
+                      240,
+                      315
+                    ],
+                    "location": [
+                      20.428463,
+                      42.38436
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 3,
+                    "entry": [
+                      true,
+                      true,
+                      true,
+                      true
+                    ],
+                    "bearings": [
+                      75,
+                      165,
+                      240,
+                      315
+                    ],
+                    "location": [
+                      20.430242,
+                      42.383335
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      75,
+                      165,
+                      345
+                    ],
+                    "location": [
+                      20.430529,
+                      42.382697
+                    ]
+                  },
+                  {
+                    "out": 0,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      165,
+                      270,
+                      345
+                    ],
+                    "location": [
+                      20.430738,
+                      42.381971
+                    ]
+                  },
+                  {
+                    "out": 1,
+                    "in": 2,
+                    "entry": [
+                      true,
+                      true,
+                      false
+                    ],
+                    "bearings": [
+                      90,
+                      180,
+                      345
+                    ],
+                    "location": [
+                      20.430858,
+                      42.381401
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "maneuver": {
+                  "bearing_after": 127,
+                  "bearing_before": 80,
+                  "location": [
+                    20.424152,
+                    42.39213
+                  ],
+                  "modifier": "right",
+                  "type": "turn"
+                },
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.424152,
+                      42.39213
+                    ],
+                    [
+                      20.424292,
+                      42.392047
+                    ],
+                    [
+                      20.424821,
+                      42.391575
+                    ],
+                    [
+                      20.4249,
+                      42.391497
+                    ],
+                    [
+                      20.425258,
+                      42.391154
+                    ],
+                    [
+                      20.425763,
+                      42.39059
+                    ],
+                    [
+                      20.426431,
+                      42.389772
+                    ],
+                    [
+                      20.426662,
+                      42.389394
+                    ],
+                    [
+                      20.426913,
+                      42.388923
+                    ],
+                    [
+                      20.427229,
+                      42.388291
+                    ],
+                    [
+                      20.427318,
+                      42.388116
+                    ],
+                    [
+                      20.427621,
+                      42.387486
+                    ],
+                    [
+                      20.427679,
+                      42.387303
+                    ],
+                    [
+                      20.42779,
+                      42.386843
+                    ],
+                    [
+                      20.427825,
+                      42.38667
+                    ],
+                    [
+                      20.427867,
+                      42.386425
+                    ],
+                    [
+                      20.427921,
+                      42.385403
+                    ],
+                    [
+                      20.427931,
+                      42.385265
+                    ],
+                    [
+                      20.427963,
+                      42.385096
+                    ],
+                    [
+                      20.427991,
+                      42.384966
+                    ],
+                    [
+                      20.428036,
+                      42.384821
+                    ],
+                    [
+                      20.428085,
+                      42.384729
+                    ],
+                    [
+                      20.428144,
+                      42.384645
+                    ],
+                    [
+                      20.428288,
+                      42.384498
+                    ],
+                    [
+                      20.42838,
+                      42.384425
+                    ],
+                    [
+                      20.428463,
+                      42.38436
+                    ],
+                    [
+                      20.428652,
+                      42.384239
+                    ],
+                    [
+                      20.429261,
+                      42.383904
+                    ],
+                    [
+                      20.42954,
+                      42.383735
+                    ],
+                    [
+                      20.429704,
+                      42.383632
+                    ],
+                    [
+                      20.429925,
+                      42.3835
+                    ],
+                    [
+                      20.430034,
+                      42.383441
+                    ],
+                    [
+                      20.430242,
+                      42.383335
+                    ],
+                    [
+                      20.430529,
+                      42.382697
+                    ],
+                    [
+                      20.430626,
+                      42.38238
+                    ],
+                    [
+                      20.430738,
+                      42.381971
+                    ],
+                    [
+                      20.430858,
+                      42.381401
+                    ],
+                    [
+                      20.430893,
+                      42.381123
+                    ],
+                    [
+                      20.430992,
+                      42.380076
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "ref": "R-107",
+                "name": "",
+                "mode": "driving",
+                "weight": 144.9,
+                "duration": 144.9,
+                "distance": 1511.7
+              },
+              {
+                "intersections": [
+                  {
+                    "out": 2,
+                    "in": 0,
+                    "entry": [
+                      false,
+                      true,
+                      true
+                    ],
+                    "bearings": [
+                      0,
+                      180,
+                      285
+                    ],
+                    "location": [
+                      20.430992,
+                      42.380076
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.430992,
+                      42.380076
+                    ],
+                    [
+                      20.430847,
+                      42.380094
+                    ],
+                    [
+                      20.430686,
+                      42.380089
+                    ],
+                    [
+                      20.430574,
+                      42.380051
+                    ],
+                    [
+                      20.430491,
+                      42.380012
+                    ],
+                    [
+                      20.430408,
+                      42.379982
+                    ],
+                    [
+                      20.430263,
+                      42.379969
+                    ],
+                    [
+                      20.430136,
+                      42.379979
+                    ],
+                    [
+                      20.430001,
+                      42.380003
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 278,
+                  "bearing_before": 175,
+                  "location": [
+                    20.430992,
+                    42.380076
+                  ],
+                  "modifier": "right",
+                  "type": "turn"
+                },
+                "name": "Mazllum Lakuci",
+                "mode": "driving",
+                "weight": 30.6,
+                "duration": 30.6,
+                "distance": 85.2
+              },
+              {
+                "intersections": [
+                  {
+                    "in": 0,
+                    "entry": [
+                      true
+                    ],
+                    "bearings": [
+                      103
+                    ],
+                    "location": [
+                      20.430001,
+                      42.380003
+                    ]
+                  }
+                ],
+                "driving_side": "right",
+                "geometry": {
+                  "coordinates": [
+                    [
+                      20.430001,
+                      42.380003
+                    ],
+                    [
+                      20.430001,
+                      42.380003
+                    ]
+                  ],
+                  "type": "LineString"
+                },
+                "maneuver": {
+                  "bearing_after": 0,
+                  "bearing_before": 283,
+                  "location": [
+                    20.430001,
+                    42.380003
+                  ],
+                  "type": "arrive"
+                },
+                "name": "Mazllum Lakuci",
+                "mode": "driving",
+                "weight": 0,
+                "duration": 0,
+                "distance": 0
+              }
+            ],
+            "weight": 1559.6,
+            "summary": "Fatmir Nimanaj, Dëshmorët e Prejlepit",
+            "duration": 1559.6,
+            "distance": 21838.3
+          }
+        ],
+        "weight_name": "routability",
+        "geometry": {
+          "coordinates": [
+            [
+              20.28782,
+              42.539935
+            ],
+            [
+              20.287665,
+              42.540168
+            ],
+            [
+              20.287818,
+              42.540203
+            ],
+            [
+              20.287973,
+              42.540198
+            ],
+            [
+              20.288099,
+              42.540186
+            ],
+            [
+              20.288128,
+              42.540165
+            ],
+            [
+              20.288165,
+              42.540153
+            ],
+            [
+              20.288259,
+              42.540054
+            ],
+            [
+              20.288384,
+              42.539992
+            ],
+            [
+              20.288474,
+              42.539877
+            ],
+            [
+              20.288865,
+              42.539358
+            ],
+            [
+              20.288914,
+              42.539292
+            ],
+            [
+              20.289157,
+              42.538985
+            ],
+            [
+              20.28936,
+              42.538728
+            ],
+            [
+              20.289406,
+              42.538592
+            ],
+            [
+              20.291148,
+              42.536327
+            ],
+            [
+              20.291301,
+              42.536133
+            ],
+            [
+              20.291512,
+              42.53586
+            ],
+            [
+              20.291669,
+              42.535649
+            ],
+            [
+              20.291687,
+              42.535625
+            ],
+            [
+              20.291773,
+              42.535507
+            ],
+            [
+              20.291767,
+              42.535491
+            ],
+            [
+              20.291771,
+              42.535468
+            ],
+            [
+              20.291777,
+              42.535459
+            ],
+            [
+              20.291786,
+              42.535447
+            ],
+            [
+              20.291811,
+              42.535433
+            ],
+            [
+              20.291828,
+              42.535429
+            ],
+            [
+              20.29189,
+              42.535352
+            ],
+            [
+              20.291921,
+              42.535314
+            ],
+            [
+              20.292054,
+              42.53514
+            ],
+            [
+              20.292286,
+              42.534848
+            ],
+            [
+              20.292694,
+              42.534304
+            ],
+            [
+              20.292927,
+              42.533998
+            ],
+            [
+              20.293508,
+              42.533234
+            ],
+            [
+              20.293666,
+              42.533033
+            ],
+            [
+              20.293813,
+              42.532844
+            ],
+            [
+              20.293986,
+              42.532614
+            ],
+            [
+              20.29411,
+              42.532451
+            ],
+            [
+              20.294207,
+              42.532322
+            ],
+            [
+              20.294226,
+              42.532295
+            ],
+            [
+              20.294403,
+              42.532052
+            ],
+            [
+              20.294541,
+              42.531861
+            ],
+            [
+              20.294599,
+              42.531786
+            ],
+            [
+              20.294938,
+              42.531348
+            ],
+            [
+              20.295077,
+              42.531172
+            ],
+            [
+              20.295106,
+              42.531135
+            ],
+            [
+              20.295153,
+              42.531082
+            ],
+            [
+              20.295197,
+              42.53102
+            ],
+            [
+              20.295195,
+              42.530993
+            ],
+            [
+              20.295207,
+              42.530967
+            ],
+            [
+              20.295227,
+              42.530948
+            ],
+            [
+              20.295255,
+              42.530935
+            ],
+            [
+              20.295265,
+              42.530934
+            ],
+            [
+              20.295328,
+              42.530865
+            ],
+            [
+              20.295387,
+              42.530793
+            ],
+            [
+              20.295566,
+              42.530531
+            ],
+            [
+              20.295782,
+              42.530253
+            ],
+            [
+              20.295987,
+              42.530011
+            ],
+            [
+              20.296175,
+              42.52982
+            ],
+            [
+              20.296626,
+              42.529384
+            ],
+            [
+              20.296752,
+              42.529257
+            ],
+            [
+              20.296749,
+              42.529245
+            ],
+            [
+              20.296746,
+              42.529234
+            ],
+            [
+              20.296749,
+              42.529211
+            ],
+            [
+              20.296762,
+              42.52919
+            ],
+            [
+              20.296787,
+              42.529171
+            ],
+            [
+              20.296819,
+              42.52916
+            ],
+            [
+              20.296835,
+              42.529159
+            ],
+            [
+              20.296892,
+              42.529127
+            ],
+            [
+              20.296954,
+              42.529078
+            ],
+            [
+              20.297319,
+              42.528755
+            ],
+            [
+              20.29794,
+              42.528181
+            ],
+            [
+              20.298379,
+              42.527758
+            ],
+            [
+              20.298646,
+              42.5275
+            ],
+            [
+              20.29903,
+              42.52712
+            ],
+            [
+              20.299194,
+              42.526966
+            ],
+            [
+              20.299518,
+              42.526664
+            ],
+            [
+              20.299655,
+              42.526533
+            ],
+            [
+              20.299745,
+              42.526443
+            ],
+            [
+              20.299948,
+              42.52621
+            ],
+            [
+              20.300089,
+              42.526038
+            ],
+            [
+              20.300308,
+              42.525769
+            ],
+            [
+              20.300487,
+              42.525534
+            ],
+            [
+              20.300775,
+              42.52514
+            ],
+            [
+              20.301211,
+              42.524567
+            ],
+            [
+              20.301567,
+              42.524132
+            ],
+            [
+              20.301745,
+              42.523925
+            ],
+            [
+              20.302046,
+              42.523582
+            ],
+            [
+              20.302179,
+              42.523432
+            ],
+            [
+              20.302381,
+              42.523205
+            ],
+            [
+              20.302638,
+              42.522944
+            ],
+            [
+              20.302712,
+              42.522869
+            ],
+            [
+              20.302931,
+              42.522653
+            ],
+            [
+              20.303015,
+              42.522569
+            ],
+            [
+              20.303055,
+              42.522528
+            ],
+            [
+              20.303169,
+              42.522394
+            ],
+            [
+              20.303164,
+              42.522369
+            ],
+            [
+              20.303172,
+              42.522344
+            ],
+            [
+              20.303191,
+              42.522322
+            ],
+            [
+              20.303218,
+              42.522305
+            ],
+            [
+              20.303252,
+              42.522297
+            ],
+            [
+              20.303287,
+              42.522297
+            ],
+            [
+              20.303413,
+              42.522192
+            ],
+            [
+              20.303494,
+              42.522121
+            ],
+            [
+              20.303577,
+              42.522039
+            ],
+            [
+              20.303678,
+              42.521927
+            ],
+            [
+              20.303796,
+              42.521788
+            ],
+            [
+              20.303883,
+              42.521669
+            ],
+            [
+              20.303964,
+              42.521551
+            ],
+            [
+              20.304083,
+              42.521463
+            ],
+            [
+              20.304459,
+              42.520859
+            ],
+            [
+              20.304582,
+              42.520686
+            ],
+            [
+              20.304739,
+              42.520464
+            ],
+            [
+              20.304903,
+              42.520223
+            ],
+            [
+              20.305093,
+              42.519936
+            ],
+            [
+              20.305313,
+              42.519616
+            ],
+            [
+              20.30548,
+              42.519349
+            ],
+            [
+              20.305512,
+              42.519285
+            ],
+            [
+              20.305607,
+              42.5191
+            ],
+            [
+              20.305748,
+              42.518787
+            ],
+            [
+              20.305868,
+              42.518477
+            ],
+            [
+              20.305943,
+              42.518248
+            ],
+            [
+              20.306525,
+              42.516477
+            ],
+            [
+              20.30661,
+              42.516307
+            ],
+            [
+              20.307094,
+              42.51533
+            ],
+            [
+              20.307494,
+              42.514596
+            ],
+            [
+              20.308697,
+              42.512488
+            ],
+            [
+              20.308874,
+              42.512178
+            ],
+            [
+              20.309794,
+              42.510651
+            ],
+            [
+              20.310667,
+              42.509152
+            ],
+            [
+              20.311405,
+              42.507711
+            ],
+            [
+              20.311914,
+              42.506424
+            ],
+            [
+              20.312949,
+              42.504763
+            ],
+            [
+              20.313622,
+              42.503771
+            ],
+            [
+              20.315154,
+              42.50128
+            ],
+            [
+              20.315454,
+              42.500814
+            ],
+            [
+              20.316024,
+              42.49993
+            ],
+            [
+              20.316144,
+              42.49975
+            ],
+            [
+              20.316316,
+              42.499492
+            ],
+            [
+              20.316612,
+              42.498962
+            ],
+            [
+              20.316773,
+              42.498675
+            ],
+            [
+              20.317152,
+              42.497743
+            ],
+            [
+              20.317485,
+              42.496926
+            ],
+            [
+              20.317506,
+              42.496872
+            ],
+            [
+              20.317786,
+              42.496159
+            ],
+            [
+              20.317928,
+              42.495843
+            ],
+            [
+              20.31817,
+              42.495561
+            ],
+            [
+              20.318646,
+              42.495217
+            ],
+            [
+              20.318967,
+              42.495019
+            ],
+            [
+              20.319654,
+              42.494593
+            ],
+            [
+              20.319734,
+              42.494532
+            ],
+            [
+              20.320405,
+              42.493737
+            ],
+            [
+              20.320845,
+              42.493223
+            ],
+            [
+              20.321504,
+              42.492432
+            ],
+            [
+              20.321821,
+              42.491961
+            ],
+            [
+              20.32212,
+              42.491523
+            ],
+            [
+              20.322356,
+              42.491159
+            ],
+            [
+              20.322577,
+              42.49081
+            ],
+            [
+              20.322751,
+              42.490573
+            ],
+            [
+              20.322935,
+              42.490344
+            ],
+            [
+              20.323184,
+              42.490114
+            ],
+            [
+              20.323677,
+              42.489786
+            ],
+            [
+              20.323763,
+              42.489728
+            ],
+            [
+              20.324574,
+              42.489214
+            ],
+            [
+              20.325106,
+              42.488729
+            ],
+            [
+              20.325166,
+              42.48867
+            ],
+            [
+              20.325674,
+              42.488172
+            ],
+            [
+              20.325959,
+              42.487903
+            ],
+            [
+              20.326553,
+              42.487308
+            ],
+            [
+              20.328441,
+              42.485454
+            ],
+            [
+              20.328603,
+              42.485299
+            ],
+            [
+              20.32916,
+              42.484764
+            ],
+            [
+              20.331564,
+              42.482457
+            ],
+            [
+              20.332338,
+              42.481662
+            ],
+            [
+              20.332685,
+              42.481315
+            ],
+            [
+              20.33307,
+              42.480937
+            ],
+            [
+              20.33447,
+              42.47955
+            ],
+            [
+              20.335625,
+              42.478405
+            ],
+            [
+              20.33624,
+              42.477786
+            ],
+            [
+              20.336626,
+              42.477386
+            ],
+            [
+              20.337523,
+              42.476456
+            ],
+            [
+              20.338796,
+              42.475144
+            ],
+            [
+              20.338943,
+              42.474991
+            ],
+            [
+              20.341035,
+              42.472801
+            ],
+            [
+              20.341699,
+              42.472139
+            ],
+            [
+              20.34204,
+              42.471771
+            ],
+            [
+              20.342412,
+              42.471388
+            ],
+            [
+              20.343183,
+              42.47062
+            ],
+            [
+              20.3442,
+              42.469606
+            ],
+            [
+              20.34479,
+              42.468971
+            ],
+            [
+              20.345073,
+              42.468667
+            ],
+            [
+              20.345734,
+              42.467996
+            ],
+            [
+              20.34597,
+              42.467656
+            ],
+            [
+              20.346141,
+              42.467343
+            ],
+            [
+              20.346665,
+              42.465982
+            ],
+            [
+              20.347218,
+              42.464439
+            ],
+            [
+              20.34729,
+              42.464237
+            ],
+            [
+              20.34772,
+              42.46345
+            ],
+            [
+              20.347776,
+              42.46336
+            ],
+            [
+              20.348058,
+              42.463055
+            ],
+            [
+              20.349625,
+              42.461641
+            ],
+            [
+              20.350529,
+              42.460813
+            ],
+            [
+              20.35078,
+              42.460583
+            ],
+            [
+              20.351324,
+              42.460085
+            ],
+            [
+              20.351866,
+              42.459588
+            ],
+            [
+              20.35221,
+              42.459285
+            ],
+            [
+              20.352659,
+              42.458847
+            ],
+            [
+              20.354544,
+              42.457016
+            ],
+            [
+              20.35548,
+              42.456191
+            ],
+            [
+              20.355676,
+              42.456018
+            ],
+            [
+              20.356186,
+              42.455504
+            ],
+            [
+              20.35691,
+              42.454772
+            ],
+            [
+              20.357006,
+              42.454676
+            ],
+            [
+              20.357396,
+              42.454248
+            ],
+            [
+              20.358625,
+              42.452903
+            ],
+            [
+              20.359022,
+              42.452467
+            ],
+            [
+              20.359624,
+              42.451813
+            ],
+            [
+              20.359943,
+              42.451463
+            ],
+            [
+              20.360231,
+              42.451151
+            ],
+            [
+              20.360545,
+              42.450809
+            ],
+            [
+              20.360705,
+              42.450636
+            ],
+            [
+              20.36104,
+              42.450272
+            ],
+            [
+              20.361487,
+              42.449787
+            ],
+            [
+              20.362046,
+              42.449082
+            ],
+            [
+              20.362542,
+              42.448501
+            ],
+            [
+              20.362774,
+              42.448053
+            ],
+            [
+              20.363507,
+              42.446637
+            ],
+            [
+              20.363747,
+              42.44612
+            ],
+            [
+              20.364473,
+              42.444828
+            ],
+            [
+              20.365289,
+              42.443878
+            ],
+            [
+              20.365956,
+              42.443049
+            ],
+            [
+              20.36599,
+              42.443007
+            ],
+            [
+              20.366018,
+              42.442972
+            ],
+            [
+              20.36709,
+              42.441592
+            ],
+            [
+              20.369434,
+              42.438665
+            ],
+            [
+              20.370052,
+              42.438006
+            ],
+            [
+              20.370911,
+              42.437417
+            ],
+            [
+              20.371941,
+              42.436828
+            ],
+            [
+              20.37307,
+              42.436236
+            ],
+            [
+              20.373719,
+              42.435896
+            ],
+            [
+              20.373999,
+              42.43575
+            ],
+            [
+              20.374096,
+              42.435699
+            ],
+            [
+              20.374601,
+              42.435434
+            ],
+            [
+              20.377574,
+              42.433908
+            ],
+            [
+              20.37782,
+              42.433787
+            ],
+            [
+              20.378169,
+              42.433607
+            ],
+            [
+              20.378367,
+              42.433504
+            ],
+            [
+              20.379339,
+              42.433002
+            ],
+            [
+              20.380738,
+              42.432203
+            ],
+            [
+              20.381656,
+              42.431635
+            ],
+            [
+              20.38224,
+              42.431272
+            ],
+            [
+              20.382669,
+              42.430965
+            ],
+            [
+              20.382745,
+              42.430911
+            ],
+            [
+              20.382798,
+              42.430873
+            ],
+            [
+              20.382889,
+              42.430808
+            ],
+            [
+              20.383785,
+              42.430163
+            ],
+            [
+              20.383822,
+              42.430136
+            ],
+            [
+              20.383935,
+              42.43005
+            ],
+            [
+              20.38417,
+              42.429872
+            ],
+            [
+              20.384386,
+              42.429707
+            ],
+            [
+              20.38533,
+              42.42915
+            ],
+            [
+              20.386575,
+              42.42844
+            ],
+            [
+              20.386858,
+              42.428291
+            ],
+            [
+              20.387296,
+              42.42806
+            ],
+            [
+              20.387587,
+              42.427827
+            ],
+            [
+              20.38789,
+              42.427481
+            ],
+            [
+              20.388026,
+              42.427247
+            ],
+            [
+              20.388262,
+              42.426842
+            ],
+            [
+              20.388678,
+              42.42614
+            ],
+            [
+              20.38874,
+              42.426053
+            ],
+            [
+              20.388782,
+              42.425993
+            ],
+            [
+              20.388918,
+              42.42576
+            ],
+            [
+              20.389115,
+              42.425543
+            ],
+            [
+              20.389183,
+              42.425469
+            ],
+            [
+              20.389321,
+              42.425317
+            ],
+            [
+              20.389878,
+              42.424787
+            ],
+            [
+              20.390061,
+              42.424613
+            ],
+            [
+              20.390154,
+              42.424525
+            ],
+            [
+              20.391131,
+              42.423637
+            ],
+            [
+              20.39167,
+              42.42313
+            ],
+            [
+              20.391939,
+              42.422878
+            ],
+            [
+              20.392873,
+              42.422018
+            ],
+            [
+              20.393107,
+              42.42179
+            ],
+            [
+              20.39318,
+              42.421715
+            ],
+            [
+              20.393327,
+              42.421564
+            ],
+            [
+              20.39365,
+              42.421262
+            ],
+            [
+              20.394454,
+              42.420499
+            ],
+            [
+              20.395201,
+              42.419815
+            ],
+            [
+              20.396586,
+              42.418558
+            ],
+            [
+              20.396772,
+              42.41839
+            ],
+            [
+              20.397131,
+              42.418084
+            ],
+            [
+              20.398161,
+              42.417228
+            ],
+            [
+              20.398317,
+              42.417063
+            ],
+            [
+              20.398365,
+              42.417011
+            ],
+            [
+              20.398661,
+              42.416579
+            ],
+            [
+              20.39876,
+              42.416371
+            ],
+            [
+              20.399012,
+              42.415851
+            ],
+            [
+              20.399394,
+              42.415087
+            ],
+            [
+              20.399537,
+              42.414801
+            ],
+            [
+              20.399629,
+              42.41461
+            ],
+            [
+              20.399667,
+              42.414533
+            ],
+            [
+              20.399719,
+              42.414426
+            ],
+            [
+              20.399735,
+              42.414393
+            ],
+            [
+              20.399971,
+              42.413916
+            ],
+            [
+              20.400306,
+              42.413407
+            ],
+            [
+              20.400342,
+              42.413368
+            ],
+            [
+              20.400382,
+              42.413325
+            ],
+            [
+              20.400636,
+              42.413067
+            ],
+            [
+              20.401192,
+              42.412593
+            ],
+            [
+              20.401505,
+              42.412339
+            ],
+            [
+              20.401821,
+              42.412083
+            ],
+            [
+              20.402723,
+              42.411322
+            ],
+            [
+              20.403257,
+              42.410862
+            ],
+            [
+              20.40417,
+              42.41011
+            ],
+            [
+              20.404693,
+              42.409671
+            ],
+            [
+              20.405237,
+              42.409213
+            ],
+            [
+              20.405334,
+              42.409132
+            ],
+            [
+              20.40547,
+              42.409025
+            ],
+            [
+              20.405664,
+              42.408862
+            ],
+            [
+              20.4059,
+              42.408663
+            ],
+            [
+              20.40639,
+              42.408229
+            ],
+            [
+              20.406434,
+              42.40819
+            ],
+            [
+              20.406779,
+              42.407908
+            ],
+            [
+              20.407079,
+              42.407652
+            ],
+            [
+              20.407316,
+              42.407449
+            ],
+            [
+              20.407465,
+              42.407329
+            ],
+            [
+              20.407949,
+              42.406935
+            ],
+            [
+              20.408381,
+              42.406575
+            ],
+            [
+              20.408662,
+              42.406338
+            ],
+            [
+              20.409309,
+              42.405808
+            ],
+            [
+              20.409675,
+              42.405511
+            ],
+            [
+              20.409707,
+              42.405485
+            ],
+            [
+              20.41127,
+              42.404175
+            ],
+            [
+              20.412008,
+              42.403576
+            ],
+            [
+              20.412488,
+              42.40316
+            ],
+            [
+              20.413036,
+              42.4027
+            ],
+            [
+              20.413623,
+              42.402214
+            ],
+            [
+              20.414181,
+              42.40175
+            ],
+            [
+              20.414487,
+              42.401479
+            ],
+            [
+              20.41455,
+              42.401424
+            ],
+            [
+              20.414622,
+              42.401364
+            ],
+            [
+              20.415423,
+              42.400693
+            ],
+            [
+              20.415765,
+              42.400415
+            ],
+            [
+              20.416329,
+              42.39994
+            ],
+            [
+              20.41636,
+              42.399914
+            ],
+            [
+              20.416672,
+              42.399654
+            ],
+            [
+              20.41732,
+              42.399114
+            ],
+            [
+              20.417734,
+              42.398755
+            ],
+            [
+              20.418526,
+              42.398028
+            ],
+            [
+              20.418654,
+              42.397911
+            ],
+            [
+              20.418735,
+              42.397794
+            ],
+            [
+              20.418805,
+              42.397704
+            ],
+            [
+              20.41936,
+              42.397108
+            ],
+            [
+              20.419535,
+              42.396915
+            ],
+            [
+              20.419881,
+              42.396551
+            ],
+            [
+              20.423303,
+              42.392952
+            ],
+            [
+              20.423994,
+              42.392263
+            ],
+            [
+              20.423981,
+              42.392233
+            ],
+            [
+              20.423981,
+              42.392202
+            ],
+            [
+              20.423995,
+              42.392172
+            ],
+            [
+              20.424021,
+              42.392148
+            ],
+            [
+              20.424056,
+              42.392131
+            ],
+            [
+              20.424097,
+              42.392123
+            ],
+            [
+              20.424139,
+              42.392125
+            ],
+            [
+              20.424152,
+              42.39213
+            ],
+            [
+              20.424292,
+              42.392047
+            ],
+            [
+              20.424821,
+              42.391575
+            ],
+            [
+              20.4249,
+              42.391497
+            ],
+            [
+              20.425258,
+              42.391154
+            ],
+            [
+              20.425763,
+              42.39059
+            ],
+            [
+              20.426431,
+              42.389772
+            ],
+            [
+              20.426662,
+              42.389394
+            ],
+            [
+              20.426913,
+              42.388923
+            ],
+            [
+              20.427229,
+              42.388291
+            ],
+            [
+              20.427318,
+              42.388116
+            ],
+            [
+              20.427621,
+              42.387486
+            ],
+            [
+              20.427679,
+              42.387303
+            ],
+            [
+              20.42779,
+              42.386843
+            ],
+            [
+              20.427825,
+              42.38667
+            ],
+            [
+              20.427867,
+              42.386425
+            ],
+            [
+              20.427921,
+              42.385403
+            ],
+            [
+              20.427931,
+              42.385265
+            ],
+            [
+              20.427963,
+              42.385096
+            ],
+            [
+              20.427991,
+              42.384966
+            ],
+            [
+              20.428036,
+              42.384821
+            ],
+            [
+              20.428085,
+              42.384729
+            ],
+            [
+              20.428144,
+              42.384645
+            ],
+            [
+              20.428288,
+              42.384498
+            ],
+            [
+              20.42838,
+              42.384425
+            ],
+            [
+              20.428463,
+              42.38436
+            ],
+            [
+              20.428652,
+              42.384239
+            ],
+            [
+              20.429261,
+              42.383904
+            ],
+            [
+              20.42954,
+              42.383735
+            ],
+            [
+              20.429704,
+              42.383632
+            ],
+            [
+              20.429925,
+              42.3835
+            ],
+            [
+              20.430034,
+              42.383441
+            ],
+            [
+              20.430242,
+              42.383335
+            ],
+            [
+              20.430529,
+              42.382697
+            ],
+            [
+              20.430626,
+              42.38238
+            ],
+            [
+              20.430738,
+              42.381971
+            ],
+            [
+              20.430858,
+              42.381401
+            ],
+            [
+              20.430893,
+              42.381123
+            ],
+            [
+              20.430992,
+              42.380076
+            ],
+            [
+              20.430847,
+              42.380094
+            ],
+            [
+              20.430686,
+              42.380089
+            ],
+            [
+              20.430574,
+              42.380051
+            ],
+            [
+              20.430491,
+              42.380012
+            ],
+            [
+              20.430408,
+              42.379982
+            ],
+            [
+              20.430263,
+              42.379969
+            ],
+            [
+              20.430136,
+              42.379979
+            ],
+            [
+              20.430001,
+              42.380003
+            ]
+          ],
+          "type": "LineString"
+        },
+        "weight": 1559.6,
+        "duration": 1559.6,
+        "distance": 21838.3
+      }
+    ],
+    "waypoints": [
+      {
+        "hint": "CuAShgKdWpVFAAAAEgAAAAAAAABAAAAA8sTmQc5z6UAAAAAAgeLVQUUAAAASAAAAAAAAAEAAAABjKwEATJE1AZ8biQIAkjUB4BuJAgAAnwkAAAAA",
+        "location": [
+          20.28782,
+          42.539935
+        ],
+        "name": "",
+        "distance": 16.45832585
+      },
+      {
+        "hint": "rsLAiMN9nIkoAAAAAwAAAK4AAABqAAAA-vE2QeJOFj-NkEFCoTbrQSgAAAADAAAArgAAAGoAAABjKwEAsbw3AeOqhgKwvDcB4KqGAgoAvxEAAAAA",
+        "location": [
+          20.430001,
+          42.380003
+        ],
+        "name": "Mazllum Lakuci",
+        "distance": 0.3432690295
+      }
+    ]
+  }
+}

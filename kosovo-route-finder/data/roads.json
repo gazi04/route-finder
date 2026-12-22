@@ -3,470 +3,570 @@
     "id": "prishtine-fushe_kosove-1",
     "from": "prishtine",
     "to": "fushe_kosove",
-    "km": null,
+    "km": 8.3,
     "type": "main",
     "base_traffic": "high",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N9",
+    "source": "osrm"
+  },
+  {
+    "id": "prishtine-fushe_kosove-2",
+    "from": "prishtine",
+    "to": "fushe_kosove",
+    "km": 12.0,
+    "type": "main",
+    "base_traffic": "high",
+    "ref": "N9",
+    "source": "osrm"
   },
   {
     "id": "prishtine-obiliq-1",
     "from": "prishtine",
     "to": "obiliq",
-    "km": null,
+    "km": 13.4,
     "type": "main",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N2",
+    "source": "osrm"
   },
   {
     "id": "prishtine-podujeve-1",
     "from": "prishtine",
     "to": "podujeve",
-    "km": null,
+    "km": 30.7,
     "type": "main",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N25",
+    "source": "osrm"
   },
   {
     "id": "prishtine-lipjan-1",
     "from": "prishtine",
     "to": "lipjan",
-    "km": null,
+    "km": 17.6,
     "type": "main",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N25",
+    "source": "osrm"
+  },
+  {
+    "id": "prishtine-lipjan-2",
+    "from": "prishtine",
+    "to": "lipjan",
+    "km": 21.1,
+    "type": "highway",
+    "base_traffic": "medium",
+    "ref": "R6",
+    "source": "osrm"
   },
   {
     "id": "prishtine-ferizaj-1",
     "from": "prishtine",
     "to": "ferizaj",
-    "km": null,
+    "km": 45.7,
     "type": "highway",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R6",
+    "source": "osrm"
   },
   {
     "id": "prishtine-gjilan-1",
     "from": "prishtine",
     "to": "gjilan",
-    "km": null,
+    "km": 48.2,
     "type": "main",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N25.2",
+    "source": "osrm"
+  },
+  {
+    "id": "prishtine-gjilan-2",
+    "from": "prishtine",
+    "to": "gjilan",
+    "km": 69.9,
+    "type": "highway",
+    "base_traffic": "medium",
+    "ref": "R6",
+    "source": "osrm"
   },
   {
     "id": "prishtine-novoberde-1",
     "from": "prishtine",
     "to": "novoberde",
-    "km": null,
-    "type": "regional",
+    "km": 39.8,
+    "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N25.2",
+    "source": "osrm"
+  },
+  {
+    "id": "prishtine-novoberde-2",
+    "from": "prishtine",
+    "to": "novoberde",
+    "km": 42.2,
+    "type": "main",
+    "base_traffic": "low",
+    "ref": "N9",
+    "source": "osrm"
   },
   {
     "id": "prishtine-suhareke-1",
     "from": "prishtine",
     "to": "suhareke",
-    "km": null,
+    "km": 63.2,
     "type": "highway",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R7",
+    "source": "osrm"
   },
   {
     "id": "fushe_kosove-drenas-1",
     "from": "fushe_kosove",
     "to": "drenas",
-    "km": null,
+    "km": 21.3,
     "type": "main",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N9",
+    "source": "osrm"
   },
   {
     "id": "fushe_kosove-lipjan-1",
     "from": "fushe_kosove",
     "to": "lipjan",
-    "km": null,
-    "type": "main",
+    "km": 16.8,
+    "type": "highway",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R6",
+    "source": "osrm"
   },
   {
     "id": "obiliq-vushtrri-1",
     "from": "obiliq",
     "to": "vushtrri",
-    "km": null,
+    "km": 22.4,
     "type": "main",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N2",
+    "source": "osrm"
   },
   {
     "id": "vushtrri-mitrovice-1",
     "from": "vushtrri",
     "to": "mitrovice",
-    "km": null,
+    "km": 15.0,
     "type": "main",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N2",
+    "source": "osrm"
+  },
+  {
+    "id": "vushtrri-mitrovice-2",
+    "from": "vushtrri",
+    "to": "mitrovice",
+    "km": 13.5,
+    "type": "regional",
+    "base_traffic": "medium",
+    "ref": "R220",
+    "source": "osrm"
   },
   {
     "id": "mitrovice-skenderaj-1",
     "from": "mitrovice",
     "to": "skenderaj",
-    "km": null,
+    "km": 22.9,
     "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N2.1",
+    "source": "osrm"
   },
   {
     "id": "mitrovice-zubin_potok-1",
     "from": "mitrovice",
     "to": "zubin_potok",
-    "km": null,
-    "type": "regional",
+    "km": 19.1,
+    "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N2",
+    "source": "osrm"
   },
   {
     "id": "mitrovice-leposaviq-1",
     "from": "mitrovice",
     "to": "leposaviq",
-    "km": null,
+    "km": 33.6,
     "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N22.3",
+    "source": "osrm"
   },
   {
     "id": "podujeve-mitrovice-1",
     "from": "podujeve",
     "to": "mitrovice",
-    "km": null,
+    "km": 45.5,
     "type": "regional",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R129",
+    "source": "osrm"
   },
   {
     "id": "skenderaj-drenas-1",
     "from": "skenderaj",
     "to": "drenas",
-    "km": null,
-    "type": "main",
+    "km": 18.0,
+    "type": "regional",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R102",
+    "source": "osrm"
   },
   {
     "id": "skenderaj-istog-1",
     "from": "skenderaj",
     "to": "istog",
-    "km": null,
-    "type": "regional",
+    "km": 32.5,
+    "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N2.1",
+    "source": "osrm"
   },
   {
     "id": "drenas-kline-1",
     "from": "drenas",
     "to": "kline",
-    "km": null,
+    "km": 40.0,
     "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N9",
+    "source": "osrm"
   },
   {
     "id": "drenas-malisheve-1",
     "from": "drenas",
     "to": "malisheve",
-    "km": null,
+    "km": 30.7,
+    "type": "highway",
+    "base_traffic": "low",
+    "ref": "R7",
+    "source": "osrm"
+  },
+  {
+    "id": "drenas-malisheve-2",
+    "from": "drenas",
+    "to": "malisheve",
+    "km": 25.7,
     "type": "regional",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R110",
+    "source": "osrm"
   },
   {
     "id": "kline-peje-1",
     "from": "kline",
     "to": "peje",
-    "km": null,
+    "km": 30.8,
     "type": "main",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N9",
+    "source": "osrm"
   },
   {
     "id": "kline-istog-1",
     "from": "kline",
     "to": "istog",
-    "km": null,
+    "km": 22.6,
     "type": "regional",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R104",
+    "source": "osrm"
   },
   {
     "id": "kline-gjakove-1",
     "from": "kline",
     "to": "gjakove",
-    "km": null,
+    "km": 36.0,
     "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N9.1",
+    "source": "osrm"
   },
   {
     "id": "istog-peje-1",
     "from": "istog",
     "to": "peje",
-    "km": null,
+    "km": 25.5,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": "R103A",
+    "source": "osrm"
+  },
+  {
+    "id": "istog-peje-2",
+    "from": "istog",
+    "to": "peje",
+    "km": 25.3,
     "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N2.1",
+    "source": "osrm"
   },
   {
     "id": "peje-decan-1",
     "from": "peje",
     "to": "decan",
-    "km": null,
+    "km": 14.5,
     "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N2.1",
+    "source": "osrm"
   },
   {
     "id": "decan-gjakove-1",
     "from": "decan",
     "to": "gjakove",
-    "km": null,
-    "type": "main",
+    "km": 21.8,
+    "type": "regional",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R107",
+    "source": "osrm"
   },
   {
     "id": "gjakove-rahovec-1",
     "from": "gjakove",
     "to": "rahovec",
-    "km": null,
-    "type": "main",
+    "km": 21.8,
+    "type": "regional",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R107",
+    "source": "osrm"
   },
   {
     "id": "gjakove-prizren-1",
     "from": "gjakove",
     "to": "prizren",
-    "km": null,
-    "type": "main",
+    "km": 35.9,
+    "type": "regional",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R107",
+    "source": "osrm"
   },
   {
     "id": "rahovec-malisheve-1",
     "from": "rahovec",
     "to": "malisheve",
-    "km": null,
+    "km": 16.2,
     "type": "regional",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R110",
+    "source": "osrm"
   },
   {
     "id": "rahovec-prizren-1",
     "from": "rahovec",
     "to": "prizren",
-    "km": null,
-    "type": "main",
+    "km": 27.3,
+    "type": "regional",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R107",
+    "source": "osrm"
   },
   {
     "id": "malisheve-suhareke-1",
     "from": "malisheve",
     "to": "suhareke",
-    "km": null,
-    "type": "regional",
+    "km": 23.5,
+    "type": "highway",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R7",
+    "source": "osrm"
   },
   {
     "id": "suhareke-prizren-1",
     "from": "suhareke",
     "to": "prizren",
-    "km": null,
+    "km": 24.8,
     "type": "highway",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R7",
+    "source": "osrm"
   },
   {
     "id": "suhareke-shtime-1",
     "from": "suhareke",
     "to": "shtime",
-    "km": null,
-    "type": "regional",
+    "km": 29.0,
+    "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N25",
+    "source": "osrm"
   },
   {
     "id": "shtime-lipjan-1",
     "from": "shtime",
     "to": "lipjan",
-    "km": null,
-    "type": "regional",
+    "km": 12.8,
+    "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N25",
+    "source": "osrm"
   },
   {
     "id": "shtime-ferizaj-1",
     "from": "shtime",
     "to": "ferizaj",
-    "km": null,
+    "km": 13.1,
     "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N25.3",
+    "source": "osrm"
   },
   {
     "id": "lipjan-ferizaj-1",
     "from": "lipjan",
     "to": "ferizaj",
-    "km": null,
-    "type": "main",
+    "km": 21.8,
+    "type": "regional",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R207",
+    "source": "osrm"
+  },
+  {
+    "id": "lipjan-ferizaj-2",
+    "from": "lipjan",
+    "to": "ferizaj",
+    "km": 32.4,
+    "type": "highway",
+    "base_traffic": "medium",
+    "ref": "R6",
+    "source": "osrm"
   },
   {
     "id": "ferizaj-kacanik-1",
     "from": "ferizaj",
     "to": "kacanik",
-    "km": null,
-    "type": "highway",
+    "km": 19.5,
+    "type": "main",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N2",
+    "source": "osrm"
   },
   {
     "id": "kacanik-han_i_elezit-1",
     "from": "kacanik",
     "to": "han_i_elezit",
-    "km": null,
-    "type": "highway",
+    "km": 12.0,
+    "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N2",
+    "source": "osrm"
   },
   {
     "id": "ferizaj-shterpce-1",
     "from": "ferizaj",
     "to": "shterpce",
-    "km": null,
+    "km": 24.5,
     "type": "regional",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R115",
+    "source": "osrm"
   },
   {
     "id": "shterpce-prizren-1",
     "from": "shterpce",
     "to": "prizren",
-    "km": null,
+    "km": 41.1,
     "type": "regional",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R115",
+    "source": "osrm"
   },
   {
     "id": "prizren-dragash-1",
     "from": "prizren",
     "to": "dragash",
-    "km": null,
+    "km": 33.2,
     "type": "regional",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R222",
+    "source": "osrm"
+  },
+  {
+    "id": "prizren-dragash-2",
+    "from": "prizren",
+    "to": "dragash",
+    "km": 33.6,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": "R113",
+    "source": "osrm"
   },
   {
     "id": "ferizaj-viti-1",
     "from": "ferizaj",
     "to": "viti",
-    "km": null,
+    "km": 21.0,
+    "type": "regional",
+    "base_traffic": "low",
+    "ref": "R122",
+    "source": "osrm"
+  },
+  {
+    "id": "ferizaj-viti-2",
+    "from": "ferizaj",
+    "to": "viti",
+    "km": 23.3,
     "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N25.3",
+    "source": "osrm"
   },
   {
     "id": "ferizaj-gjilan-1",
     "from": "ferizaj",
     "to": "gjilan",
-    "km": null,
+    "km": 34.3,
     "type": "main",
     "base_traffic": "medium",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N25.3",
+    "source": "osrm"
   },
   {
     "id": "gjilan-viti-1",
     "from": "gjilan",
     "to": "viti",
-    "km": null,
+    "km": 19.8,
     "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N25.3",
+    "source": "osrm"
   },
   {
     "id": "gjilan-kamenice-1",
     "from": "gjilan",
     "to": "kamenice",
-    "km": null,
+    "km": 21.3,
     "type": "main",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "N25.3",
+    "source": "osrm"
   },
   {
     "id": "gjilan-novoberde-1",
     "from": "gjilan",
     "to": "novoberde",
-    "km": null,
+    "km": 24.8,
     "type": "regional",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R309",
+    "source": "osrm"
   },
   {
     "id": "novoberde-kamenice-1",
     "from": "novoberde",
     "to": "kamenice",
-    "km": null,
+    "km": 22.2,
     "type": "regional",
     "base_traffic": "low",
-    "ref": null,
-    "source": "placeholder"
+    "ref": "R123",
+    "source": "osrm"
   }
 ]

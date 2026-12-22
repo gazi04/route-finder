@@ -11,10 +11,10 @@ from kosovo_route_finder.enums import CostMode, RoadSource, Scenario
 from kosovo_route_finder.graph import (
     RoadNetwork,
     build_network,
-    load_network,
     make_view,
     placeholder_km,
 )
+from kosovo_route_finder.traffic import edge_minutes
 from reference import ALL_CONFIGS, CONFIG_IDS
 from toy import city, parallel_roads_network, road
 
@@ -23,7 +23,8 @@ from toy import city, parallel_roads_network, road
 
 def test_real_data_loads(network: RoadNetwork) -> None:
     assert len(network.cities) == 30
-    assert len(network.roads) == 47
+    assert len(network.roads_by_pair) == 47, "one or more roads for each of the 47 pairs"
+    assert len(network.roads) >= 47
     assert network.cities["prishtine"].name == "Prishtinë"
 
 
@@ -39,16 +40,25 @@ def test_every_road_at_least_straight_line(network: RoadNetwork) -> None:
 def test_placeholders_are_flagged(network: RoadNetwork) -> None:
     for r in network.roads.values():
         assert r.km_is_placeholder == (r.source is RoadSource.PLACEHOLDER)
-    # Until the OSRM tool runs, every road is a placeholder.
-    assert all(r.km_is_placeholder for r in network.roads.values())
 
 
 def test_placeholder_warning_logged_once(caplog: pytest.LogCaptureFixture) -> None:
+    cities = [city("a", 42.0, 21.0), city("b", 42.1, 21.0), city("c", 42.2, 21.0)]
+    roads = [
+        road("a-b-1", "a", "b", None),
+        road("b-c-1", "b", "c", None),
+        road("a-c-1", "a", "c", 30),
+    ]
     with caplog.at_level(logging.WARNING, logger="kosovo_route_finder.graph"):
-        load_network()
+        build_network(cities, roads)
     warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
     assert len(warnings) == 1
-    assert "47 of 47 roads have no km" in warnings[0].getMessage()
+    assert "2 of 3 roads have no km" in warnings[0].getMessage()
+
+
+def test_real_data_has_no_placeholders_left(network: RoadNetwork) -> None:
+    """Since the OSRM run (2026-12-22, D-035) every road has a real km."""
+    assert not any(r.km_is_placeholder for r in network.roads.values())
 
 
 # --- placeholder km ----------------------------------------------------------
@@ -129,12 +139,14 @@ def test_view_is_symmetric_and_sorted(
 
 
 def test_distance_mode_minutes_use_normal_traffic(network: RoadNetwork) -> None:
-    normal = make_view(network, CostMode.TIME, Scenario.NORMAL)
+    """D-018. Compared per road: distance and time mode may pick different parallel roads."""
     for scenario in Scenario:
         dist = make_view(network, CostMode.DISTANCE, scenario)
         for u in dist.nodes:
             for v in dist.neighbors(u):
-                assert dist.minutes(u, v) == normal.minutes(u, v)
+                r = network.roads[dist.road_between(u, v)]
+                expected = edge_minutes(r.km, r.type, r.base_traffic, r.endpoints, Scenario.NORMAL)
+                assert dist.minutes(u, v) == expected
 
 
 def test_rush_hour_slows_big_city_roads_only(network: RoadNetwork) -> None:
@@ -147,6 +159,7 @@ def test_rush_hour_slows_big_city_roads_only(network: RoadNetwork) -> None:
 
 
 def test_closing_a_road_returns_new_view_and_keeps_base(network: RoadNetwork) -> None:
+    n_roads = len(network.roads)
     before = make_view(network, CostMode.DISTANCE, Scenario.NORMAL)
     closed = make_view(network, CostMode.DISTANCE, Scenario.NORMAL, {"ferizaj-kacanik-1"})
     assert closed is not before
@@ -155,7 +168,7 @@ def test_closing_a_road_returns_new_view_and_keeps_base(network: RoadNetwork) ->
     assert "kacanik" not in closed.neighbors("ferizaj")
     assert before.has_edge("ferizaj", "kacanik")
     assert "ferizaj-kacanik-1" in network.roads
-    assert len(network.roads) == 47
+    assert len(network.roads) == n_roads
 
 
 def test_closing_a_bridge_disconnects(network: RoadNetwork) -> None:
