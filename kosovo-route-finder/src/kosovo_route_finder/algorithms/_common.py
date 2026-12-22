@@ -74,10 +74,11 @@ class MemoryMeter:
 
 
 class Tracer:
-    """Collects trace steps. ``enabled`` is False when recording is off or the cap is reached.
+    """Collects trace steps, at most ``max_steps`` of them.
 
     Algorithms check ``enabled`` before building frontier lists, so a disabled tracer costs
-    almost nothing. Adding a step past the cap marks the trace as truncated.
+    almost nothing. ``enabled`` stays True until a step is offered past the cap: that step is
+    dropped, the trace is marked truncated, and from then on ``enabled`` is False.
     """
 
     __slots__ = ("_names", "_record", "max_steps", "steps", "truncated")
@@ -93,7 +94,7 @@ class Tracer:
 
     @property
     def enabled(self) -> bool:
-        return self._record and len(self.steps) < self.max_steps
+        return self._record and not self.truncated
 
     def name(self, cid: str) -> str:
         """Display name of a city, for notes."""

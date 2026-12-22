@@ -75,8 +75,12 @@ def test_disabled_tracer_records_nothing(view: SearchGraph) -> None:
 
 def test_tracer_cap_truncates(view: SearchGraph) -> None:
     t = Tracer(view, max_steps=2)
-    for _ in range(3):
+    for _ in range(2):
         t.add(Event.EXPAND, "prishtine", [], [], "x")
+    assert len(t.steps) == 2
+    assert not t.truncated  # exactly at the cap: nothing lost yet
+    assert t.enabled  # so the next step is still offered, which marks the truncation
+    t.add(Event.EXPAND, "prishtine", [], [], "x")
     assert len(t.steps) == 2
     assert t.truncated
     assert not t.enabled
