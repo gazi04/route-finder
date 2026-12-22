@@ -39,7 +39,7 @@ default-groups = ["dev", "report"]
 [tool.ruff]
 line-length = 100
 target-version = "py313"
-src = ["src", "tests"]
+src = ["src", "tests", "tools"]
 
 [tool.ruff.lint]
 select = [
@@ -62,13 +62,14 @@ quote-style = "double"
 
 # --- pyrefly: type checking --------------------------------------------------
 [tool.pyrefly]
-project-includes = ["src", "tests"]
-search-path = ["src", "tests"]
+project-includes = ["src", "tests", "tools"]
+search-path = ["src", "tests", "tools"]
 
 # --- pytest ------------------------------------------------------------------
 [tool.pytest.ini_options]
 minversion = "9.0"
 testpaths = ["tests"]
+pythonpath = ["tools"]  # tests import the one-time tool as `fetch_roads`
 addopts = ["-ra", "--strict-markers", "--strict-config", "-m", "not story"]
 markers = [
     "story: checks that the real data produces the report's example cases (run: pytest -m story)",
@@ -76,10 +77,10 @@ markers = [
 
 # --- coverage (pytest-cov) ---------------------------------------------------
 [tool.coverage.run]
-source = ["kosovo_route_finder"]
+source = ["kosovo_route_finder", "tools"]
 branch = true
 
 [tool.coverage.report]
 show_missing = true
 skip_empty = true
-exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError"]
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "if __name__ == .__main__.:"]
