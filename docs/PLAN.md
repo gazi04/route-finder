@@ -4,14 +4,14 @@ Deadline: **2027-01-15** (submission). Phases from spec §12; run `pytest` after
 
 ## Phases
 
-Detailed plan for phases 1–3 (the Python core): [`IMPLEMENTATION.md`](IMPLEMENTATION.md).
+Detailed plans: phases 1–3 (the Python core) in [`IMPLEMENTATION.md`](IMPLEMENTATION.md); Phase 4 (basic UI) in [`PHASE4_UI.md`](PHASE4_UI.md). Phases 1–4 done 2026-12-22.
 
 
-1. **Data + graph** — `cities.json`, `roads.json`, loader, haversine, km placeholders + warning, `km >= haversine` assert, connectivity. Tests.
-2. **Algorithms** — BFS, GBFS, A\*, RBFS returning `SearchResult` with traces. Tests vs Dijkstra.
-3. **Costs** — distance/time modes, traffic scenarios, closures, heuristics. Admissibility tests.
-4. **Basic UI** — sidebar, map with routes, results for one algorithm.
-5. **Full UI** — "All" comparison, table, charts, explored/frontier colouring, step slider, explanation box.
+1. ✅ **Data + graph** — `cities.json`, `roads.json`, loader, haversine, km placeholders + warning, `km >= haversine` assert, connectivity. Tests.
+2. ✅ **Algorithms** — BFS, GBFS, A\*, RBFS returning `SearchResult` with traces. Tests vs Dijkstra.
+3. ✅ **Costs** — distance/time modes, traffic scenarios, closures, heuristics. Admissibility tests.
+4. ✅ **Basic UI** — sidebar, map with routes, results for one algorithm.
+5. ⏭ **Full UI** (next) — "All" comparison, table, charts, explored/frontier colouring, step slider, explanation box.
 6. **Experiments** — CSV, summaries, PNG charts, interesting cases.
 7. **Polish** — English README, pinned `requirements.txt`, final test run.
 
@@ -19,8 +19,8 @@ Detailed plan for phases 1–3 (the Python core): [`IMPLEMENTATION.md`](IMPLEMEN
 
 | Dates                     | Work                                                   |
 | ------------------------- | ------------------------------------------------------ |
-| 2026-12-21 – 2026-12-27   | Phases 1–3                                             |
-| 2026-12-28 – 2027-01-03   | Phases 4–5                                             |
+| 2026-12-21 – 2026-12-27   | Phases 1–3 (done 2026-12-22)                           |
+| 2026-12-28 – 2027-01-03   | Phases 4–5 (Phase 4 done 2026-12-22, ahead of plan)   |
 | 2027-01-04 – 2027-01-07   | Phase 6 + author reviews road data (`roads_review.md`, base_traffic)                 |
 | 2027-01-08 – 2027-01-13   | Claude drafts `.docx` report from experiment results; author reviews |
 | 2027-01-14                | Final check, optional deploy, presentation prep        |
@@ -28,7 +28,9 @@ Detailed plan for phases 1–3 (the Python core): [`IMPLEMENTATION.md`](IMPLEMEN
 
 ## Next step
 
-**Phase 4: basic UI** (`app.py`, `viz.py`): sidebar (start, goal, algorithm, mode, scenario, closures), offline Plotly map with the route, results for one algorithm. It calls only `search.run_search` / `run_all`. Choices are in D-039: geoBoundaries border (one download, then offline), real road shapes, closure labels with ref + km, `AppTest` smoke tests. The core (`IMPLEMENTATION.md` steps 1–10) is done. Road data is final (D-038).
+**Phase 5: full UI** (spec §7): the "All" comparison, the comparison table and bar charts, explored/frontier colouring with the step slider, and the explanation box. First write a reviewed plan, like `PHASE4_UI.md`. Phase 4 already left the hooks for it (`PHASE4_UI.md` §4): `build_map(routes=…)` takes several routes, and a `step` argument and `cached_run_all` are planned. Phase 4 (basic UI) is done (2026-12-22).
+
+Before Phase 5: the author commits Phase 4 ("read the git changes and group them").
 
 ## Risks
 
@@ -38,3 +40,4 @@ Detailed plan for phases 1–3 (the Python core): [`IMPLEMENTATION.md`](IMPLEMEN
 - **kaleido needs Chrome** (v1+) for PNG export — may fail offline. matplotlib is the fallback.
 - **Single-link cities** (Leposaviq, Zubin Potok via Mitrovicë; Dragash via Prizren; Han i Elezit via Kaçanik) — one closure disconnects them. Useful for "no path" tests; UI must handle it.
 - **RBFS recursion** — set a safe recursion limit; graph is ~30 nodes so depth is bounded by path length.
+- **Streamlit Cloud deploy (optional, 2027-01-14).** `.streamlit/config.toml` sets `server.address = "localhost"` (Phase 4 step 7: local only, no public-IP lookup). Check it doesn't block the hosted app; remove the line for the deploy if it does.

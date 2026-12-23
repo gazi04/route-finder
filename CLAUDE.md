@@ -27,12 +27,13 @@ Run all commands from `kosovo-route-finder/` (the uv project, D-004). The tool c
 
 ```bash
 uv sync                                             # .venv (Python 3.13) + dev and report groups
-uv run pytest                                       # all tests (~5 s; `story` marker deselected)
+uv run pytest                                       # all tests (~9 s; `story` marker deselected)
 uv run pytest tests/test_rbfs.py                    # one file
 uv run pytest tests/test_rbfs.py::test_dead_end_returns_no_path   # one test
 uv run pytest -k "astar and trap"                   # by keyword
 uv run pytest -m story                              # report-story data checks (~3 s, all 870 pairs × 4 configs)
 uv run pytest --cov                                 # with branch coverage
+uv run streamlit run app.py                         # the app → http://localhost:8501 (local only, D-041)
 uv run ruff check . && uv run ruff format .         # lint + format
 uv run pyrefly check                                # type check (src + tests)
 uv export --no-hashes --no-default-groups -o requirements.txt  # runtime deps only (Streamlit Cloud)
@@ -40,11 +41,11 @@ uv run python tools/fetch_roads.py                  # rebuild roads.json from th
 uv run python tools/fetch_roads.py --fetch          # ONLINE: fetch missing pairs; only with the author's OK
 ```
 
-Not built yet: `uv run streamlit run app.py` (Phases 4–5) and `uv run python -m kosovo_route_finder.experiments` (Phase 6). The OSRM tool is built (D-035) and has been run: `roads.json` holds 57 real roads (D-036, D-037).
+Not built yet: `uv run python -m kosovo_route_finder.experiments` (Phase 6). The OSRM tool is built (D-035) and has been run: `roads.json` holds 57 real roads (D-036, D-037).
 
 ## Architecture (spec §3–§6, `docs/IMPLEMENTATION.md`)
 
-The repo root holds `docs/`, `CLAUDE.md` and (later) the `.docx` report. The code is the package `kosovo-route-finder/src/kosovo_route_finder/` (src layout, editable install). `data/` and `tests/` sit next to `src/`. The core (`IMPLEMENTATION.md` steps 1–10, all but the OSRM tool 2b) is built; D-034 collects its design choices. The UI and the experiments are still to come.
+The repo root holds `docs/`, `CLAUDE.md` and (later) the `.docx` report. The code is the package `kosovo-route-finder/src/kosovo_route_finder/` (src layout, editable install). `data/` and `tests/` sit next to `src/`. The core (`IMPLEMENTATION.md` steps 1–10, all but the OSRM tool 2b) is built; D-034 collects its design choices. The basic UI (Phase 4, `docs/PHASE4_UI.md`, D-039–D-041) is built; the full UI (Phase 5) and the experiments are still to come.
 
 **Data → network → view → search.** This is the flow that spans several modules:
 
@@ -75,6 +76,13 @@ The repo root holds `docs/`, `CLAUDE.md` and (later) the `.docx` report. The cod
   - `status` is `found`, `no_path` or `limit`.
   - The trace stops after 5,000 steps (`trace_truncated`), but the counters keep running.
   - `record_trace=False` is for timing.
+- **UI (Phase 4)**: `app.py` (next to `src/`) is a thin Streamlit script that calls only `search.run_search`. It uses `st.cache_resource` for the data and for every search (`cached_search`), since the objects are immutable and `cache_data` can't pickle a `MappingProxyType`.
+  - Results change only when Search is pressed (D-040). Everything shown comes from the stored `session_state["query"]`, so the map and the cards always match; changed inputs show an "Inputs changed" note.
+  - The pure helpers have no Streamlit import:
+    - `mapdata.py`: road shapes and the border; a missing file → empty + a warning; `road_shape` falls back to a straight line
+    - `display.py`: labels, `ALGORITHM_ORDER` (GBFS first), hop rows, metric cards, status messages
+    - `viz.build_map(...)`: batched `go.Scatter` traces; `scaleratio = 1/cos(42.6°)`; `routes` takes several results (ready for Phase 5)
+  - The colours are in `config.py`.
 - **Expected, not bugs:**
   - GBFS gives the same route in every mode and scenario, because time h = distance h × a constant.
   - RBFS re-expands cities heavily in time mode: up to about 6,000 expansions vs about 27 for A\*.
@@ -87,6 +95,9 @@ The repo root holds `docs/`, `CLAUDE.md` and (later) the `.docx` report. The cod
 - `test_search.py`: facade + cross-algorithm behaviour (start == goal, cut-off cities, closures, determinism, bad input).
 - `test_story.py` (marker `story`): data checks that the report's claims hold on the real data; a failure is a data issue to log in `docs/`, not a test to bend.
 - `test_fetch_roads.py` + `osrm_samples.py`: the OSRM tool on responses built in code; opener, sleep and clock are injected, so tests never touch the network.
+
+- `test_mapdata.py`, `test_display.py`, `test_viz.py`: the UI helpers; figures are checked on `fig.to_dict()`, because pyrefly can't type Plotly attributes.
+- `test_app.py`: `AppTest` smoke tests driving `app.py` by widget key; road ids come from `roads_by_pair`. `app.py` is not in coverage; these tests check it.
 
 Bulk tests (all pairs × 4 configs) run with `record_trace=False`.
 

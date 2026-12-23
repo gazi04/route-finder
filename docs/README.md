@@ -7,7 +7,8 @@ This directory is the project's long-term memory. Every Claude Code session read
 | `Kosovo-route-finder-spec.md`  | Original spec, the source of truth for requirements                   | Only when the author changes requirements      |
 | `STATUS.md`                    | Current state: what exists, which phase, test status, known issues    | End of every work session / phase              |
 | `PLAN.md`                      | Build phases, timeline, next steps, risks                              | Plans change, a phase starts or finishes       |
-| `IMPLEMENTATION.md`            | Approved, detailed implementation plan for the Python core (no UI yet) | A step is done, or the design changes          |
+| `IMPLEMENTATION.md`            | Approved, detailed implementation plan for the Python core (done)     | A step is done, or the design changes          |
+| `PHASE4_UI.md`                 | Phase 4 (basic UI) plan and build log, verification (done)             | A Phase 4 step is done, or the plan changes    |
 | `DATA.md`                      | Data model and road pipeline: cities, roads, OSRM tool, dedup, parallel roads | Data sources, schema or filters change   |
 | `DECISIONS.md`                 | Decision log: what was chosen, why, alternatives rejected, open items  | Any choice made (or deferred) with the author  |
 

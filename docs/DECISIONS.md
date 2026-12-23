@@ -4,6 +4,23 @@ Newest first. Format: decision, why, date. Decisions here override the spec.
 
 ## Decided
 
+### D-041: Phase 4 build choices and changes from the plan (Claude, 2026-12-22)
+- **Border licence:** the geoBoundaries file is OSM data under **CC BY-SA 2.0**, not CC BY 4.0. The footer credits "geoBoundaries / © OpenStreetMap contributors (CC BY-SA 2.0)".
+- **Algorithm order:** the registry `ALGORITHMS` is ordered BFS-first, so `display.ALGORITHM_ORDER` (GBFS, A\*, RBFS, BFS) sets the UI order; GBFS is the default as the main algorithm.
+- **Local only:** `server.address = "localhost"` in `.streamlit/config.toml`. Without it, Streamlit looks up the public IP online at start-up. Usage stats are also off. Re-check before a Streamlit Cloud deploy.
+- **Map:**
+  - `plotly_chart(theme=None)`, so Streamlit's theme doesn't recolour the map
+  - `uirevision` keeps zoom and pan across reruns
+  - routes with no roads (start == goal) aren't drawn
+  - no figure cache (about 65 ms a build)
+- **Hop table:** columns From, To, Road (ref), Type, km, Minutes, not the full road label. Each road is rounded to 0.1, so the column sum can differ from the total card slightly (accepted).
+- **Tests:** figures are checked on `fig.to_dict()`, because pyrefly can't type Plotly attributes. `app.py` is kept out of coverage and checked by `AppTest` instead.
+
+### D-040: Results update only when Search is pressed (author, 2026-12-22)
+- Spec §7.3 says searches re-run "when Search is pressed or an input changes", which contradicts having a Search button. The author chose **button only**: changing an input doesn't re-run anything; a note says "Inputs changed: press Search to update the result", and the map and cards keep showing the last searched query.
+- **Why:** predictable in a live demo; nothing jumps while inputs are still being chosen.
+- Searches are cached per query (`st.cache_resource`), so reruns, e.g. the Phase 5 slider, never repeat a search. The full plan is in `PHASE4_UI.md`.
+
 ### D-039: Phase 4 (basic UI) choices (author, 2026-12-22)
 - **Border outline (resolves O-05):** geoBoundaries ADM0, simplified, downloaded **once** into `data/kosovo_border.geojson` (the author approved this one download). The app reads only the local file and still draws the map if it is missing.
 - **Roads drawn with their real shapes** from `data/road_geometry.json`, so the 10 parallel roads look different and the map looks like Kosovo. A road without a shape falls back to a straight line between its cities.
