@@ -89,6 +89,16 @@ data/road_pairs.json  --(tools/fetch_roads.py, one-time, online)-->  data/roads.
 - Uses the public OSRM demo server: at most **1 request per second**, a generic `User-Agent`, and only city coordinates are sent (no personal data). The volume is about 50 requests, sent once.
 - The thresholds (`MAX_ALTERNATIVES=3`, `OVERLAP_MAX=0.70`, `VIA_CITY_RADIUS_KM=2.0`, `MOTORWAY_SHARE_MIN=0.5`, `HIGHWAY_REFS={R6, R7}`) are constants at the top of the tool.
 
+## Border outline (`kosovo_border.geojson`, D-039)
+
+- **Source:** geoBoundaries, `gbOpen/XKX/ADM0`, the simplified file (boundary ID `XKX-ADM0-92638718`, boundary year 2021, build date Nov 02, 2026). The data comes from OpenStreetMap.
+  - API: `https://www.geoboundaries.org/api/current/gbOpen/XKX/ADM0/`. The file is the URL in its `simplifiedGeometryGeoJSON` field.
+- **Downloaded:** 2026-12-22, once, with a generic User-Agent. Saved unchanged: 28,042 bytes, sha256 starts `509d9ae45db6cbd9`.
+- **Licence:** Creative Commons Attribution-ShareAlike 2.0 (OpenStreetMap data, `https://www.openstreetmap.org/copyright`). Attribution in the app: "Border: geoBoundaries / © OpenStreetMap contributors".
+- **Content:** 1 feature, one `Polygon` with no holes, 994 points. lon 20.014–21.790, lat 41.858–43.273. All 30 cities lie inside it (checked at download).
+- **Use:** only the outer ring, drawn as one thin grey line. The app reads only this local file and still draws the map without it.
+- **To get it again:** call the API above and download its `simplifiedGeometryGeoJSON` URL.
+
 ## Parallel roads in the search (D-023)
 
 - `make_view` **collapses the parallel roads for each pair to the cheapest one** under the current cost mode and traffic scenario, after closures. Ties break by road id.
