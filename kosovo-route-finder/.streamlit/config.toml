@@ -1,0 +1,16 @@
+# Streamlit settings for the Kosovo Route Finder (Phase 4, step 7).
+# Read when the app is started from this folder: `uv run streamlit run app.py`.
+
+[browser]
+# Don't send usage statistics to Streamlit: the demo is offline and private.
+gatherUsageStats = false
+
+[server]
+# Listen on this machine only. This also stops Streamlit looking up the public IP online at
+# start-up (its "External URL" line). Phase 7: check this setting on Streamlit Cloud.
+address = "localhost"
+# Reload only on purpose, never in the middle of a demo.
+runOnSave = false
+
+[theme]
+base = "light"
