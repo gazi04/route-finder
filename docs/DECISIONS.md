@@ -4,13 +4,51 @@ Newest first. Format: decision, why, date. Decisions here override the spec.
 
 ## Decided
 
+### D-047: Albanian names of the configurations (author, 2026-12-23)
+- *Sipas distancës*; *Sipas kohës, pa trafik*; *Sipas kohës, trafik normal*; *Sipas kohës, trafik i rënduar* (rush hour). Used in all report charts, maps and tables, from `CONFIG_LABELS` in `report_labels.py`.
+- The rush-hour example is called *Trafiku i rënduar ndryshon itinerarin e A\**.
+- **Why:** the first version, *Koha, orë e pikut*, was unclear: *koha* alone can also mean "weather". *Koha e udhëtimit, orët e pikut* was tried and replaced by the author. *Distanca* became *Sipas distancës* to match (closes O-13).
+- **For the report:** *trafik i rënduar* means "heavy traffic" and names no time of day, so the text must say once that it stands for rush hour (*orët e pikut*).
+- The app, the CSV files and the docs keep the English "rush hour" (D-006).
+
+### D-046: Phase 6 (experiments) design (plan approved by the author, 2026-12-23)
+The full plan is in `PHASE6_EXPERIMENTS.md`. The main choices:
+- **Timing on a shared view:** one view per configuration and 5 runs in a row (D-017), not `run_all`. `run_all` builds a view per call, which made BFS look about 50% slower, because it runs first on cold data.
+- **Runtimes sit in their own summary file**, so a rerun leaves the other summaries unchanged. The report compares medians and ratios, not absolute speed.
+- **Averages are named:** RBFS with mean and median (168 vs 23 in rush hour); GBFS's extra cost over all pairs and over the non-optimal ones (6.9% vs 18.6% by distance).
+- **Example cases are picked by rule** with a fixed tie rule. The BFS case needs strictly fewer roads than A\* (stricter than spec §8), because the largest gap comes only from an unlucky tie-break. A fifth case shows when GBFS is useful.
+- **Output:** English CSV files; Albanian PNG charts, maps and a Word file with the tables (D-008, D-009).
+
+### D-045: The road network is final: 47 city pairs (author, 2026-12-23)
+- No pairs are added (closes O-07). **Why:** the experiments freeze the report's numbers, and the current data already shows every point the report makes (D-038).
+
+### D-044: RBFS is drawn in a darker purple (author, 2026-12-23)
+- RBFS changes from `#9467bd` to **`#7b2cbf`** everywhere (map, charts, and the Phase 6 report charts). This resolves O-12.
+- **Why:** A palette validator found the old purple too close to A\*'s blue: ΔE 1.7 for colour-blind viewers (target ≥ 8) and 14.2 in normal vision (minimum 15). On the map these two routes always share the same roads. The new pair scores 7.9 for colour-blind viewers (just under the target, much better than before) and 19.4 in normal vision.
+- **Known limit:** GBFS red and BFS green stay hard to tell apart for red-green colour-blind viewers (ΔE 3.9). The table and the charts name every algorithm.
+
+### D-043: The map is its own component, so the zoom stays (author's request, 2026-12-23)
+- The author found that zooming in and pressing Next lost the zoom. `st.plotly_chart` can't avoid this (D-042), so `mapview.route_map` draws the map with a small `st.components.v2` component and updates it in place with `Plotly.react`.
+- **Offline:** the script is the `plotly.min.js` inside the installed `plotly` package (about 5 MB), sent by `load_plotly()` outside the replay fragment, so steps don't resend it.
+- **Zoom rule:** `uirevision` is `<start>-<goal>`, and the script copies the zoomed ranges into the next figure while it stays the same (Plotly's own rule proved unreliable, step 8). A double click shows the whole country. The zoom stays across steps, algorithms and modes, and resets when other cities are searched.
+- **Rejected:** Plotly `frames` with Plotly's own slider: it needs a limit on long RBFS traces and can't be tested with `AppTest`.
+- The JavaScript isn't covered by the test suite, only by the browser check. Re-check the zoom after upgrading Streamlit or Plotly.
+
+### D-042: Phase 5 (full UI) design (plan approved by the author, 2026-12-23)
+The full plan is in `PHASE5_UI.md`. The main choices:
+- **Replay:** the map and its controls sit in one `st.fragment`, with a slider and First / Previous / Next / Last buttons. A new search opens on its last recorded step. No autoplay.
+- **"All":** four cached single searches, not a separate `cached_run_all` (changes the Phase 4 plan), so "All" and single searches share the cache. Routes are drawn with nested widths, because A\* and RBFS always take the same roads.
+- **Hover:** g/h/f are a city's last *recorded* values; a city without any shows only h (BFS: none). The algorithms and `TraceStep` don't change.
+- **Comparison:** A\*'s cost is the optimal reference. Bar charts use a linear axis with value labels. Runtime is in the table but not charted, because it includes recording the trace.
+- **Corrects D-041:** `uirevision` doesn't keep zoom and pan when the figure changes. Streamlit 1.68 hashes the figure into the chart's id and reads a new figure only on remount (confirmed in Brave, 2026-12-23: zoom resets, the map blinks for about 60 ms). Solved in D-043.
+
 ### D-041: Phase 4 build choices and changes from the plan (Claude, 2026-12-22)
 - **Border licence:** the geoBoundaries file is OSM data under **CC BY-SA 2.0**, not CC BY 4.0. The footer credits "geoBoundaries / © OpenStreetMap contributors (CC BY-SA 2.0)".
 - **Algorithm order:** the registry `ALGORITHMS` is ordered BFS-first, so `display.ALGORITHM_ORDER` (GBFS, A\*, RBFS, BFS) sets the UI order; GBFS is the default as the main algorithm.
 - **Local only:** `server.address = "localhost"` in `.streamlit/config.toml`. Without it, Streamlit looks up the public IP online at start-up. Usage stats are also off. Re-check before a Streamlit Cloud deploy.
 - **Map:**
   - `plotly_chart(theme=None)`, so Streamlit's theme doesn't recolour the map
-  - `uirevision` keeps zoom and pan across reruns
+  - `uirevision` keeps zoom and pan across reruns _(not when the figure changes: D-042; replaced by D-043)_
   - routes with no roads (start == goal) aren't drawn
   - no figure cache (about 65 ms a build)
 - **Hop table:** columns From, To, Road (ref), Type, km, Minutes, not the full road label. Each road is rounded to 0.1, so the column sum can differ from the total card slightly (accepted).
@@ -268,14 +306,12 @@ All state, plans, decisions and details live in `docs/`. Update after every sess
 
 ## Open (need author's call)
 
-| ID   | Question                                                                                                        | Proposal                                                                 | Blocks       |
-| ---- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------ |
-| O-07 | Which city pairs go into `road_pairs.json`: the spec's 47 as-is, or add some (Prishtinë–Pejë via Kijevë, North Mitrovicë/Zveçan)? _The "not directly connected" part is decided: D-037._ | Start from the spec's 47 | data final |
+Nothing open. (O-13 was closed by D-047.)
 
 ## Notes for the report (not decisions, but worth explaining)
 
-- RBFS re-expands heavily when h is weak. Time mode is the clearest case, since h assumes 110 km/h with no traffic. Kamenicë→Deçan in rush hour takes 6,109 RBFS expansions vs 27 for A\*, for the same optimal cost (D-031).
+- RBFS re-expands heavily when h is weak. Time mode is the clearest case, since h assumes 110 km/h with no traffic. Kamenicë→Deçan in rush hour takes 8,074 RBFS expansions vs 27 for A\*, for the same optimal cost (D-031).
 - RBFS can't prove that no path exists (exponential); it hits the cap. BFS, GBFS and A\* answer "no path" quickly, because their explored set bounds the work.
 
-- **RBFS's memory edge is small on this graph.** Average `max_memory` is RBFS 12.7 vs A\* 13.3 (distance) and 14.4 vs 17.3 (rush hour), and on 214 of 870 distance pairs RBFS holds *more* than A\*. With 30 cities and short paths, A\* never stores many nodes, while RBFS stores every sibling along its path. The linear-vs-exponential gap only shows on big graphs; the report should say so, not overclaim (D-033).
+- **RBFS's memory edge is small on this graph.** Average `max_memory` is RBFS 13.2 vs A\* 13.8 (distance) and 14.8 vs 17.3 (rush hour), and on 222 of 870 distance pairs RBFS holds *more* than A\*. With 30 cities and short paths, A\* never stores many nodes, while RBFS stores every sibling along its path. The linear-vs-exponential gap only shows on big graphs; the report should say so, not overclaim (D-033).
 - The GBFS route is identical across **all** modes and scenarios. Time-mode `h` equals distance-mode `h` times a constant, so the GBFS expansion order never changes. This is expected, not a bug.

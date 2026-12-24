@@ -1,29 +1,38 @@
 # Project status
 
-_Last updated: 2026-12-22_
+_Last updated: 2026-12-23_
 
 ## Current phase
 
-**Phase 4 (basic UI) done 2026-12-22; next is Phase 5: full UI.** The app runs with `uv run streamlit run app.py` (from `kosovo-route-finder/`); the author checked it by hand. The plan and the build log of each step are in `PHASE4_UI.md`. Before that: All steps of `docs/IMPLEMENTATION.md` are done (2026-12-22). The OSRM tool (step 2b) is built, and the author ran it on 2026-12-22: `roads.json` now has 57 real roads (D-036, D-037). All four algorithms (BFS, GBFS, A\*, RBFS) are implemented and proven against the Dijkstra oracle on all 870 pairs × 4 configs. The `search.py` facade (`run_search`, `run_all`) is built and tested (2026-12-22). The story checks (step 9) pass on the real km. Design choices are collected in D-034.
+**Phase 6 (experiments) done 2026-12-23 (`PHASE6_EXPERIMENTS.md`); the findings are in `RESULTS.md`. Next is Phase 7 (polish), then the report.** The app runs with `uv run streamlit run app.py` (from `kosovo-route-finder/`). It has the step replay, the "All" comparison, the bar charts and the explanation box. Plans and build logs: `PHASE4_UI.md`, `PHASE5_UI.md`.
+
+**Open for the author:** run the demo checklist (`PHASE5_UI.md`, step 9) with Wi-Fi off. Postponed on 2026-12-23; Claude reminds them. Claude's own run in a headless browser passed.
+
+**Also open for the author:** check the rest of the Albanian wording, the charts and the cases in `results/report/` (the configuration names are settled, D-047), and open `tables.docx` once in Word.
+
+The core is finished (`IMPLEMENTATION.md`, 2026-12-22): four algorithms proven against the Dijkstra oracle on all 870 pairs × 4 configs, the `search.py` facade, and real OSRM road data (57 roads, D-036, D-037). Design choices are collected in D-034.
 
 ## What exists
 
 - `docs/Kosovo-route-finder-spec.md` — full spec (see it for requirements)
-- `docs/` memory files (`README.md`, `STATUS.md`, `PLAN.md`, `DECISIONS.md`, `IMPLEMENTATION.md`, `DATA.md`, `PHASE4_UI.md`)
+- `docs/` memory files (`README.md`, `STATUS.md`, `PLAN.md`, `DECISIONS.md`, `IMPLEMENTATION.md`, `DATA.md`, `PHASE4_UI.md`, `PHASE5_UI.md`, `PHASE6_EXPERIMENTS.md`, `RESULTS.md`)
 - `CLAUDE.md` — guidance for Claude Code
 - `.gitignore` at repo root (Python, uv, tool caches, coverage, secrets, editors, Word lock files). `uv.lock`, `requirements.txt`, `data/raw/osrm/` and `results/` stay tracked on purpose.
-- Git repo on `main`; the author commits (D-003). The core and the OSRM data are committed; Phase 4 is not committed yet.
+- Git repo on `main`; the author commits (D-003). Phases 1–4 are committed; Phases 5 and 6 are not committed yet (2026-12-23).
 - `kosovo-route-finder/tools/fetch_roads.py`: the one-time OSRM tool (offline by default; `--fetch` goes online).
 - `kosovo-route-finder/data/`: `cities.json` (30), `road_pairs.json` (47), `roads.json` (57 OSRM roads: 47 pairs + 10 alternatives), `road_geometry.json`, `roads_review.md`, cache in `raw/osrm/` (47 files)
 - App project `kosovo-route-finder/` (uv `--package` skeleton, Python 3.13). `pyproject.toml` has all deps and the tool config (D-025). The package holds the full core: `config`, `enums`, `geo`, `graph`, `traffic`, `heuristics`, `result`, `algorithms/` (BFS, GBFS, A\*, RBFS) and the `search` facade.
-- Phase 4 UI (2026-12-22):
+- UI (Phase 4 2026-12-22, Phase 5 2026-12-23):
   - `app.py`: the Streamlit page; results change only on Search (D-040)
   - `mapdata.py`: road shapes and the border; both files optional
-  - `display.py`: UI text
-  - `viz.py`: the offline Plotly map
+  - `display.py`: UI text, step text and city hover
+  - `viz.py`: the offline Plotly map, and the comparison bar charts (Phase 5)
+  - `compare.py`: comparison table and explanation text (Phase 5)
+  - `mapview.py`: shows the map and keeps its zoom (Phase 5, D-043)
   - the colours in `config.py`
   - `.streamlit/config.toml`
   - `data/kosovo_border.geojson` (geoBoundaries, CC BY-SA 2.0)
+- Phase 6 (2026-12-23): `experiments.py`, the all-pairs runner (13,920 searches × 5 in about 9 s), the summaries and the 5 example cases; `report_labels.py`, the Albanian texts (author's wording check open); `report_charts.py`, six PNG charts and five route maps; `report_tables.py`, nine Albanian tables in one Word file. `uv run python -m kosovo_route_finder.experiments` writes everything to `results/` (about 18 s; last run 2026-12-23, plugged in)
 
 ## Phase progress
 
@@ -33,13 +42,13 @@ _Last updated: 2026-12-22_
 | 2 | Algorithms            | done (2026-12-22, facade included) |
 | 3 | Costs + heuristics    | done (2026-12-21) |
 | 4 | Basic UI              | done (2026-12-22, `PHASE4_UI.md`) |
-| 5 | Full UI               | next: plan first, like `PHASE4_UI.md` |
-| 6 | Experiments script    | not started |
+| 5 | Full UI               | done (2026-12-23, `PHASE5_UI.md`; author's demo run open) |
+| 6 | Experiments script    | done (2026-12-23, `PHASE6_EXPERIMENTS.md`, `RESULTS.md`; author's check open) |
 | 7 | Polish                | not started |
 
 ## Tests
 
-341 passing (2026-12-22, on the real data). Coverage is 100% (branches included, `tools/` too). Files: `test_package`, `test_data`, `test_geo`, `test_traffic`, `test_graph`, `test_heuristics`, `test_reference`, `test_common`, `test_bfs`, `test_gbfs`, `test_astar`, `test_rbfs`, `test_search`, `test_fetch_roads`, `test_config`, `test_mapdata`, `test_display`, `test_viz`, `test_app` (`AppTest`, about 3 s). The default run takes about 9 s. Before step 10, the code was fuzzed (core and app, thrown away after), run in shuffled order and checked with extra lint rules (`PHASE4_UI.md`). Story checks: `pytest -m story` → 21 passing in about 2.6 s (`test_story`, D-033). The heuristic is proven admissible and consistent on the real data in all 4 configs.
+496 passing (2026-12-23, on the real data). Coverage is 100% (branches included, `tools/` too). Files: `test_package`, `test_data`, `test_geo`, `test_traffic`, `test_graph`, `test_heuristics`, `test_reference`, `test_common`, `test_bfs`, `test_gbfs`, `test_astar`, `test_rbfs`, `test_search`, `test_fetch_roads`, `test_config`, `test_mapdata`, `test_display`, `test_viz`, `test_compare`, `test_experiments`, `test_report_labels`, `test_report_charts`, `test_report_tables`, `test_app` (`AppTest`). The default run takes about 1 to 1.5 minutes with coverage. The app was also fuzzed at the end of Phases 4 and 5 (thrown away after; results in `PHASE4_UI.md` and `PHASE5_UI.md`). The map's JavaScript is checked only in a browser (D-043). Story checks: `pytest -m story` → 26 passing in about 8 s (`test_story`, D-033). The heuristic is proven admissible and consistent on the real data in all 4 configs.
 
 ## Known issues / data caveats
 
@@ -47,6 +56,6 @@ _Last updated: 2026-12-22_
 
 - City coordinates: approved as-is from the spec (D-020).
 - Road data is real (OSRM, D-036, D-037) and accepted as it is (D-038). Optional: alternatives' `base_traffic` in `data/road_overrides.json` (D-024) for a rush-hour road-switch example.
-- Whether to add city pairs is still open (O-07); motorways skirting towns are kept (D-037).
+- The 47 city pairs are final (D-045); motorways skirting towns are kept (D-037).
 - The hop table rounds each road to 0.1 min, so its sum can differ from the total card by up to 0.05 per road (accepted).
 - `.streamlit/config.toml` has `server.address = "localhost"`; check it before a Streamlit Cloud deploy (PLAN risks).

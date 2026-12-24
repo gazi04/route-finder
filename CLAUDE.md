@@ -27,11 +27,11 @@ Run all commands from `kosovo-route-finder/` (the uv project, D-004). The tool c
 
 ```bash
 uv sync                                             # .venv (Python 3.13) + dev and report groups
-uv run pytest                                       # all tests (~9 s; `story` marker deselected)
+uv run pytest                                       # all tests (~1.5 min; `story` marker deselected)
 uv run pytest tests/test_rbfs.py                    # one file
 uv run pytest tests/test_rbfs.py::test_dead_end_returns_no_path   # one test
 uv run pytest -k "astar and trap"                   # by keyword
-uv run pytest -m story                              # report-story data checks (~3 s, all 870 pairs × 4 configs)
+uv run pytest -m story                              # report-story data checks (~8 s, all 870 pairs × 4 configs)
 uv run pytest --cov                                 # with branch coverage
 uv run streamlit run app.py                         # the app → http://localhost:8501 (local only, D-041)
 uv run ruff check . && uv run ruff format .         # lint + format
@@ -41,11 +41,11 @@ uv run python tools/fetch_roads.py                  # rebuild roads.json from th
 uv run python tools/fetch_roads.py --fetch          # ONLINE: fetch missing pairs; only with the author's OK
 ```
 
-Not built yet: `uv run python -m kosovo_route_finder.experiments` (Phase 6). The OSRM tool is built (D-035) and has been run: `roads.json` holds 57 real roads (D-036, D-037).
+`uv run python -m kosovo_route_finder.experiments` (Phase 6, ~18 s) writes `results/`: CSV files, plus Albanian charts, maps and `tables.docx` in `results/report/` (`--no-report`: CSV only). The OSRM tool is built (D-035) and has been run: `roads.json` holds 57 real roads (D-036, D-037).
 
 ## Architecture (spec §3–§6, `docs/IMPLEMENTATION.md`)
 
-The repo root holds `docs/`, `CLAUDE.md` and (later) the `.docx` report. The code is the package `kosovo-route-finder/src/kosovo_route_finder/` (src layout, editable install). `data/` and `tests/` sit next to `src/`. The core (`IMPLEMENTATION.md` steps 1–10, all but the OSRM tool 2b) is built; D-034 collects its design choices. The basic UI (Phase 4, `docs/PHASE4_UI.md`, D-039–D-041) is built; the full UI (Phase 5) and the experiments are still to come.
+The repo root holds `docs/`, `CLAUDE.md` and (later) the `.docx` report. The code is the package `kosovo-route-finder/src/kosovo_route_finder/` (src layout, editable install). `data/` and `tests/` sit next to `src/`. The core (`IMPLEMENTATION.md` steps 1–10, all but the OSRM tool 2b) is built; D-034 collects its design choices. The UI is built too: basic (Phase 4, `docs/PHASE4_UI.md`, D-039–D-041) and full (Phase 5, `docs/PHASE5_UI.md`, D-042–D-044). The experiments are built too (Phase 6, `docs/PHASE6_EXPERIMENTS.md`, D-045–D-047); their findings are in `docs/RESULTS.md`.
 
 **Data → network → view → search.** This is the flow that spans several modules:
 
@@ -76,16 +76,25 @@ The repo root holds `docs/`, `CLAUDE.md` and (later) the `.docx` report. The cod
   - `status` is `found`, `no_path` or `limit`.
   - The trace stops after 5,000 steps (`trace_truncated`), but the counters keep running.
   - `record_trace=False` is for timing.
-- **UI (Phase 4)**: `app.py` (next to `src/`) is a thin Streamlit script that calls only `search.run_search`. It uses `st.cache_resource` for the data and for every search (`cached_search`), since the objects are immutable and `cache_data` can't pickle a `MappingProxyType`.
-  - Results change only when Search is pressed (D-040). Everything shown comes from the stored `session_state["query"]`, so the map and the cards always match; changed inputs show an "Inputs changed" note.
+- **UI (Phases 4–5)**: `app.py` (next to `src/`) is a thin Streamlit script that calls only `search.run_search`. It uses `st.cache_resource` for the data and for every search (`cached_search`), since the objects are immutable and `cache_data` can't pickle a `MappingProxyType`.
+  - Results change only when Search is pressed (D-040). Everything shown comes from the stored `session_state["query"]`, so the map and the numbers always match; changed inputs show an "Inputs changed" note.
+  - **"All"** (`display.ALL`) is a UI choice, never a key in `ALGORITHMS`. `results_for` turns it into four `cached_search` calls, so it shares the cache with single searches.
+  - **Step replay:** `map_with_replay` is an `st.fragment`, so a step reruns only the map and its controls. A new result opens on its last recorded step. A 1-step trace has no slider (`st.slider` raises when min == max).
+  - **Map zoom (D-043):** `mapview.py` draws the map with its own `st.components.v2` component, because `st.plotly_chart` remounts and loses the zoom whenever the figure changes. Keep the map on `route_map`, and call `load_plotly()` outside the fragment. The tests don't run its JavaScript: check the zoom in a browser after changing it or upgrading Streamlit or Plotly.
   - The pure helpers have no Streamlit import:
     - `mapdata.py`: road shapes and the border; a missing file → empty + a warning; `road_shape` falls back to a straight line
-    - `display.py`: labels, `ALGORITHM_ORDER` (GBFS first), hop rows, metric cards, status messages
-    - `viz.build_map(...)`: batched `go.Scatter` traces; `scaleratio = 1/cos(42.6°)`; `routes` takes several results (ready for Phase 5)
+    - `display.py`: labels, `ALGORITHM_ORDER` (GBFS first), hop rows, metric cards, status messages, `step_text` and `city_info` (hover)
+    - `viz.build_map(...)`: batched `go.Scatter` traces; `scaleratio = 1/cos(42.6°)`; several `routes` get nested widths, because A\* and RBFS take the same roads; `step` adds the explored, frontier and current layers
+    - `viz.build_charts(results)`: three bar panels (cities expanded, max memory, route cost); runtime is left out, because it includes recording the trace
+    - `compare.py`: table rows, table style and the "What this shows" sentences. A\*'s cost is the optimal reference. Escape `*` before `st.markdown`
   - The colours are in `config.py`.
+- **Experiments (Phase 6)**: `experiments.py` runs all pairs × 4 configs on one shared view per config (`search.run_on_view`), so timings are fair. Its summary functions are pure (table in, table out).
+  - `pick_cases` chooses the 5 example cases by rule, never by name.
+  - `report_labels.py` holds every Albanian text and `number()` (decimal comma). After a label change, rerun the experiments and look at the charts and `tables.docx`: longer names may no longer fit. `report_charts.py` (matplotlib `Figure`, no `pyplot`) and `report_tables.py` (python-docx) only draw what the tables hold. The app must not import these.
+  - `results/` is tracked in git. A rerun changes only runtimes, unless data or code changed; then update `docs/RESULTS.md` too.
 - **Expected, not bugs:**
   - GBFS gives the same route in every mode and scenario, because time h = distance h × a constant.
-  - RBFS re-expands cities heavily in time mode: up to about 6,000 expansions vs about 27 for A\*.
+  - RBFS re-expands cities heavily in time mode: up to about 11,000 expansions vs about 27 for A\*.
 
 **Tests** (`tests/`, imported as plain modules because pyrefly's `search-path` includes `tests`):
 - `reference.py`: the oracle (Dijkstra, hop-count BFS) and `ALL_CONFIGS`. It is itself checked against networkx.
@@ -96,7 +105,8 @@ The repo root holds `docs/`, `CLAUDE.md` and (later) the `.docx` report. The cod
 - `test_story.py` (marker `story`): data checks that the report's claims hold on the real data; a failure is a data issue to log in `docs/`, not a test to bend.
 - `test_fetch_roads.py` + `osrm_samples.py`: the OSRM tool on responses built in code; opener, sleep and clock are injected, so tests never touch the network.
 
-- `test_mapdata.py`, `test_display.py`, `test_viz.py`: the UI helpers; figures are checked on `fig.to_dict()`, because pyrefly can't type Plotly attributes.
+- `test_mapdata.py`, `test_display.py`, `test_viz.py`, `test_compare.py`: the UI helpers; figures are checked on `fig.to_dict()`, because pyrefly can't type Plotly attributes.
+- `test_experiments.py`, `test_report_labels.py`, `test_report_charts.py`, `test_report_tables.py`: the experiments on a few pairs, and the report files checked against the tables they show.
 - `test_app.py`: `AppTest` smoke tests driving `app.py` by widget key; road ids come from `roads_by_pair`. `app.py` is not in coverage; these tests check it.
 
 Bulk tests (all pairs × 4 configs) run with `record_trace=False`.

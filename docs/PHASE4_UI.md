@@ -60,7 +60,7 @@ _Result: 28 KB, 1 Polygon, 994 points, all 30 cities inside; licence is **CC BY-
 ### Step 2: Shared colours (`config.py`) ✅ done 2026-12-22
 _Result: the four constants are in `config.py`. The test went into a new `tests/test_config.py` (`test_viz.py` doesn't exist yet); it also checks that the algorithm colours are distinct and all are hex._
 
-- `ALGORITHM_COLORS: Mapping[str, str]` = GBFS `#d62728` (red), A\* `#1f77b4` (blue), RBFS `#9467bd` (purple), BFS `#2ca02c` (green). One colour per algorithm everywhere: map now, experiments charts later (spec §7.2).
+- `ALGORITHM_COLORS: Mapping[str, str]` = GBFS `#d62728` (red), A\* `#1f77b4` (blue), RBFS `#9467bd` (purple; now `#7b2cbf`, D-044), BFS `#2ca02c` (green). One colour per algorithm everywhere: map now, experiments charts later (spec §7.2).
 - `TRAFFIC_COLORS: Mapping[TrafficLevel, str]` = low `#2ca02c`, medium `#ff7f0e`, high `#d62728`; `NO_TRAFFIC_COLOR = "#9e9e9e"`; `CLOSED_COLOR = "#d62728"`.
 - Wrap them in `MappingProxyType`, like the other config maps.
 - **Test** (`test_viz.py`): the keys equal `ALGORITHMS` and `TrafficLevel`.
