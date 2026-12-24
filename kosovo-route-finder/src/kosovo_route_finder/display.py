@@ -10,10 +10,12 @@ from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Any
 
+from kosovo_route_finder.algorithms._common import values_text
 from kosovo_route_finder.config import DISTANCE_MODE_MINUTES_SCENARIO, RBFS_MAX_EXPANSIONS
 from kosovo_route_finder.enums import CostMode, Scenario, Status
 from kosovo_route_finder.graph import City, Road, RoadNetwork
-from kosovo_route_finder.result import SearchResult
+from kosovo_route_finder.heuristics import make_heuristic
+from kosovo_route_finder.result import SearchResult, TraceStep
 from kosovo_route_finder.traffic import edge_minutes
 
 #: Radio labels for the cost mode and the traffic scenario.
@@ -26,6 +28,10 @@ SCENARIO_LABELS: Mapping[Scenario, str] = MappingProxyType(
 
 #: Algorithm choices in the UI: GBFS first, as the project's main algorithm.
 ALGORITHM_ORDER: tuple[str, ...] = ("GBFS", "A*", "RBFS", "BFS")
+
+#: UI choice that runs every algorithm; never a key of ``ALGORITHMS``.
+ALL = "All"
+ALGORITHM_CHOICES: tuple[str, ...] = (*ALGORITHM_ORDER, ALL)
 
 NO_VALUE = "–"
 
@@ -121,3 +127,48 @@ def query_caption(algorithm: str, mode: CostMode, scenario: Scenario, n_closed: 
     traffic = SCENARIO_LABELS[scenario] if mode is CostMode.TIME else "Normal traffic minutes"
     closed = "no roads closed" if n_closed == 0 else f"{n_closed} road{'s' * (n_closed > 1)} closed"
     return " · ".join([algorithm, MODE_LABELS[mode], traffic, closed])
+
+
+# --- step replay (Phase 5) ----------------------------------------------------------------------
+def step_text(result: SearchResult, step_no: int) -> str:
+    """``"Step 3 of 21: Expand Ferizaj (h=32.4)"``; ``step_no`` counts from 1."""
+    return f"Step {step_no:,} of {len(result.trace):,}: {result.trace[step_no - 1].note}"
+
+
+def _city_state(cid: str, step: TraceStep, places: Mapping[str, int], *, ranked: bool) -> str:
+    """Where a city stands at ``step``; ``ranked`` adds its place in the frontier."""
+    if cid == step.current:
+        return "Current"
+    explored = cid in step.explored
+    if cid not in places:
+        return "Explored" if explored else "Not reached yet"
+    frontier = f"Frontier, place {places[cid]} of {len(places)}" if ranked else "Frontier"
+    return f"Explored, {frontier[0].lower()}{frontier[1:]}" if explored else frontier
+
+
+def city_info(result: SearchResult, step_no: int, cities: Mapping[str, City]) -> dict[str, str]:
+    """Hover text of every city at one step: name, state, and the g/h/f known so far.
+
+    A trace step holds values only for its current city, so each city shows those of the latest
+    step it was current in (after an RBFS backtrack, f is the backed-up value). The others show
+    only their h. BFS uses no values, so it shows none.
+    """
+    step = result.trace[step_no - 1]
+    places = {cid: place for place, cid in enumerate(step.frontier, start=1)}
+    # RBFS lists its stored alternatives by f, but may go on with a child further down the list.
+    ranked = result.algorithm != "RBFS"
+
+    values: dict[str, str] = {}
+    if step.h is not None:
+        h = make_heuristic(cities, result.goal, result.mode)
+        values = {cid: values_text(h=h(cid)) for cid in cities}
+        latest = {s.current: s for s in result.trace[:step_no]}
+        values |= {cid: values_text(g=s.g, h=s.h, f=s.f) for cid, s in latest.items()}
+
+    info = {}
+    for cid, city in cities.items():
+        lines = [city.name, _city_state(cid, step, places, ranked=ranked)]
+        if cid in values:
+            lines.append(values[cid])
+        info[cid] = "<br>".join(lines)
+    return info
