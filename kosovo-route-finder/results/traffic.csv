@@ -1,0 +1,13 @@
+﻿before,after,algorithm,pairs,changed,changed_pct
+time_no_traffic,time_normal,GBFS,870,0,0.0
+time_no_traffic,time_normal,A*,870,306,35.172414
+time_no_traffic,time_normal,RBFS,870,306,35.172414
+time_no_traffic,time_normal,BFS,870,0,0.0
+time_normal,time_rush_hour,GBFS,870,0,0.0
+time_normal,time_rush_hour,A*,870,108,12.413793
+time_normal,time_rush_hour,RBFS,870,108,12.413793
+time_normal,time_rush_hour,BFS,870,0,0.0
+time_no_traffic,time_rush_hour,GBFS,870,0,0.0
+time_no_traffic,time_rush_hour,A*,870,346,39.770115
+time_no_traffic,time_rush_hour,RBFS,870,346,39.770115
+time_no_traffic,time_rush_hour,BFS,870,0,0.0

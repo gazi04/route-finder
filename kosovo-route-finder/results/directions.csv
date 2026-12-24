@@ -1,0 +1,17 @@
+﻿config,algorithm,pairs,different_cost,one_way_optimal,difference_max
+distance,GBFS,435,178,140,82.8
+distance,A*,435,0,0,0.0
+distance,RBFS,435,0,0,0.0
+distance,BFS,435,18,11,35.7
+time_no_traffic,GBFS,435,178,134,42.665909
+time_no_traffic,A*,435,0,0,0.0
+time_no_traffic,RBFS,435,0,0,0.0
+time_no_traffic,BFS,435,18,10,52.488636
+time_normal,GBFS,435,178,99,47.469091
+time_normal,A*,435,0,0,0.0
+time_normal,RBFS,435,0,0,0.0
+time_normal,BFS,435,18,7,53.167727
+time_rush_hour,GBFS,435,178,92,86.403182
+time_rush_hour,A*,435,0,0,0.0
+time_rush_hour,RBFS,435,0,0,0.0
+time_rush_hour,BFS,435,18,7,100.931364

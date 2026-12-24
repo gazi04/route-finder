@@ -1,0 +1,17 @@
+﻿city,closed_roads,algorithm,status,nodes_expanded
+dragash,2,GBFS,no_path,29
+dragash,2,A*,no_path,29
+dragash,2,RBFS,limit,200000
+dragash,2,BFS,no_path,29
+han_i_elezit,1,GBFS,no_path,29
+han_i_elezit,1,A*,no_path,29
+han_i_elezit,1,RBFS,limit,200000
+han_i_elezit,1,BFS,no_path,29
+leposaviq,1,GBFS,no_path,29
+leposaviq,1,A*,no_path,29
+leposaviq,1,RBFS,limit,200000
+leposaviq,1,BFS,no_path,29
+zubin_potok,1,GBFS,no_path,29
+zubin_potok,1,A*,no_path,29
+zubin_potok,1,RBFS,limit,200000
+zubin_potok,1,BFS,no_path,29

@@ -1,0 +1,17 @@
+﻿config,algorithm,runtime_ms_mean,runtime_ms_median,median_vs_gbfs
+distance,GBFS,0.00868,0.008409,1.0
+distance,A*,0.016097,0.014844,1.765416
+distance,RBFS,0.119762,0.036876,4.385562
+distance,BFS,0.010561,0.009389,1.116668
+time_no_traffic,GBFS,0.00869,0.008439,1.0
+time_no_traffic,A*,0.018984,0.017174,2.034955
+time_no_traffic,RBFS,0.40004,0.054298,6.433853
+time_no_traffic,BFS,0.010689,0.009456,1.120446
+time_normal,GBFS,0.008808,0.008504,1.0
+time_normal,A*,0.020535,0.018316,2.153868
+time_normal,RBFS,0.455078,0.063339,7.448082
+time_normal,BFS,0.010829,0.009567,1.125
+time_rush_hour,GBFS,0.00856,0.008324,1.0
+time_rush_hour,A*,0.021488,0.019899,2.390701
+time_rush_hour,RBFS,0.547246,0.077187,9.273441
+time_rush_hour,BFS,0.010515,0.009283,1.115216

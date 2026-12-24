@@ -1,0 +1,13 @@
+﻿algorithm,step,event,city,g,h,f,frontier
+GBFS,1,expand,Prishtinë,,48.158856,,"Suharekë (h=35.4), Obiliq (h=40.9), Fushë Kosovë (h=42.2), Lipjan (h=46.2), Ferizaj (h=54.9), Podujevë (h=59.7), Novobërdë (h=69.9), Gjilan (h=75.1)"
+GBFS,2,expand,Suharekë,,35.389744,,"Malishevë (h=20.6), Obiliq (h=40.9), Fushë Kosovë (h=42.2), Shtime (h=43.2), Lipjan (h=46.2), Prizren (h=47.3), Ferizaj (h=54.9), Podujevë (h=59.7), Novobërdë (h=69.9), Gjilan (h=75.1)"
+GBFS,3,expand,Malishevë,,20.611738,,"Rahovec (h=25.5), Drenas (h=25.8), Obiliq (h=40.9), Fushë Kosovë (h=42.2), Shtime (h=43.2), Lipjan (h=46.2), Prizren (h=47.3), Ferizaj (h=54.9), Podujevë (h=59.7), Novobërdë (h=69.9), Gjilan (h=75.1)"
+GBFS,4,expand,Rahovec,,25.479408,,"Drenas (h=25.8), Gjakovë (h=29.4), Obiliq (h=40.9), Fushë Kosovë (h=42.2), Shtime (h=43.2), Lipjan (h=46.2), Prizren (h=47.3), Ferizaj (h=54.9), Podujevë (h=59.7), Novobërdë (h=69.9), Gjilan (h=75.1)"
+GBFS,5,expand,Drenas,,25.779123,,"Klinë (h=0.0), Skenderaj (h=22.2), Gjakovë (h=29.4), Obiliq (h=40.9), Fushë Kosovë (h=42.2), Shtime (h=43.2), Lipjan (h=46.2), Prizren (h=47.3), Ferizaj (h=54.9), Podujevë (h=59.7), Novobërdë (h=69.9), Gjilan (h=75.1)"
+GBFS,6,goal,Klinë,,0.0,,"Skenderaj (h=22.2), Gjakovë (h=29.4), Obiliq (h=40.9), Fushë Kosovë (h=42.2), Shtime (h=43.2), Lipjan (h=46.2), Prizren (h=47.3), Ferizaj (h=54.9), Podujevë (h=59.7), Novobërdë (h=69.9), Gjilan (h=75.1)"
+A*,1,expand,Prishtinë,0.0,48.158856,48.158856,"Fushë Kosovë (h=42.2), Obiliq (h=40.9), Lipjan (h=46.2), Podujevë (h=59.7), Suharekë (h=35.4), Ferizaj (h=54.9), Novobërdë (h=69.9), Gjilan (h=75.1)"
+A*,2,expand,Fushë Kosovë,8.3,42.166592,50.466592,"Obiliq (h=40.9), Drenas (h=25.8), Lipjan (h=46.2), Podujevë (h=59.7), Suharekë (h=35.4), Ferizaj (h=54.9), Novobërdë (h=69.9), Gjilan (h=75.1)"
+A*,3,expand,Obiliq,13.4,40.899225,54.299225,"Drenas (h=25.8), Lipjan (h=46.2), Vushtrri (h=39.0), Podujevë (h=59.7), Suharekë (h=35.4), Ferizaj (h=54.9), Novobërdë (h=69.9), Gjilan (h=75.1)"
+A*,4,expand,Drenas,29.6,25.779123,55.379123,"Lipjan (h=46.2), Klinë (h=0.0), Skenderaj (h=22.2), Vushtrri (h=39.0), Malishevë (h=20.6), Podujevë (h=59.7), Suharekë (h=35.4), Ferizaj (h=54.9), Novobërdë (h=69.9), Gjilan (h=75.1)"
+A*,5,expand,Lipjan,17.6,46.204939,63.804939,"Klinë (h=0.0), Skenderaj (h=22.2), Shtime (h=43.2), Vushtrri (h=39.0), Malishevë (h=20.6), Podujevë (h=59.7), Ferizaj (h=54.9), Suharekë (h=35.4), Novobërdë (h=69.9), Gjilan (h=75.1)"
+A*,6,goal,Klinë,69.6,0.0,69.6,"Skenderaj (h=22.2), Shtime (h=43.2), Vushtrri (h=39.0), Malishevë (h=20.6), Podujevë (h=59.7), Ferizaj (h=54.9), Suharekë (h=35.4), Novobërdë (h=69.9), Gjilan (h=75.1)"
