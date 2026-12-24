@@ -50,7 +50,7 @@ MAX_TRACE_STEPS: int = 5_000
 #: One fixed colour per algorithm: map routes now, experiment charts later. Keys are the names in
 #: ``algorithms.ALGORITHMS`` (kept as strings here: importing the registry would be circular).
 ALGORITHM_COLORS: Mapping[str, str] = MappingProxyType(
-    {"GBFS": "#d62728", "A*": "#1f77b4", "RBFS": "#9467bd", "BFS": "#2ca02c"}
+    {"GBFS": "#d62728", "A*": "#1f77b4", "RBFS": "#7b2cbf", "BFS": "#2ca02c"}
 )
 
 #: Road colour per traffic level in time mode (green / orange / red).
@@ -63,3 +63,12 @@ NO_TRAFFIC_COLOR: str = "#9e9e9e"
 
 #: Closed roads (drawn dashed).
 CLOSED_COLOR: str = "#d62728"
+
+#: City markers in the step replay: already expanded (grey fill), waiting in the frontier (yellow
+#: ring) and the city of the current step (orange).
+EXPLORED_COLOR: str = "#9e9e9e"
+FRONTIER_COLOR: str = "#fbc02d"
+CURRENT_COLOR: str = "#ff6d00"
+
+#: Background of the optimal rows in the comparison table.
+OPTIMAL_COLOR: str = "#e8f5e9"
