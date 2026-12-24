@@ -9,8 +9,9 @@ from kosovo_route_finder.algorithms import ALGORITHMS
 from kosovo_route_finder.config import MAX_TRACE_STEPS
 from kosovo_route_finder.enums import CostMode, Event, Scenario, Status
 from kosovo_route_finder.graph import RoadNetwork, make_view
+from kosovo_route_finder.heuristics import make_heuristic
 from kosovo_route_finder.result import SearchResult
-from kosovo_route_finder.search import run_all, run_search
+from kosovo_route_finder.search import run_all, run_on_view, run_search
 from reference import ALL_CONFIGS, CONFIG_IDS, dijkstra
 
 NAMES = list(ALGORITHMS)
@@ -218,3 +219,38 @@ def test_run_all_runs_every_algorithm_on_one_view(network: RoadNetwork) -> None:
 def test_run_all_rejects_bad_input(network: RoadNetwork) -> None:
     with pytest.raises(ValueError, match="unknown goal city"):
         run_all(network, "prishtine", "nowhere", "distance", "normal")
+
+
+@pytest.mark.parametrize("algorithm", NAMES)
+@pytest.mark.parametrize(("mode", "scenario"), ALL_CONFIGS, ids=CONFIG_IDS)
+def test_shared_view_gives_the_same_results(
+    network: RoadNetwork, algorithm: str, mode: CostMode, scenario: Scenario
+) -> None:
+    """One view for many searches, with or without a ready heuristic, equals ``run_search``."""
+    view = make_view(network, mode, scenario)
+    for start, goal in SAMPLE_PAIRS:
+        expected = _without_runtime(run_search(network, algorithm, start, goal, mode, scenario))
+        h = make_heuristic(view.cities, goal, mode)
+        for r in (
+            run_on_view(view, algorithm, start, goal),
+            run_on_view(view, algorithm, start, goal, h),
+        ):
+            assert _without_runtime(r) == expected
+    untraced = run_on_view(view, algorithm, *SAMPLE_PAIRS[0], record_trace=False)
+    assert untraced.trace == ()
+
+
+@pytest.mark.parametrize(
+    ("algorithm", "start", "goal", "message"),
+    [
+        ("DFS", "prishtine", "prizren", "unknown algorithm"),
+        ("GBFS", "tirane", "prizren", "unknown start"),
+        ("GBFS", "prishtine", "tirane", "unknown goal"),
+    ],
+)
+def test_run_on_view_rejects_bad_input(
+    network: RoadNetwork, algorithm: str, start: str, goal: str, message: str
+) -> None:
+    view = make_view(network, CostMode.DISTANCE, Scenario.NORMAL)
+    with pytest.raises(ValueError, match=message):
+        run_on_view(view, algorithm, start, goal)

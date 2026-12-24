@@ -9,9 +9,10 @@ the scenario. In distance mode the reported minutes assume Normal traffic (D-018
 from collections.abc import Iterable
 
 from kosovo_route_finder.algorithms import ALGORITHMS
+from kosovo_route_finder.algorithms._common import check_endpoints
 from kosovo_route_finder.enums import CostMode, Scenario
 from kosovo_route_finder.graph import RoadNetwork, SearchGraph, make_view
-from kosovo_route_finder.heuristics import make_heuristic
+from kosovo_route_finder.heuristics import Heuristic, make_heuristic
 from kosovo_route_finder.result import SearchResult
 
 
@@ -36,10 +37,25 @@ def _prepare(
     return make_view(network, CostMode(mode), Scenario(scenario), closed)
 
 
-def _run(
-    view: SearchGraph, algorithm: str, start: str, goal: str, record_trace: bool
+def run_on_view(
+    view: SearchGraph,
+    algorithm: str,
+    start: str,
+    goal: str,
+    h: Heuristic | None = None,
+    *,
+    record_trace: bool = True,
 ) -> SearchResult:
-    h = make_heuristic(view.cities, goal, view.mode)
+    """Run one algorithm on a view that is already built (``graph.make_view``).
+
+    For many searches with the same mode, scenario and closures, such as the experiments: the
+    view is built once, and ``h`` (``make_heuristic`` for this ``goal`` and the view's mode) once
+    per goal. Without ``h`` it is built here. Unknown algorithm or city raises ``ValueError``.
+    """
+    _check_algorithm(algorithm)
+    check_endpoints(view, start, goal)
+    if h is None:
+        h = make_heuristic(view.cities, goal, view.mode)
     return ALGORITHMS[algorithm](view, start, goal, view.cost, h, record_trace=record_trace)
 
 
@@ -63,7 +79,7 @@ def run_search(
     """
     _check_algorithm(algorithm)
     view = _prepare(network, start, goal, mode, scenario, closed)
-    return _run(view, algorithm, start, goal, record_trace)
+    return run_on_view(view, algorithm, start, goal, record_trace=record_trace)
 
 
 def run_all(
@@ -78,4 +94,8 @@ def run_all(
 ) -> dict[str, SearchResult]:
     """Run every algorithm on the same view; keys follow the ``ALGORITHMS`` order."""
     view = _prepare(network, start, goal, mode, scenario, closed)
-    return {name: _run(view, name, start, goal, record_trace) for name in ALGORITHMS}
+    h = make_heuristic(view.cities, goal, view.mode)
+    return {
+        name: run_on_view(view, name, start, goal, h, record_trace=record_trace)
+        for name in ALGORITHMS
+    }
