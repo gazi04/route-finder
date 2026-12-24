@@ -1,17 +1,26 @@
 """The map figure, checked on its dict form (no rendering)."""
 
 import math
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Any
 
 import pytest
 
-from kosovo_route_finder.config import ALGORITHM_COLORS, CLOSED_COLOR, TRAFFIC_COLORS
+from kosovo_route_finder.config import (
+    ALGORITHM_COLORS,
+    CLOSED_COLOR,
+    CURRENT_COLOR,
+    EXPLORED_COLOR,
+    FRONTIER_COLOR,
+    TRAFFIC_COLORS,
+)
+from kosovo_route_finder.display import ALGORITHM_ORDER, city_info
 from kosovo_route_finder.enums import CostMode, Scenario, Status, TrafficLevel
 from kosovo_route_finder.graph import RoadNetwork
 from kosovo_route_finder.mapdata import Shape, load_border, load_road_geometry, road_shape
-from kosovo_route_finder.search import run_search
-from kosovo_route_finder.viz import MAP_SCALE_RATIO, TRAFFIC_NAMES, build_map
+from kosovo_route_finder.result import SearchResult
+from kosovo_route_finder.search import run_all, run_search
+from kosovo_route_finder.viz import MAP_SCALE_RATIO, TRAFFIC_NAMES, build_charts, build_map
 
 GEOMETRY = load_road_geometry()
 BORDER = load_border()
@@ -180,3 +189,136 @@ def test_builds_without_geometry_or_border(network: RoadNetwork) -> None:
 def test_all_roads_closed_leaves_only_the_closed_layer(network: RoadNetwork) -> None:
     names = [t["name"] for t in _fig(network, closed=set(network.roads))["data"]]
     assert names == ["Border", "Closed", "Cities"]
+
+
+# --- several routes -------------------------------------------------------------------------------
+def _route_widths(fig: dict[str, Any]) -> list[tuple[str, int]]:
+    """Route traces, bottom to top."""
+    return [(t["name"], t["line"]["width"]) for t in fig["data"] if t["name"].endswith(" route")]
+
+
+def test_routes_are_nested_with_gbfs_on_top(network: RoadNetwork) -> None:
+    results = run_all(network, "prishtine", "prizren", "time", "normal")
+    expected = [("BFS route", 18), ("RBFS route", 14), ("A* route", 10), ("GBFS route", 6)]
+    assert _route_widths(_fig(network, routes=results)) == expected
+    two = {name: results[name] for name in ("BFS", "A*")}
+    assert _route_widths(_fig(network, routes=two)) == [("BFS route", 10), ("A* route", 6)]
+
+
+def test_a_missing_route_leaves_no_gap_in_the_widths(network: RoadNetwork) -> None:
+    results = run_all(network, "prishtine", "prizren", "time", "normal")
+    missing = run_search(network, "A*", "prishtine", "prishtine", "time", "normal")
+    widths = _route_widths(_fig(network, routes=results | {"A*": missing}))
+    assert widths == [("BFS route", 14), ("RBFS route", 10), ("GBFS route", 6)]
+
+
+# --- step replay ----------------------------------------------------------------------------------
+STEP_LAYERS = ["Current", "Explored", "Frontier"]
+
+
+def _cities_at(network: RoadNetwork, trace: dict[str, Any]) -> set[str]:
+    by_point = {(c.lon, c.lat): cid for cid, c in network.cities.items()}
+    points = zip(trace["x"], trace["y"], strict=True)
+    return {by_point[p] for p in points if p != (None, None)}
+
+
+@pytest.mark.parametrize("algorithm", ["GBFS", "RBFS"])
+def test_step_layers_show_the_trace_step(network: RoadNetwork, algorithm: str) -> None:
+    result = run_search(network, algorithm, "prishtine", "prizren", "time", "normal")
+    both = 0
+    for step in result.trace:
+        traces = _traces(_fig(network, step=step))
+        assert _cities_at(network, traces["Current"]) == {step.current}
+        assert _cities_at(network, traces["Explored"]) == set(step.explored) - {step.current}
+        assert _cities_at(network, traces["Frontier"]) == set(step.frontier)
+        both += bool(set(step.explored) & set(step.frontier))
+    assert bool(both) == (algorithm == "RBFS"), "only RBFS stores an explored city again"
+
+
+def test_step_layers_style_and_order(network: RoadNetwork) -> None:
+    result = run_search(network, "A*", "prishtine", "peje", "time", "normal")
+    fig = _fig(network, step=result.trace[1], routes={"A*": result}, start="prishtine", goal="peje")
+    names = [t["name"] for t in fig["data"]]
+    assert names[-7:] == ["A* route", *STEP_LAYERS, "Cities", "Start", "Destination"]
+    traces = _traces(fig)
+    colours = [traces[name]["marker"]["color"] for name in STEP_LAYERS]
+    assert colours == [CURRENT_COLOR, EXPLORED_COLOR, FRONTIER_COLOR]
+    assert traces["Frontier"]["marker"]["symbol"] == "circle-open"
+    assert {traces[name]["hoverinfo"] for name in STEP_LAYERS} == {"skip"}
+
+
+def test_empty_step_layers_keep_their_legend_entry(network: RoadNetwork) -> None:
+    """Plotly hides a trace without points, so an empty layer holds one blank point."""
+    result = run_search(network, "GBFS", "prishtine", "prishtine", "time", "normal")
+    traces = _traces(_fig(network, step=result.trace[0]))
+    for name in ("Explored", "Frontier"):
+        assert list(traces[name]["x"]) == list(traces[name]["y"]) == [None]
+        assert traces[name]["showlegend"]
+
+
+def test_city_info_is_the_hover_of_cities_and_endpoints(network: RoadNetwork) -> None:
+    result = run_search(network, "A*", "prishtine", "peje", "time", "normal")
+    info = city_info(result, 1, network.cities)
+    traces = _traces(
+        _fig(network, step=result.trace[0], city_info=info, start="prishtine", goal="peje")
+    )
+    assert list(traces["Cities"]["hovertext"]) == [info[cid] for cid in sorted(network.cities)]
+    assert list(traces["Start"]["hovertext"]) == [f"Start: {info['prishtine']}"]
+    assert list(traces["Destination"]["hovertext"]) == [f"Destination: {info['peje']}"]
+    assert "Kaçanik" in traces["Cities"]["text"], "the labels stay plain names"
+
+
+def test_zoom_is_kept_until_other_cities_are_chosen(network: RoadNetwork) -> None:
+    """Plotly keeps the zoom while ``uirevision`` stays the same."""
+
+    def revision(**kwargs: Any) -> str:
+        return _fig(network, **kwargs)["layout"]["uirevision"]
+
+    result = run_search(network, "A*", "prishtine", "peje", "distance", "normal")
+    ends = {"start": "prishtine", "goal": "peje"}
+    assert revision(**ends) == revision(**ends, step=result.trace[0], routes={"A*": result})
+    assert revision(**ends) != revision(start="prishtine", goal="prizren")
+
+
+# --- comparison charts ----------------------------------------------------------------------------
+def _charts(results: Mapping[str, SearchResult]) -> tuple[list[str], list[dict[str, Any]]]:
+    """Panel titles and the bar trace of each panel."""
+    fig = build_charts(results).to_dict()
+    return [a["text"] for a in fig["layout"]["annotations"]], fig["data"]
+
+
+@pytest.mark.parametrize(("mode", "unit"), [("distance", "km"), ("time", "min")])
+def test_charts_show_the_results(network: RoadNetwork, mode: str, unit: str) -> None:
+    results = run_all(network, "peje", "gjilan", mode, "rush_hour")
+    titles, bars = _charts(results)
+    assert titles == ["Cities expanded", "Max memory (cities)", f"Route cost ({unit})"]
+    ordered = [results[name] for name in ALGORITHM_ORDER]
+    assert list(bars[0]["y"]) == [r.nodes_expanded for r in ordered]
+    assert list(bars[1]["y"]) == [r.max_memory for r in ordered]
+    assert list(bars[2]["y"]) == [r.path_cost for r in ordered]
+    assert list(bars[0]["text"]) == [f"{r.nodes_expanded:,}" for r in ordered]
+    assert list(bars[2]["text"]) == [f"{r.path_cost:,.1f}" for r in ordered]
+    assert bars[2]["hovertext"][0] == f"GBFS: {ordered[0].path_cost:,.1f} {unit}"
+    for bar in bars:
+        assert list(bar["x"]) == list(ALGORITHM_ORDER)
+        assert bar["constraintext"] == "none", "every label keeps its full size"
+        assert list(bar["marker"]["color"]) == [ALGORITHM_COLORS[n] for n in ALGORITHM_ORDER]
+
+
+def test_chart_axes_start_at_zero_with_room_for_labels(network: RoadNetwork) -> None:
+    fig = build_charts(run_all(network, "peje", "gjilan", "time", "normal")).to_dict()
+    for bar, axis in zip(fig["data"], ("yaxis", "yaxis2", "yaxis3"), strict=True):
+        low, high = fig["layout"][axis]["range"]
+        assert low == 0
+        assert high > max(bar["y"])
+        assert fig["layout"][axis].get("type") != "log"
+
+
+def test_charts_without_a_route(network: RoadNetwork) -> None:
+    closed = {x.id for x in network.roads_by_pair[frozenset(("dragash", "prizren"))]}
+    results = run_all(network, "dragash", "prishtine", "distance", "normal", closed)
+    _, bars = _charts(results)
+    assert list(bars[2]["y"]) == [0] * 4
+    assert list(bars[2]["text"]) == ["–"] * 4
+    assert bars[2]["hovertext"][0] == "GBFS: no route"
+    assert list(bars[0]["text"]) == ["1"] * 4
