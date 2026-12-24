@@ -9,6 +9,9 @@ from kosovo_route_finder.enums import RoadType, Scenario, TrafficLevel
 #: Project data directory (``kosovo-route-finder/data``); valid for the editable install.
 DATA_DIR: Path = Path(__file__).resolve().parents[2] / "data"
 
+#: Where the experiments write their results (tracked in git).
+RESULTS_DIR: Path = DATA_DIR.with_name("results")
+
 #: Mean Earth radius (IUGG), km.
 EARTH_RADIUS_KM: float = 6371.0088
 
