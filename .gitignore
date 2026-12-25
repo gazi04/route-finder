@@ -42,6 +42,9 @@ Thumbs.db
 ~$*.docx
 ~$*.doc
 
+# --- Papers for the report (copyrighted, the repo is public) ----------------------
+/literature/
+
 # Tracked on purpose (do NOT ignore):
 #   kosovo-route-finder/uv.lock           reproducible installs
 #   kosovo-route-finder/requirements.txt  exported for pip users (D-048)
