@@ -45,7 +45,7 @@ uv run python tools/fetch_roads.py --fetch          # ONLINE: fetch missing pair
 
 ## Architecture (spec §3–§6, `docs/IMPLEMENTATION.md`)
 
-The repo root holds `docs/`, `CLAUDE.md` and (later) the `.docx` report. The code is the package `kosovo-route-finder/src/kosovo_route_finder/` (src layout, editable install). `data/` and `tests/` sit next to `src/`. The core (`IMPLEMENTATION.md` steps 1–10, all but the OSRM tool 2b) is built; D-034 collects its design choices. The UI is built too: basic (Phase 4, `docs/PHASE4_UI.md`, D-039–D-041) and full (Phase 5, `docs/PHASE5_UI.md`, D-042–D-044). The experiments are built too (Phase 6, `docs/PHASE6_EXPERIMENTS.md`, D-045–D-047); their findings are in `docs/RESULTS.md`.
+The repo root holds a short `README.md` (GitHub's front page; the full guide is `kosovo-route-finder/README.md`), `docs/`, `CLAUDE.md` and (later) the `.docx` report. The code is the package `kosovo-route-finder/src/kosovo_route_finder/` (src layout, editable install). `data/` and `tests/` sit next to `src/`. The core (`IMPLEMENTATION.md` steps 1–10, all but the OSRM tool 2b) is built; D-034 collects its design choices. The UI is built too: basic (Phase 4, `docs/PHASE4_UI.md`, D-039–D-041) and full (Phase 5, `docs/PHASE5_UI.md`, D-042–D-044). The experiments are built too (Phase 6, `docs/PHASE6_EXPERIMENTS.md`, D-045–D-047); their findings are in `docs/RESULTS.md`.
 
 **Data → network → view → search.** This is the flow that spans several modules:
 
