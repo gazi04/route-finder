@@ -36,7 +36,7 @@ uv run pytest --cov                                 # with branch coverage
 uv run streamlit run app.py                         # the app → http://localhost:8501 (local only, D-041)
 uv run ruff check . && uv run ruff format .         # lint + format
 uv run pyrefly check                                # type check (src + tests)
-uv export --no-hashes --no-default-groups -o requirements.txt  # runtime deps only (Streamlit Cloud)
+uv export --locked --no-hashes --no-default-groups -o requirements.txt  # after any change to uv.lock (D-048)
 uv run python tools/fetch_roads.py                  # rebuild roads.json from the OSRM cache (offline)
 uv run python tools/fetch_roads.py --fetch          # ONLINE: fetch missing pairs; only with the author's OK
 ```
@@ -107,6 +107,7 @@ The repo root holds `docs/`, `CLAUDE.md` and (later) the `.docx` report. The cod
 
 - `test_mapdata.py`, `test_display.py`, `test_viz.py`, `test_compare.py`: the UI helpers; figures are checked on `fig.to_dict()`, because pyrefly can't type Plotly attributes.
 - `test_experiments.py`, `test_report_labels.py`, `test_report_charts.py`, `test_report_tables.py`: the experiments on a few pairs, and the report files checked against the tables they show.
+- `test_requirements.py`: `requirements.txt` matches `uv.lock`.
 - `test_app.py`: `AppTest` smoke tests driving `app.py` by widget key; road ids come from `roads_by_pair`. `app.py` is not in coverage; these tests check it.
 
 Bulk tests (all pairs × 4 configs) run with `record_trace=False`.

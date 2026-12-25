@@ -44,6 +44,6 @@ Thumbs.db
 
 # Tracked on purpose (do NOT ignore):
 #   kosovo-route-finder/uv.lock           reproducible installs
-#   kosovo-route-finder/requirements.txt  Streamlit Cloud
+#   kosovo-route-finder/requirements.txt  exported for pip users (D-048)
 #   kosovo-route-finder/data/raw/osrm/    cached OSRM responses, reproducible road data
 #   kosovo-route-finder/results/          experiment CSV/PNG used in the report
