@@ -1,4 +1,4 @@
-"""Shapes for drawing the map: road geometry and the country border (Phase 4, D-039).
+"""Shapes for drawing the map: road geometry and the country border (D-039).
 
 Both files are optional. A missing or unreadable file gives an empty result and one warning,
 so the map still draws: roads fall back to straight lines and the border is left out. The search

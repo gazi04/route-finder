@@ -50,7 +50,7 @@ MAX_TRACE_STEPS: int = 5_000
 
 # --- colours (spec §7.2: the same colours across the whole app and the charts) -----------------
 
-#: One fixed colour per algorithm: map routes now, experiment charts later. Keys are the names in
+#: One fixed colour per algorithm: map routes, app charts and report charts. Keys are the names in
 #: ``algorithms.ALGORITHMS`` (kept as strings here: importing the registry would be circular).
 ALGORITHM_COLORS: Mapping[str, str] = MappingProxyType(
     {"GBFS": "#d62728", "A*": "#1f77b4", "RBFS": "#7b2cbf", "BFS": "#2ca02c"}

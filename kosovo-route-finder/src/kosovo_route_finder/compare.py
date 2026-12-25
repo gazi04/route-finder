@@ -1,4 +1,4 @@
-"""Comparison of the algorithms on one query: table rows, table style and explanations (Phase 5).
+"""Comparison of the algorithms on one query: table rows, table style and explanations.
 
 Pure functions with no Streamlit import. ``results`` maps algorithm name -> result of the same
 query, for all four algorithms. A* is the reference: with an admissible h its route is optimal.

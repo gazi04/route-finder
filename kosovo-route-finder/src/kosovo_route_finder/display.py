@@ -1,4 +1,4 @@
-"""Text for the UI: labels, route text, result rows and messages (Phase 4).
+"""Text for the UI: labels, route text, result rows and messages.
 
 Pure functions with no Streamlit import, so they are unit-tested directly and ``app.py`` stays
 thin. All text is English (D-006); city names keep their diacritics.
@@ -129,7 +129,7 @@ def query_caption(algorithm: str, mode: CostMode, scenario: Scenario, n_closed: 
     return " · ".join([algorithm, MODE_LABELS[mode], traffic, closed])
 
 
-# --- step replay (Phase 5) ----------------------------------------------------------------------
+# --- step replay --------------------------------------------------------------------------------
 def step_text(result: SearchResult, step_no: int) -> str:
     """``"Step 3 of 21: Expand Ferizaj (h=32.4)"``; ``step_no`` counts from 1."""
     return f"Step {step_no:,} of {len(result.trace):,}: {result.trace[step_no - 1].note}"
