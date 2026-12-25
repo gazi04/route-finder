@@ -18,7 +18,7 @@ The core is finished (`IMPLEMENTATION.md`, 2026-12-22): four algorithms proven a
 - `docs/` memory files (`README.md`, `STATUS.md`, `PLAN.md`, `DECISIONS.md`, `IMPLEMENTATION.md`, `DATA.md`, `PHASE4_UI.md`, `PHASE5_UI.md`, `PHASE6_EXPERIMENTS.md`, `PHASE7_POLISH.md`, `RESULTS.md`, `REPORT_OUTLINE.md`)
 - `CLAUDE.md` — guidance for Claude Code
 - `.gitignore` at repo root (Python, uv, tool caches, coverage, secrets, editors, Word lock files). `uv.lock`, `requirements.txt`, `data/raw/osrm/` and `results/` stay tracked on purpose.
-- Git repo on `main`; the author commits (D-003). Phases 1–6 are committed; Phase 7 is not committed yet (2026-12-24). `main` has no upstream branch on this computer: check that GitHub is up to date.
+- Git repo on `main`; the author commits (D-003). Phases 1–7 are committed (2026-12-25). `main` has no upstream branch on this computer: check that GitHub is up to date.
 - `kosovo-route-finder/tools/fetch_roads.py`: the one-time OSRM tool (offline by default; `--fetch` goes online).
 - `kosovo-route-finder/data/`: `cities.json` (30), `road_pairs.json` (47), `roads.json` (57 OSRM roads: 47 pairs + 10 alternatives), `road_geometry.json`, `roads_review.md`, cache in `raw/osrm/` (47 files)
 - App project `kosovo-route-finder/` (uv `--package` skeleton, Python 3.13). `pyproject.toml` has all deps and the tool config (D-025). The package holds the full core: `config`, `enums`, `geo`, `graph`, `traffic`, `heuristics`, `result`, `algorithms/` (BFS, GBFS, A\*, RBFS) and the `search` facade.
