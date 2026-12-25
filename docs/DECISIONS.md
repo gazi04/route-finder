@@ -4,6 +4,18 @@ Newest first. Format: decision, why, date. Decisions here override the spec.
 
 ## Decided
 
+### D-049: Report outline approved (author, 2026-12-24)
+- The seven chapters and their subchapters in `REPORT_OUTLINE.md` are approved.
+- The author has no UKZ rules yet (template, page limit, citation style, number of sources). Claude proposed defaults until then: A4, Times New Roman 12, line spacing 1.5, IEEE citations. They may change.
+- **Writing order (author):** chapters 1 to 6 in order, then the abstract, which stands at the front of the report. Claude had suggested starting with chapters 3 and 4.
+
+### D-048: Phase 7 (polish) choices (plan approved by the author, 2026-12-24)
+The full plan is in `PHASE7_POLISH.md`. The main choices:
+- **Two READMEs:** the full guide is `kosovo-route-finder/README.md`. The repo root has a short one, because GitHub would otherwise show `docs/README.md` first.
+- **`requirements.txt` is for pip users and the spec.** Streamlit Cloud reads `uv.lock` first (corrects D-007). `test_requirements.py` fails when the export is outdated.
+- **No package upgrades** before the deadline: the map zoom (D-043) would need a new browser check.
+- **Screenshots** in `kosovo-route-finder/screenshots/` show Prishtinë → Klinë by distance, GBFS's worst case. They can also be used in the report.
+
 ### D-047: Albanian names of the configurations (author, 2026-12-23)
 - *Sipas distancës*; *Sipas kohës, pa trafik*; *Sipas kohës, trafik normal*; *Sipas kohës, trafik i rënduar* (rush hour). Used in all report charts, maps and tables, from `CONFIG_LABELS` in `report_labels.py`.
 - The rush-hour example is called *Trafiku i rënduar ndryshon itinerarin e A\**.
@@ -276,7 +288,7 @@ The final report is a `.docx` file. Experiments must output what it needs: PNG c
 - Implementation: keep chart and table labels in one translation dict in `experiments.py` (or a small `labels` module), so the language is a single switch.
 
 ### D-007 — Run locally first; Streamlit Cloud is optional (2026-12-21)
-The primary target is a local, offline demo. Deploying to Streamlit Community Cloud happens only if time is left. Keep a `requirements.txt` exported so the deploy stays possible.
+The primary target is a local, offline demo. Deploying to Streamlit Community Cloud happens only if time is left. Keep a `requirements.txt` exported so the deploy stays possible. _(Corrected by D-048: the Cloud installs from `uv.lock`.)_
 
 ### D-006 — Whole project in English (2026-12-21)
 Overrides the spec's Albanian requirement (exception: the report and its charts, D-008). UI labels, trace notes, explanation box and README are in **English**. City display names keep their real spelling with diacritics (Prishtinë, Kaçanik), because they are proper names. Spec labels translate to: Start, Destination, Algorithm, All, Optimize by, Distance (km), Travel time (min), Traffic: No traffic / Normal / Rush hour, Close roads, Search, Step.

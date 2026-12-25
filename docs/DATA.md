@@ -1,6 +1,6 @@
 # Data: cities and roads
 
-_Last updated: 2026-12-22. Decisions: D-020 to D-024 and D-035 in `DECISIONS.md`._
+_Last updated: 2026-12-24. Decisions: D-020 to D-024 and D-035 in `DECISIONS.md`._
 
 ## Model
 
@@ -26,7 +26,7 @@ data/road_pairs.json  --(tools/fetch_roads.py, one-time, online)-->  data/roads.
                                                                        data/roads_review.md)
 ```
 
-1. **Input `data/road_pairs.json`:** hand-picked pairs of neighbouring cities, each with a `base_traffic`. The spec's 47 pairs are the starting list (O-07: pairs still to be reviewed).
+1. **Input `data/road_pairs.json`:** hand-picked pairs of neighbouring cities, each with a `base_traffic`. The spec's 47 pairs are the starting list and final (D-045).
 2. **Query:** one request per **unordered** pair (A→B, never B→A as well) to OSRM, a free routing engine on OpenStreetMap data, with `alternatives=3`, `steps=true`, `overview=full` and `geometries=geojson`. Full geometry is needed for exact filters; the tool simplifies it itself (Douglas–Peucker, 30 m) for `road_geometry.json` (D-035).
    - The OSRM server computes the routes using its own precomputed road graph (Contraction Hierarchies). We don't brute-force anything.
    - Each response gives the distance, the duration, the shape of the route and the road refs (R6, M2, …).

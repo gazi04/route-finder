@@ -4,7 +4,7 @@ Deadline: **2027-01-15** (submission). Phases from spec §12; run `pytest` after
 
 ## Phases
 
-Detailed plans: phases 1–3 (the Python core) in [`IMPLEMENTATION.md`](IMPLEMENTATION.md); Phase 4 (basic UI) in [`PHASE4_UI.md`](PHASE4_UI.md); Phase 5 (full UI) in [`PHASE5_UI.md`](PHASE5_UI.md); Phase 6 (experiments) in [`PHASE6_EXPERIMENTS.md`](PHASE6_EXPERIMENTS.md). Phases 1–4 done 2026-12-22, Phases 5 and 6 done 2026-12-23.
+Detailed plans: phases 1–3 (the Python core) in [`IMPLEMENTATION.md`](IMPLEMENTATION.md); Phase 4 (basic UI) in [`PHASE4_UI.md`](PHASE4_UI.md); Phase 5 (full UI) in [`PHASE5_UI.md`](PHASE5_UI.md); Phase 6 (experiments) in [`PHASE6_EXPERIMENTS.md`](PHASE6_EXPERIMENTS.md); Phase 7 (polish) in [`PHASE7_POLISH.md`](PHASE7_POLISH.md). Phases 1–4 done 2026-12-22, Phases 5 and 6 done 2026-12-23, Phase 7 done 2026-12-24.
 
 
 1. ✅ **Data + graph** — `cities.json`, `roads.json`, loader, haversine, km placeholders + warning, `km >= haversine` assert, connectivity. Tests.
@@ -13,7 +13,7 @@ Detailed plans: phases 1–3 (the Python core) in [`IMPLEMENTATION.md`](IMPLEMEN
 4. ✅ **Basic UI** — sidebar, map with routes, results for one algorithm.
 5. ✅ **Full UI** — "All" comparison, table, charts, explored/frontier colouring, step slider, explanation box.
 6. ✅ **Experiments** — CSV, summaries, PNG charts, interesting cases.
-7. ⏭ **Polish** (next) — English README, pinned `requirements.txt`, final test run.
+7. ✅ **Polish** — English READMEs, pinned `requirements.txt`, clean install, final check.
 
 ## Timeline
 
@@ -28,13 +28,15 @@ Detailed plans: phases 1–3 (the Python core) in [`IMPLEMENTATION.md`](IMPLEMEN
 
 ## Next step
 
-**Phase 7: polish** (README, pinned `requirements.txt`, final test run). Then the Albanian `.docx` report, starting from [`RESULTS.md`](RESULTS.md) and `results/report/`.
+**The Albanian `.docx` report**, following the approved outline (D-049) in [`REPORT_OUTLINE.md`](REPORT_OUTLINE.md) (UKZ template, page limit and citation style still to be confirmed by the author), starting from [`RESULTS.md`](RESULTS.md) and `results/report/`. The app screenshots are in `kosovo-route-finder/screenshots/`.
 
 **Open for the author, before the report:** look at the charts, maps and `tables.docx` in `results/report/` (once in Word).
 
 **Open for the author:** check the rest of the Albanian wording (the configuration names are settled, D-047) in `src/kosovo_route_finder/report_labels.py` (easiest to read in `results/report/tables.docx`), before the report.
 
 **Open for the author:** the demo checklist in [`PHASE5_UI.md`](PHASE5_UI.md) step 9, with Wi-Fi off. Postponed on 2026-12-23. Do it before the presentation prep (2027-01-14) at the latest.
+
+**Open for the author:** choose a licence for the public repo, or leave it without one (then others may read the code but not reuse it).
 
 ## Risks
 
@@ -43,4 +45,4 @@ Detailed plans: phases 1–3 (the Python core) in [`IMPLEMENTATION.md`](IMPLEMEN
 - **Road data review.** Real km arrived 2026-12-22 (D-036); GBFS gaps are now clear (up to +122%). Accepted as it is (D-038); the alternatives' `base_traffic` (D-024) is optional. Re-run `pytest -m story` after any data change.
 - **Single-link cities** (Leposaviq, Zubin Potok via Mitrovicë; Dragash via Prizren; Han i Elezit via Kaçanik) — one closure disconnects them. Useful for "no path" tests; UI must handle it.
 - **RBFS recursion** — set a safe recursion limit; graph is ~30 nodes so depth is bounded by path length.
-- **Streamlit Cloud deploy (optional, 2027-01-14).** `.streamlit/config.toml` sets `server.address = "localhost"` (Phase 4 step 7: local only, no public-IP lookup). Check it doesn't block the hosted app; remove the line for the deploy if it does.
+- **Streamlit Cloud deploy (optional, 2027-01-14).** `.streamlit/config.toml` sets `server.address = "localhost"` (Phase 4 step 7: local only, no public-IP lookup). Check it doesn't block the hosted app; remove the line for the deploy if it does. From Streamlit's docs (read 2026-12-24): it installs from `uv.lock` in the app's folder, before `requirements.txt`; it runs from the repo root, and a config next to the app is also read, though one page says it must be at the root. `server.address` isn't mentioned, so only a real deploy will show.
