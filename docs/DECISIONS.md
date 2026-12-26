@@ -4,6 +4,31 @@ Newest first. Format: decision, why, date. Decisions here override the spec.
 
 ## Decided
 
+### D-054: Lists of figures and tables in the report (author, 2026-12-25)
+- The report has a list of figures and a list of tables after the contents, on pages iii and iv. Algorithms and code are not listed.
+
+### D-053: Chapters 2 to 6 and the abstract written in one go (author's goal, 2026-12-25)
+- The author asked Claude to write all remaining chapters and to check them, instead of approving each subchapter first (changes D-050 for this step). The author still reviews the text.
+- **Running example in chapter 2:** Malishevë → Prizren by distance. It is tiny, GBFS misses the best route (48.3 against 43.5 km), and RBFS re-expands a city.
+- **Three new figures** are drawn by `docs/report-figures/draw_figures.py` from the project's data: example graph, network map, architecture.
+- **Sources are renumbered** in order of first citation. All 14 are cited.
+- **Speeds and traffic levels are called assumptions of the model** in the report, not legal limits or measurements.
+
+### D-052: Chapter 1 written, lectures as sources (author, 2026-12-25)
+- The extended draft of chapter 1 is approved and is in `Raporti.docx`. It replaces the shorter one of D-050.
+- **The course lectures are cited as sources** (#4 and #5 so far). The syllabus lists them as extra literature. Key claims also cite the textbook.
+- **Viti → Gjakovë** is the example in 1.1: 122.5 km and 137 min, against 126.9 km and 100 min (normal traffic). Prishtinë → Klinë, GBFS's worst case, is kept for chapter 5.
+- Cover: faculty and professor filled in from the syllabus. The student's name is still a placeholder.
+
+### D-051: A whole route is *shteg*, never *itinerar* (author, 2026-12-25)
+- *Shteg* (*shtegu*, plural *shtigje*) is a whole route from start to destination; *rrugë* stays one road between two neighbouring cities. The author rejected *itinerar* as wrong. It replaces the word everywhere in the report, the charts and the tables.
+- Changed in `report_labels.py`; `extra_cost.png`, `non_optimal.png` and `tables.docx` were redrawn from the saved CSV files, so the measured runtimes are unchanged.
+- Also approved for the report: *degë* (edge), *nyje* (node), *zgjeron* (expands).
+
+### D-050: Chapter 1 of the report, terms and way of working (author, 2026-12-25)
+- **"Straight-line distance" is *distanca në vijë ajrore***, not *distanca ajrore* (no results on Albanian Wikipedia; *vijë ajrore* has 24). At first mention, add *distanca në vijë të drejtë* and the English term.
+- The opening paragraph and the content of 1.1 to 1.3 are approved as drafted in the chat. The subchapters are written into `Raporti.docx` one by one, each only after the author agrees.
+
 ### D-049: Report outline approved (author, 2026-12-24)
 - The seven chapters and their subchapters in `REPORT_OUTLINE.md` are approved.
 - The author has no UKZ rules yet (template, page limit, citation style, number of sources). Claude proposed defaults until then: A4, Times New Roman 12, line spacing 1.5, IEEE citations. They may change.
@@ -18,7 +43,7 @@ The full plan is in `PHASE7_POLISH.md`. The main choices:
 
 ### D-047: Albanian names of the configurations (author, 2026-12-23)
 - *Sipas distancës*; *Sipas kohës, pa trafik*; *Sipas kohës, trafik normal*; *Sipas kohës, trafik i rënduar* (rush hour). Used in all report charts, maps and tables, from `CONFIG_LABELS` in `report_labels.py`.
-- The rush-hour example is called *Trafiku i rënduar ndryshon itinerarin e A\**.
+- The rush-hour example is called *Trafiku i rënduar ndryshon shtegun e A\** (word changed by D-051).
 - **Why:** the first version, *Koha, orë e pikut*, was unclear: *koha* alone can also mean "weather". *Koha e udhëtimit, orët e pikut* was tried and replaced by the author. *Distanca* became *Sipas distancës* to match (closes O-13).
 - **For the report:** *trafik i rënduar* means "heavy traffic" and names no time of day, so the text must say once that it stands for rush hour (*orët e pikut*).
 - The app, the CSV files and the docs keep the English "rush hour" (D-006).

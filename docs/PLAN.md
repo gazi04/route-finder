@@ -28,7 +28,9 @@ Detailed plans: phases 1–3 (the Python core) in [`IMPLEMENTATION.md`](IMPLEMEN
 
 ## Next step
 
-**The Albanian `.docx` report**, following the approved outline (D-049) in [`REPORT_OUTLINE.md`](REPORT_OUTLINE.md) (UKZ template, page limit and citation style still to be confirmed by the author), starting from [`RESULTS.md`](RESULTS.md) and `results/report/`. The app screenshots are in `kosovo-route-finder/screenshots/`.
+**The author reviews `Raporti.docx`** (first full version 2026-12-25, D-053): the content and the Albanian wording of chapters 2 to 6 and the abstract, which were written without a separate approval for each subchapter. Then Claude applies the corrections in place.
+
+**Open for the author, report:** open it once in Word and update the fields (Ctrl+A, F9); fill in the student's name on the cover; confirm the UKZ rules (template, page limit, citation style).
 
 **Open for the author, before the report:** look at the charts, maps and `tables.docx` in `results/report/` (once in Word).
 
