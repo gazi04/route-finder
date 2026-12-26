@@ -1,11 +1,14 @@
 # Report outline
 
-_Status: **approved by the author, 2026-12-24** (D-049). The Word file exists with cover, headings and sources; no chapter text is written yet._
+_Status: **approved by the author, 2026-12-24** (D-049). All chapters and the abstract are in the Word file (2026-12-25, D-053). Chapter 1 is approved by the author; the rest waits for the author's review._
 
 **The report is `Raporti.docx` in the repo root (2026-12-24).** It is now the master copy, and the author edits it too: change it in place, never regenerate it, and read the current file first.
 - Use its styles: `Heading 1`–`3` (numbered automatically), `Normal`, `Caption`, `Reference` (numbered [1], [2] … automatically).
-- Each source has a bookmark, `ref_1` to `ref_12`, for cross-references. Order them by first citation at the end.
-- The table of contents is a Word field: after changes, right-click → Update Field.
+- Each source has a bookmark named after it (`ref_russell_norvig`, `ref_ahmedi_l4`, …). A citation is a link to that bookmark with its number typed in, because Word can't add a page number inside the brackets ([2, f. 68]). The list is in order of first citation: when a new source is cited, move it and update the numbers of all links.
+- Lists use the numberings 10 (numbers) and 11 (bullets). Don't use the styles `List Number` and `List Bullet`: they are broken in this file. A new numbered list needs its own numbering, or it continues the old one.
+- Captions: tables, pseudocode and code above, figures below. The chapter number is typed (`Tabela 2.`), then a field with one counter per chapter (`SEQ Tabela_2 \* ARABIC`), because LibreOffice ignores the `\s 1` reset. Chapter 1 still uses `\s 1`. Formulas work the same way (`SEQ Formula_2`).
+- The contents, the list of figures and the list of tables (*Lista e figurave*, *Lista e tabelave*, D-054) are Word fields: after changes, Ctrl+A, F9, "Update entire table".
+- The two lists collect the counters `Figura` and `Tabela`, so each figure and table caption also holds a hidden field, `SEQ Figura \h` or `SEQ Tabela \h` (Table 1.1 counts with `Tabela` itself). A new caption needs it too, otherwise it is missing from the list: copy an existing caption.
 - Placeholders in [brackets] on the cover are for the author.
 
 The report is a Word file (`.docx`, D-009) in **Albanian** (D-008), drafted by Claude and reviewed by the author (D-010). It is graded most (D-011). Planned for 2027-01-08 to 2027-01-13. The chapters follow spec §14.
@@ -41,7 +44,7 @@ At the front of the report, before chapter 1, but written last.
 - 3.5 Heuristikat e përdorura dhe pranueshmëria e tyre
 
 ## 4. Implementimi
-- 4.1 Teknologjitë dhe arkitektura (diagram, still to be made)
+- 4.1 Teknologjitë dhe arkitektura (diagram: `docs/report-figures/architecture.png`)
 - 4.2 Implementimi i algoritmeve (GBFS code; the RBFS fixes, D-031)
 - 4.3 Aplikacioni (3 images in `kosovo-route-finder/screenshots/`)
 - 4.4 Testimi
@@ -50,7 +53,7 @@ At the front of the report, before chapter 1, but written last.
 | Subchapter | Material | Findings |
 | - | - | - |
 | 5.1 Metodologjia e eksperimenteve | 13,920 searches, 5 runs each | – |
-| 5.2 Cilësia e rrugëve: sa shpesh gabon GBFS | `non_optimal.png`, `extra_cost.png` | 1, 2, 3, 6, 9 |
+| 5.2 Cilësia e shtigjeve: sa shpesh gabon GBFS | `non_optimal.png`, `extra_cost.png` | 1, 2, 3, 6, 9 |
 | 5.3 Puna e kryer: qytetet e zgjeruara dhe koha e ekzekutimit | `expansions.png`, `expansions_by_hops.png`, `runtime.png` | 7, 12 |
 | 5.4 Memoria | `memory_by_hops.png` | 8 |
 | 5.5 Ndikimi i trafikut | traffic table in `tables.docx` | 4, 5 |
@@ -77,6 +80,21 @@ No subchapters. The sources, collected 2026-12-24:
 | RBFS (pseudocode: Fig. 3.26, p. 99) | 3.5.3 | 99–101 |
 | Heuristic functions | 3.6 | 102–107 |
 
+**Course lectures** (Dr. B. Ahmedi, MSc. E. Rexhepi; in Albanian) and the syllabus are on the author's computer in `~/Documents/master/ai/`, outside the repo. Read them before writing a chapter: they set the Albanian terms and show how the professor presents the topic. Don't copy the files into the public repo. All read 2026-12-25 (slide text; not the pictures).
+
+| Lecture | Slides | Use in |
+| - | - | - |
+| #1, 21.10.2026: definition and history of AI | 3–4, 17 (why search needs heuristics) | 1, optional |
+| #2, 28.10.2026: sciences behind AI | - | not needed |
+| #3, 4.11.2026: agents, rationality, PEAS | 25 (goal-based agent) | 2.1, optional |
+| #4, 18.11.2026: search and problem solving | 2; 3 (four steps, example Gjilan to Prishtinë); 4 (five elements of a problem); 5 (state space) | 1.1, 2.1 |
+| #5, 25.11.2026: search strategies | 6-9 (graphs); 11 (heuristic function); 12 (four performance measures); 14 (BFS); 17 (GBFS); 18 (A\*); 19-20 (shortest path, Dijkstra) | 1, 2.2-2.7, 5.1 |
+| #6, 2.12.2026: local search, hill climbing | - | not needed |
+
+- **RBFS, admissibility and consistency are not in the lectures:** use the textbook and the papers.
+- **Terms in the lectures:** *shteg*, *nyje* (also *kulm*), *degë*, *kosto* or *peshë*, *zgjerohet*, *funksion heuristik*, *gjendje fillestare*, *qëllim*, *kërkim i verbër (i painformuar)*. They have no term for straight-line distance.
+- **Check against the textbook:** slide 17 of #5 says the goal is the route of minimum cost, but GBFS doesn't guarantee it (textbook, p. 93).
+
 **Papers**, as PDFs in `literature/`. Git ignores that folder, because the papers are copyrighted and the repo is public.
 
 | Source | File | Use in |
@@ -100,6 +118,8 @@ No subchapters. The sources, collected 2026-12-24:
 - **2.7 is theory, 5.2–5.5 are measurements**, so chapter 5 can show where practice matches theory.
 
 ## Reminders for the text
+- A whole route is *shteg* (plural *shtigje*), never *itinerar*; one road is *rrugë* (D-051).
+- Straight-line distance is *distanca në vijë ajrore* (D-050).
 - *Trafik i rënduar* must be explained once as rush hour (D-047).
 - Always say which average of the extra cost is meant: all pairs, or only the worse routes (`RESULTS.md`, Limits).
 

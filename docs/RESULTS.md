@@ -21,7 +21,7 @@ In the Albanian charts and tables, rush hour is called *trafik i rënduar* (D-04
 
 ## Findings
 
-1. **GBFS is cheap but not optimal.** It misses the best route on 33–49% of pairs. Most misses are small, but the worst route costs more than twice the best one. _`summary.csv`, `non_optimal.png`, `extra_cost.png`_
+1. **GBFS is cheap but not optimal.** It misses the best route on 33–49% of pairs. 66–79% of the misses cost at most 25% extra, but the worst route costs more than twice the best one (not in normal traffic: 85%). _`summary.csv`, `non_optimal.png`, `extra_cost.png`_
 2. **Why it fails: it only looks at h.** Prishtinë → Klinë is 152.4 km with GBFS and 69.6 km with A\*. GBFS goes to Suharekë first (h = 35.4 km), because it looks closer than Fushë Kosovë (h = 42.2 km). The other way round, GBFS finds the best route. _`case_steps.csv`, `map_gbfs_worst.png`_
 3. **GBFS depends on the direction.** On 178 of 435 pairs, A → B and B → A cost different amounts. With A\* and RBFS this never happens. _`directions.csv`_
 4. **GBFS ignores traffic.** Its route and its work are identical in all 4 configurations, because h in time mode is h in distance mode times a constant. A\* changes its cities on 108 pairs (12.4%) from normal traffic to rush hour. _`traffic.csv`_

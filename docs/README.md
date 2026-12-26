@@ -14,6 +14,7 @@ This directory is the project's long-term memory. Every Claude Code session read
 | `PHASE7_POLISH.md`             | Phase 7 (polish) plan: README, requirements, clean install, final check (done) | A Phase 7 step is done, or the plan changes |
 | `RESULTS.md`                   | The experiments' findings with numbers, sources and limits: the basis for the report | The experiments are rerun with other results |
 | `REPORT_OUTLINE.md`            | Approved outline of the Albanian report: chapters, subchapters, the material for each, and the sources with page numbers | The outline changes, or the report is written |
+| `REPORT_CHECK.md`              | Record of the report check: sources, pages, numbers, fixes and what was not checked | The report text changes and is checked again |
 | `DATA.md`                      | Data model and road pipeline: cities, roads, OSRM tool, dedup, parallel roads | Data sources, schema or filters change   |
 | `DECISIONS.md`                 | Decision log: what was chosen, why, alternatives rejected, open items  | Any choice made (or deferred) with the author  |
 
