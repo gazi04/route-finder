@@ -3,7 +3,8 @@
 Keys are the English names used by ``experiments``. To correct a word, change it here and run the
 experiments again. Algorithm names and city names are the same in both languages.
 
-One term per idea: *rrugë* is a road between two neighbouring cities, *itinerar* is a whole route.
+One term per idea: *rrugë* is a road between two neighbouring cities, *shteg* (plural *shtigje*) is
+a whole route (D-051).
 """
 
 import math
@@ -50,13 +51,13 @@ COLUMN_LABELS: Mapping[str, str] = MappingProxyType(
         "runtime_ms_median": "Koha e ekzekutimit, mediana (ms)",
         "median_vs_gbfs": "Mediana ndaj GBFS (herë)",
         # quality
-        "non_optimal": "Itinerarë jooptimalë",
-        "non_optimal_pct": "Itinerarë jooptimalë (%)",
+        "non_optimal": "Shtigje jooptimale",
+        "non_optimal_pct": "Shtigje jooptimale (%)",
         "extra_pct": "Kosto shtesë (%)",
         "extra_pct_mean": "Kosto shtesë, të gjitha çiftet (%)",
-        "extra_pct_mean_worse": "Kosto shtesë, vetëm jooptimalët (%)",
+        "extra_pct_mean_worse": "Kosto shtesë, vetëm jooptimalet (%)",
         "extra_pct_max": "Kosto shtesë më e madhe (%)",
-        "optimal": "Optimalë",
+        "optimal": "Optimale",
         "worse_0_10": "deri 10%",
         "worse_10_25": "10–25%",
         "worse_25_50": "25–50%",
@@ -65,10 +66,10 @@ COLUMN_LABELS: Mapping[str, str] = MappingProxyType(
         # traffic and direction
         "before": "Nga",
         "after": "Në",
-        "changed": "Itinerarë të ndryshuar",
-        "changed_pct": "Itinerarë të ndryshuar (%)",
+        "changed": "Shtigje të ndryshuara",
+        "changed_pct": "Shtigje të ndryshuara (%)",
         "different_cost": "Kosto e ndryshme sipas drejtimit",
-        "one_way_optimal": "Optimalë vetëm në një drejtim",
+        "one_way_optimal": "Optimale vetëm në një drejtim",
         "difference_max": "Diferenca më e madhe (km ose min)",
         # cut-off cities
         "closed_roads": "Rrugë të mbyllura",
@@ -77,7 +78,7 @@ COLUMN_LABELS: Mapping[str, str] = MappingProxyType(
         "case": "Rasti",
         "role": "Kërkimi",
         "value": "Vlera",
-        "route": "Itinerari",
+        "route": "Shtegu",
         "path_roads": "Rrugët",
         "path_edges": "Numri i rrugëve",
         "path_km": "Distanca (km)",
@@ -95,7 +96,7 @@ COLUMN_LABELS: Mapping[str, str] = MappingProxyType(
 CASE_LABELS: Mapping[str, str] = MappingProxyType(
     {
         "gbfs_worst": "GBFS në rastin më të keq",
-        "rush_hour": "Trafiku i rënduar ndryshon itinerarin e A*",
+        "rush_hour": "Trafiku i rënduar ndryshon shtegun e A*",
         "rbfs_repeats": "RBFS e përsërit punën",
         "bfs_longer": "Më pak rrugë, por më shumë kilometra",
         "gbfs_best": "GBFS në rastin më të mirë",
@@ -110,8 +111,8 @@ ROLE_LABELS: Mapping[str, str] = MappingProxyType(
 #: Keys are ``enums.Status`` values.
 STATUS_LABELS: Mapping[str, str] = MappingProxyType(
     {
-        "found": "U gjet itinerari",
-        "no_path": "U vërtetua se nuk ka itinerar",
+        "found": "U gjet shtegu",
+        "no_path": "U vërtetua se nuk ka shteg",
         "limit": "U ndal te limiti",
     }
 )
@@ -139,9 +140,9 @@ TABLE_WORD = "Tabela"
 TABLE_CAPTIONS: Mapping[str, str] = MappingProxyType(
     {
         "work": "Puna dhe memoria sipas algoritmit",
-        "quality": "Cilësia e itinerarit sipas algoritmit",
-        "bands": "Sa më i kushtueshëm është itinerari se ai optimal (numri i çifteve)",
-        "traffic": "Sa itinerarë ndryshojnë kur ndryshon trafiku",
+        "quality": "Cilësia e shtegut sipas algoritmit",
+        "bands": "Sa më i kushtueshëm është shtegu se ai optimal (numri i çifteve)",
+        "traffic": "Sa shtigje ndryshojnë kur ndryshon trafiku",
         "directions": "Krahasimi i dy drejtimeve midis të njëjtave qytete",
         "runtime": "Koha e ekzekutimit",
         "cutoff": "Kërkimi i një qyteti të shkëputur nga rrjeti rrugor",

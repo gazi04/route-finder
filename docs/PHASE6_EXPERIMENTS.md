@@ -115,7 +115,7 @@ _Result: as planned, 8 tests, plus a story check that searches the best pair for
 
 ### Step 5: Albanian labels (`report_labels.py`) ✅ done 2026-12-23 (the author's wording check is open)
 _Result: as planned. A test fails if a table column, configuration, case, status or step event has no label, or if a label is no longer used. Wording choices to check:_
-- _*rrugë* = one road, *itinerar* = a whole route; the plan used *rrugë* for both, which would be ambiguous in the tables._
+- _*rrugë* = one road, *shteg* = a whole route (first *itinerar*, changed by D-051); the plan used *rrugë* for both, which would be ambiguous in the tables._
 - _*jooptimal* in one word, *zgjerim* / *rizgjerim* for expansion, *fronti i kërkimit* for the frontier._
 - _Numbers: decimal comma, and a space between thousands that never breaks across lines._
 
@@ -131,7 +131,7 @@ The author checks the wording here or, at the latest, in step 10; it doesn't blo
 | Cities expanded | Qytete të zgjeruara |
 | Re-expansions | Rizgjerime |
 | Max memory (cities) | Memoria maksimale (qytete) |
-| Non-optimal routes (%) | Itinerarë jooptimalë (%) |
+| Non-optimal routes (%) | Shtigje jooptimale (%) |
 | Extra cost vs optimal (%) | Kosto shtesë (%) |
 | Mean / Median | Mesatarja / Mediana |
 | Number of roads on the route | Numri i rrugëve |
