@@ -1,6 +1,6 @@
 # Project status
 
-_Last updated: 2026-12-25_
+_Last updated: 2026-12-26_
 
 ## Current phase
 
@@ -34,7 +34,7 @@ The core is finished (`IMPLEMENTATION.md`, 2026-12-22): four algorithms proven a
   - `data/kosovo_border.geojson` (geoBoundaries, CC BY-SA 2.0)
 - Phase 6 (2026-12-23): `experiments.py`, the all-pairs runner (13,920 searches × 5 in about 9 s), the summaries and the 5 example cases; `report_labels.py`, the Albanian texts (author's wording check open); `report_charts.py`, six PNG charts and five route maps; `report_tables.py`, nine Albanian tables in one Word file. `uv run python -m kosovo_route_finder.experiments` writes everything to `results/` (about 18 s; last run 2026-12-23, plugged in)
 - Phase 7 (2026-12-24): both READMEs, `requirements.txt` with its test, three screenshots. Clean installs with pip and with uv work
-- Report preparation (2026-12-24): approved outline (D-049) and sources in `REPORT_OUTLINE.md`; the papers are in `literature/` (ignored by git). `Raporti.docx` is complete in a first version (2026-12-25, D-053): 42 pages, contents plus lists of figures and tables, 14 sources, 17 figures, 16 tables, 2 pseudocode listings and 1 code listing. Checked: citations against the source pages, tables against the CSV files, DOIs against Crossref, layout in LibreOffice. **Not yet opened in Word, and the wording is not yet reviewed by the author**
+- Report preparation (2026-12-24): approved outline (D-049) and sources in `REPORT_OUTLINE.md`; the papers are in `literature/` (ignored by git). `Raporti.docx` is complete in a first version (2026-12-25, D-053): 42 pages, contents plus lists of figures and tables, 14 sources, 17 figures, 16 tables, 2 pseudocode listings and 1 code listing. Checked: citations against the source pages, tables against the CSV files, DOIs against Crossref, layout in LibreOffice. All chapters and the abstract had a style review on 2026-12-26 (still 42 pages). The author approved the edits of chapters 1 to 4 one by one; those of chapters 5, 6 and the abstract were applied directly and wait for the author's reading. **Not yet opened in Word, and the wording is not yet reviewed by the author**
 - `docs/report-figures/`: `draw_figures.py` and the three report figures the experiments don't make (example graph, network map, architecture)
 
 ## Phase progress
