@@ -32,7 +32,7 @@ In the Albanian charts and tables, rush hour is called *trafik i rënduar* (D-04
 9. **Fewest roads is not shortest.** BFS misses the best route on 40–61% of pairs. Mitrovicë → Shtime: 4 roads and 135.0 km, against 5 roads and 79.7 km. _`cases.csv`, `map_bfs_longer.png`_
 10. **When GBFS is a good choice.** On Vushtrri → Dragash in rush hour it finds the best route with 5 expansions, A\* needs 29. GBFS fits when a fast, decent answer is enough. _`cases.csv`, `map_gbfs_best.png`_
 11. **RBFS can't prove that there is no route.** For a cut-off city, the others stop after 29 expansions; RBFS hits its limit of 200,000. _`cutoff.csv`_
-12. **Runtime follows the expansions.** Median against GBFS: A\* 1.8 to 2.4 times, RBFS 4.4 to 9.3 times, BFS 1.1 times. _`runtime.csv`, `runtime.png`_
+12. **For GBFS, A\* and RBFS, runtime grows with the expansions.** Median against GBFS: A\* 1.8 to 2.4 times, RBFS 4.4 to 9.3 times. BFS is the exception: 2.7 times the expansions of GBFS, but only 1.1 times its median time. _`runtime.csv`, `runtime.png`_
 
 ## Limits (say these in the report)
 
